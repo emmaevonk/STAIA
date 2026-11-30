@@ -162,7 +162,7 @@
 
 
 <h2 id="STAIA.morans_score" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">morans_score</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_perms</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">coord_type</span><span class="o">=</span><span class="s1">&#39;generic&#39;</span><span class="p">,</span> <span class="n">delaunay</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">n_top_svgs</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">pval_threshold</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">morans_score</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_perms</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">coord_type</span><span class="o">=</span><span class="s1">'generic'</span><span class="p">,</span> <span class="n">delaunay</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">n_top_svgs</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">pval_threshold</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span></code>
 
 </h2>
 
@@ -295,7 +295,7 @@ If None, no flagging is performed.</p>
 <p><span class="doc-section-title">Examples:</span></p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">results</span> <span class="o">=</span> <span class="n">STAIA</span><span class="o">.</span><span class="n">morans_score</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_perms</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">n_top_svgs</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">results</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;spatially_variable&quot;</span><span class="p">]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">"spatially_variable"</span><span class="p">]]</span>
 </code></pre></div>
 
 
@@ -387,16 +387,16 @@ If None, no flagging is performed.</p>
 <span class="normal">94</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">morans_score</span><span class="p">(</span>
         <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
         <span class="n">n_perms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
-        <span class="n">coord_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;generic&quot;</span><span class="p">,</span>
+        <span class="n">coord_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"generic"</span><span class="p">,</span>
         <span class="n">delaunay</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="n">top_n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
         <span class="n">n_top_svgs</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">500</span><span class="p">,</span>
         <span class="n">pval_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Compute Moran&#39;s I spatial autocorrelation statistics.</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compute Moran's I spatial autocorrelation statistics.</span>
 
-<span class="sd">    Moran&#39;s I measures global spatial autocorrelation, indicating whether </span>
+<span class="sd">    Moran's I measures global spatial autocorrelation, indicating whether </span>
 <span class="sd">    gene expression or features are spatially clustered, dispersed, or random.</span>
 
 <span class="sd">    Parameters</span>
@@ -405,12 +405,12 @@ If None, no flagging is performed.</p>
 <span class="sd">        Annotated data matrix containing spatial coordinates.</span>
 <span class="sd">    n_perms : int, default 100</span>
 <span class="sd">        Number of permutations used to assess significance.</span>
-<span class="sd">    coord_type : str, default &quot;generic&quot;</span>
+<span class="sd">    coord_type : str, default "generic"</span>
 <span class="sd">        Coordinate system type used for spatial nieghbor computation.</span>
 <span class="sd">    delaunay : bool, default True</span>
 <span class="sd">        Whether to compute neighbors using Delaunay triangulation.</span>
 <span class="sd">    top_n : int, default 10</span>
-<span class="sd">        Number of top features (by Moran&#39;s I) to return.</span>
+<span class="sd">        Number of top features (by Moran's I) to return.</span>
 <span class="sd">    n_top_svgs : int or None, default 500</span>
 <span class="sd">        Number of top genes to flag as spatially variable in adata.var.</span>
 <span class="sd">        Prioritises FDR-significant genes (q &lt; pval_threshold) first.</span>
@@ -421,40 +421,40 @@ If None, no flagging is performed.</p>
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    pandas.DataFrame</span>
-<span class="sd">        Full Moran&#39;s I results table (all genes), sorted by I descending.</span>
+<span class="sd">        Full Moran's I results table (all genes), sorted by I descending.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
 <span class="sd">    Results are stored in:</span>
-<span class="sd">    - adata.uns[&quot;moranI&quot;]                  — full results table</span>
-<span class="sd">    - adata.var[&quot;spatially_variable&quot;]      — boolean SVG flag</span>
-<span class="sd">    - adata.var[&quot;morans_I&quot;]                — Moran&#39;s I score per gene</span>
-<span class="sd">    - adata.var[&quot;morans_pval&quot;]             — FDR-corrected p-value per gene</span>
+<span class="sd">    - adata.uns["moranI"]                  — full results table</span>
+<span class="sd">    - adata.var["spatially_variable"]      — boolean SVG flag</span>
+<span class="sd">    - adata.var["morans_I"]                — Moran's I score per gene</span>
+<span class="sd">    - adata.var["morans_pval"]             — FDR-corrected p-value per gene</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; results = STAIA.morans_score(adata, n_perms=1000, top_n=20, n_top_svgs=300)</span>
 <span class="sd">    &gt;&gt;&gt; results.head(10)</span>
-<span class="sd">    &gt;&gt;&gt; adata.var[adata.var[&quot;spatially_variable&quot;]]</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    &gt;&gt;&gt; adata.var[adata.var["spatially_variable"]]</span>
+<span class="sd">    """</span>
     <span class="n">sq</span><span class="o">.</span><span class="n">gr</span><span class="o">.</span><span class="n">spatial_neighbors</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">coord_type</span><span class="o">=</span><span class="n">coord_type</span><span class="p">,</span> <span class="n">delaunay</span><span class="o">=</span><span class="n">delaunay</span><span class="p">)</span>
     <span class="n">sq</span><span class="o">.</span><span class="n">gr</span><span class="o">.</span><span class="n">spatial_autocorr</span><span class="p">(</span>
         <span class="n">adata</span><span class="p">,</span>
-        <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;moran&quot;</span><span class="p">,</span>
+        <span class="n">mode</span><span class="o">=</span><span class="s2">"moran"</span><span class="p">,</span>
         <span class="n">n_perms</span><span class="o">=</span><span class="n">n_perms</span><span class="p">,</span>
         <span class="n">n_jobs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">results</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s2">&quot;moranI&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;I&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s2">"moranI"</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"I"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="c1"># write per-gene scores back to adata.var</span>
-    <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;morans_I&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">)[</span><span class="s2">&quot;I&quot;</span><span class="p">]</span>
-    <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;morans_pval&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">)[</span><span class="s2">&quot;pval_norm_fdr_bh&quot;</span><span class="p">]</span>
+    <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">"morans_I"</span><span class="p">]</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">)[</span><span class="s2">"I"</span><span class="p">]</span>
+    <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">"morans_pval"</span><span class="p">]</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">)[</span><span class="s2">"pval_norm_fdr_bh"</span><span class="p">]</span>
 
     <span class="c1"># flag spatially variable genes</span>
-    <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;spatially_variable&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">"spatially_variable"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="k">if</span> <span class="n">n_top_svgs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">n_flag</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">n_top_svgs</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">))</span>
-        <span class="n">sig</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s2">&quot;pval_norm_fdr_bh&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">pval_threshold</span>
+        <span class="n">sig</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s2">"pval_norm_fdr_bh"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">pval_threshold</span>
         <span class="k">if</span> <span class="n">sig</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="n">n_flag</span><span class="p">:</span>
             <span class="n">flagged</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="n">sig</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">n_flag</span><span class="p">)</span><span class="o">.</span><span class="n">index</span>
         <span class="k">else</span><span class="p">:</span>
@@ -462,10 +462,10 @@ If None, no flagging is performed.</p>
             <span class="n">remaining</span> <span class="o">=</span> <span class="n">n_flag</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">flagged</span><span class="p">)</span>
             <span class="n">extra</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="o">~</span><span class="n">sig</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">remaining</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
             <span class="n">flagged</span> <span class="o">=</span> <span class="n">flagged</span> <span class="o">+</span> <span class="n">extra</span>
-        <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">flagged</span><span class="p">,</span> <span class="s2">&quot;spatially_variable&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">n_svg</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;spatially_variable&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[STAIA] Moran&#39;s I complete — </span><span class="si">{</span><span class="n">n_svg</span><span class="si">}</span><span class="s2"> SVGs flagged &quot;</span>
-          <span class="sa">f</span><span class="s2">&quot;(n_top_svgs=</span><span class="si">{</span><span class="n">n_top_svgs</span><span class="si">}</span><span class="s2">, pval_threshold=</span><span class="si">{</span><span class="n">pval_threshold</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+        <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">flagged</span><span class="p">,</span> <span class="s2">"spatially_variable"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">n_svg</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">"spatially_variable"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[STAIA] Moran's I complete — </span><span class="si">{</span><span class="n">n_svg</span><span class="si">}</span><span class="s2"> SVGs flagged "</span>
+          <span class="sa">f</span><span class="s2">"(n_top_svgs=</span><span class="si">{</span><span class="n">n_top_svgs</span><span class="si">}</span><span class="s2">, pval_threshold=</span><span class="si">{</span><span class="n">pval_threshold</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">results</span>
 </code></pre></div></td></tr></table></div>
@@ -478,7 +478,7 @@ If None, no flagging is performed.</p>
 
 
 <h2 id="STAIA.plot_svgs" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">plot_svgs</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_genes</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">coord_key</span><span class="o">=</span><span class="s1">&#39;spatial&#39;</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;Reds&#39;</span><span class="p">,</span> <span class="n">spot_size</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">save</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">plot_svgs</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_genes</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">coord_key</span><span class="o">=</span><span class="s1">'spatial'</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'Reds'</span><span class="p">,</span> <span class="n">spot_size</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">save</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 </h2>
 
@@ -696,18 +696,18 @@ adata.var["spatially_variable"] and adata.var["morans_I"] exist).</p>
 <span class="normal">198</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">plot_svgs</span><span class="p">(</span>
         <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
         <span class="n">n_genes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">6</span><span class="p">,</span>
-        <span class="n">coord_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;spatial&quot;</span><span class="p">,</span>
+        <span class="n">coord_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"spatial"</span><span class="p">,</span>
         <span class="n">layer</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">ncols</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
-        <span class="n">cmap</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;Reds&quot;</span><span class="p">,</span>
+        <span class="n">cmap</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"Reds"</span><span class="p">,</span>
         <span class="n">spot_size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span>
         <span class="n">save</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Plot spatial expression maps for the top spatially variable genes.</span>
 
 <span class="sd">    Requires morans_score() to have been run first (so that</span>
-<span class="sd">    adata.var[&quot;spatially_variable&quot;] and adata.var[&quot;morans_I&quot;] exist).</span>
+<span class="sd">    adata.var["spatially_variable"] and adata.var["morans_I"] exist).</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -715,50 +715,50 @@ adata.var["spatially_variable"] and adata.var["morans_I"] exist).</p>
 <span class="sd">        Annotated data matrix with spatial coordinates in adata.obsm[coord_key].</span>
 <span class="sd">    n_genes : int, default 6</span>
 <span class="sd">        Number of top SVGs to plot.</span>
-<span class="sd">    coord_key : str, default &quot;spatial&quot;</span>
+<span class="sd">    coord_key : str, default "spatial"</span>
 <span class="sd">        Key in adata.obsm where 2-D spatial coordinates are stored.</span>
 <span class="sd">    layer : str or None</span>
 <span class="sd">        Expression layer to use. None uses adata.X.</span>
 <span class="sd">    ncols : int, default 3</span>
 <span class="sd">        Number of columns in the plot grid.</span>
-<span class="sd">    cmap : str, default &quot;Reds&quot;</span>
+<span class="sd">    cmap : str, default "Reds"</span>
 <span class="sd">        Matplotlib colormap for expression values.</span>
 <span class="sd">    spot_size : float, default 40</span>
 <span class="sd">        Scatter plot marker size.</span>
 <span class="sd">    save : str or None</span>
-<span class="sd">        File path to save the figure (e.g. &quot;svgs.png&quot;). If None, only displays.</span>
+<span class="sd">        File path to save the figure (e.g. "svgs.png"). If None, only displays.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; STAIA.morans_score(adata, n_top_svgs=300)</span>
 <span class="sd">    &gt;&gt;&gt; STAIA.plot_spatially_variable_genes(adata, n_genes=9, ncols=3)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="s2">&quot;spatially_variable&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="s2">"spatially_variable"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;adata.var[&#39;spatially_variable&#39;] not found. &quot;</span>
-            <span class="s2">&quot;Run STAIA.morans_score() with n_top_svgs &gt; 0 first.&quot;</span>
+            <span class="s2">"adata.var['spatially_variable'] not found. "</span>
+            <span class="s2">"Run STAIA.morans_score() with n_top_svgs &gt; 0 first."</span>
         <span class="p">)</span>
     <span class="k">if</span> <span class="n">coord_key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Spatial coordinates not found in adata.obsm[&#39;</span><span class="si">{</span><span class="n">coord_key</span><span class="si">}</span><span class="s2">&#39;]. &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;Available keys: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"Spatial coordinates not found in adata.obsm['</span><span class="si">{</span><span class="n">coord_key</span><span class="si">}</span><span class="s2">']. "</span>
+            <span class="sa">f</span><span class="s2">"Available keys: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
 
-    <span class="c1"># Top SVGs ranked by Moran&#39;s I</span>
+    <span class="c1"># Top SVGs ranked by Moran's I</span>
     <span class="n">top_genes</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;spatially_variable&quot;</span><span class="p">]]</span>
-        <span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;morans_I&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">"spatially_variable"</span><span class="p">]]</span>
+        <span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"morans_I"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">n_genes</span><span class="p">)</span>
         <span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
     <span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">top_genes</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;No SVGs flagged. Run morans_score() with n_top_svgs &gt; 0.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"No SVGs flagged. Run morans_score() with n_top_svgs &gt; 0."</span><span class="p">)</span>
         <span class="k">return</span>
 
     <span class="n">coords</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="p">[</span><span class="n">coord_key</span><span class="p">])</span>
 
     <span class="n">X</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">layer</span><span class="p">]</span> <span class="k">if</span> <span class="n">layer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">adata</span><span class="o">.</span><span class="n">X</span>
-    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="s2">&quot;toarray&quot;</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="s2">"toarray"</span><span class="p">):</span>
         <span class="n">X</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
     <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 
@@ -772,27 +772,27 @@ adata.var["spatially_variable"] and adata.var["morans_I"] exist).</p>
     <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">gene</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">top_genes</span><span class="p">):</span>
         <span class="n">idx</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="n">gene</span><span class="p">)</span>
         <span class="n">expr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="n">idx</span><span class="p">])</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
-        <span class="n">i_score</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">gene</span><span class="p">,</span> <span class="s2">&quot;morans_I&quot;</span><span class="p">]</span>
+        <span class="n">i_score</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">gene</span><span class="p">,</span> <span class="s2">"morans_I"</span><span class="p">]</span>
 
         <span class="n">sc</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
             <span class="n">coords</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
             <span class="n">c</span><span class="o">=</span><span class="n">expr</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">spot_size</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">gene</span><span class="si">}</span><span class="se">\n</span><span class="s2">Moran&#39;s I = </span><span class="si">{</span><span class="n">i_score</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">&quot;off&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">gene</span><span class="si">}</span><span class="se">\n</span><span class="s2">Moran's I = </span><span class="si">{</span><span class="n">i_score</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">sc</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">top_genes</span><span class="p">):]:</span>
         <span class="n">ax</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
 
-    <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Top </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">top_genes</span><span class="p">)</span><span class="si">}</span><span class="s2"> Spatially Variable Genes (Moran&#39;s I)&quot;</span><span class="p">,</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Top </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">top_genes</span><span class="p">)</span><span class="si">}</span><span class="s2"> Spatially Variable Genes (Moran's I)"</span><span class="p">,</span>
                  <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">1.01</span><span class="p">)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 
     <span class="k">if</span> <span class="n">save</span><span class="p">:</span>
-        <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">save</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">&quot;tight&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[STAIA] Figure saved to </span><span class="si">{</span><span class="n">save</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">save</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[STAIA] Figure saved to </span><span class="si">{</span><span class="n">save</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </code></pre></div></td></tr></table></div>
@@ -922,7 +922,7 @@ adata.var["spatially_variable"] and adata.var["morans_I"] exist).</p>
         <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
         <span class="n">top_n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return a summary table of the top spatially variable genes.</span>
 
 <span class="sd">    Parameters</span>
@@ -940,22 +940,22 @@ adata.var["spatially_variable"] and adata.var["morans_I"] exist).</p>
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; STAIA.svg_summary(adata, top_n=10)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">required</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;spatially_variable&quot;</span><span class="p">,</span> <span class="s2">&quot;morans_I&quot;</span><span class="p">,</span> <span class="s2">&quot;morans_pval&quot;</span><span class="p">}</span>
+<span class="sd">    """</span>
+    <span class="n">required</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"spatially_variable"</span><span class="p">,</span> <span class="s2">"morans_I"</span><span class="p">,</span> <span class="s2">"morans_pval"</span><span class="p">}</span>
     <span class="n">missing</span> <span class="o">=</span> <span class="n">required</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Missing columns in adata.var: </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">. &quot;</span>
-            <span class="s2">&quot;Run STAIA.morans_score() first.&quot;</span>
+            <span class="sa">f</span><span class="s2">"Missing columns in adata.var: </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">. "</span>
+            <span class="s2">"Run STAIA.morans_score() first."</span>
         <span class="p">)</span>
 
     <span class="n">summary</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;spatially_variable&quot;</span><span class="p">]]</span>
-        <span class="p">[[</span><span class="s2">&quot;morans_I&quot;</span><span class="p">,</span> <span class="s2">&quot;morans_pval&quot;</span><span class="p">]]</span>
-        <span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;morans_I&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">"spatially_variable"</span><span class="p">]]</span>
+        <span class="p">[[</span><span class="s2">"morans_I"</span><span class="p">,</span> <span class="s2">"morans_pval"</span><span class="p">]]</span>
+        <span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"morans_I"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">top_n</span><span class="p">)</span>
         <span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;index&quot;</span><span class="p">:</span> <span class="s2">&quot;gene&quot;</span><span class="p">,</span> <span class="s2">&quot;morans_pval&quot;</span><span class="p">:</span> <span class="s2">&quot;morans_pval_fdr_bh&quot;</span><span class="p">})</span>
+        <span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"index"</span><span class="p">:</span> <span class="s2">"gene"</span><span class="p">,</span> <span class="s2">"morans_pval"</span><span class="p">:</span> <span class="s2">"morans_pval_fdr_bh"</span><span class="p">})</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">summary</span>
 </code></pre></div></td></tr></table></div>

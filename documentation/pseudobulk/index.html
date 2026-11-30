@@ -160,7 +160,7 @@
 
 
 <h2 id="STAIA.pseudobulk" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">pseudobulk</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">celltype</span><span class="o">=</span><span class="s1">&#39;Macrophages&#39;</span><span class="p">,</span> <span class="n">cond</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;HC&#39;</span><span class="p">,</span> <span class="s1">&#39;TEST&#39;</span><span class="p">],</span> <span class="n">save</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sample_col</span><span class="o">=</span><span class="s1">&#39;sample_id&#39;</span><span class="p">,</span> <span class="n">condition_col</span><span class="o">=</span><span class="s1">&#39;condition&#39;</span><span class="p">,</span> <span class="n">pb_dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">celltype_col</span><span class="o">=</span><span class="s1">&#39;cell_type&#39;</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lfc_threshold</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">padj_threshold</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s1">&#39;raw_counts&#39;</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">pseudobulk</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">celltype</span><span class="o">=</span><span class="s1">'Macrophages'</span><span class="p">,</span> <span class="n">cond</span><span class="o">=</span><span class="p">[</span><span class="s1">'HC'</span><span class="p">,</span> <span class="s1">'TEST'</span><span class="p">],</span> <span class="n">save</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sample_col</span><span class="o">=</span><span class="s1">'sample_id'</span><span class="p">,</span> <span class="n">condition_col</span><span class="o">=</span><span class="s1">'condition'</span><span class="p">,</span> <span class="n">pb_dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">celltype_col</span><span class="o">=</span><span class="s1">'cell_type'</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lfc_threshold</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">padj_threshold</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s1">'raw_counts'</span><span class="p">)</span></code>
 
 </h2>
 
@@ -482,20 +482,20 @@ since the pseudobulk aggregation has already been done.</p>
 <span class="normal">264</span>
 <span class="normal">265</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">pseudobulk</span><span class="p">(</span>
     <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
-    <span class="n">celltype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;Macrophages&quot;</span><span class="p">,</span>
-    <span class="n">cond</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;HC&quot;</span><span class="p">,</span> <span class="s2">&quot;TEST&quot;</span><span class="p">],</span>
+    <span class="n">celltype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"Macrophages"</span><span class="p">,</span>
+    <span class="n">cond</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"HC"</span><span class="p">,</span> <span class="s2">"TEST"</span><span class="p">],</span>
     <span class="n">save</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">sample_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;sample_id&quot;</span><span class="p">,</span>
-    <span class="n">condition_col</span><span class="o">=</span><span class="s2">&quot;condition&quot;</span><span class="p">,</span>
+    <span class="n">sample_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"sample_id"</span><span class="p">,</span>
+    <span class="n">condition_col</span><span class="o">=</span><span class="s2">"condition"</span><span class="p">,</span>
     <span class="n">pb_dict</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">celltype_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;cell_type&quot;</span><span class="p">,</span>
+    <span class="n">celltype_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cell_type"</span><span class="p">,</span>
     <span class="n">plot</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">lfc_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span>
     <span class="n">padj_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
-    <span class="n">layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;raw_counts&quot;</span><span class="p">,</span>
+    <span class="n">layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raw_counts"</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Perform pseudobulk diferential expression analysis for a specific cell type.</span>
 
 <span class="sd">    This function:</span>
@@ -510,9 +510,9 @@ since the pseudobulk aggregation has already been done.</p>
 <span class="sd">    ----------</span>
 <span class="sd">    adata : AnnData</span>
 <span class="sd">        Annotated data matrix containing raw counts and metadata.</span>
-<span class="sd">    celltype : str, default &quot;Macrophages&quot;</span>
+<span class="sd">    celltype : str, default "Macrophages"</span>
 <span class="sd">        Cell type to analyze.</span>
-<span class="sd">    cond : list[str], default [&quot;HC&quot;, &quot;TEST&quot;].</span>
+<span class="sd">    cond : list[str], default ["HC", "TEST"].</span>
 <span class="sd">        Two treatment groups: [reference_condition, comparison_condition].</span>
 <span class="sd">        LFC is computed as log2(comparison / reference), i.e. log2(TEST / HC).</span>
 <span class="sd">    save : bool, default True</span>
@@ -520,9 +520,9 @@ since the pseudobulk aggregation has already been done.</p>
 <span class="sd">    output_path : str or None, default None</span>
 <span class="sd">        Path to save the CSV file.. If None, saves to the curent working directory</span>
 <span class="sd">        with an automatically generated filename.</span>
-<span class="sd">    sample_col : str, default &quot;sample_id&quot;</span>
+<span class="sd">    sample_col : str, default "sample_id"</span>
 <span class="sd">        Column in annotated data matrix referring to the sample IDs in the data</span>
-<span class="sd">    condition_col : str, default &quot;condition&quot;</span>
+<span class="sd">    condition_col : str, default "condition"</span>
 <span class="sd">        Column in annotated data matrix referring to assigned labels of the samples.</span>
 <span class="sd">    pb_dict : dict, optional</span>
 <span class="sd">        Pre-built pseudobulk dict from outside. If provided, ``layer`` is ignored</span>
@@ -533,7 +533,7 @@ since the pseudobulk aggregation has already been done.</p>
 <span class="sd">        Minimum absolute log2 fold change for a gene to be considered significant</span>
 <span class="sd">    padj_threshold : float, default 0.05</span>
 <span class="sd">        Maximum adjusted p-value for a gene to be considered significant</span>
-<span class="sd">    layer : str, default &quot;raw_counts&quot;</span>
+<span class="sd">    layer : str, default "raw_counts"</span>
 <span class="sd">        Name of the layer in ``adata`` containing raw integer counts. Ignored if</span>
 <span class="sd">        ``pb_dict`` is provided.</span>
 
@@ -550,7 +550,7 @@ since the pseudobulk aggregation has already been done.</p>
 <span class="sd">    - The design formula is: ~ assigned_treatment</span>
 <span class="sd">    - PyDESeq2 is used as a Python implementation of DESeq2</span>
 <span class="sd">    - If save = True, results are written to disk</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">pb_dict</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">adata_ct</span> <span class="o">=</span> <span class="n">adata</span><span class="p">[</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">celltype_col</span><span class="p">]</span> <span class="o">==</span> <span class="n">celltype</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="n">pb_dict</span> <span class="o">=</span> <span class="n">_make_pseudobulk</span><span class="p">(</span>
@@ -564,7 +564,7 @@ since the pseudobulk aggregation has already been done.</p>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">pb</span> <span class="o">=</span> <span class="n">pb_dict</span><span class="p">[</span><span class="n">celltype</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;`</span><span class="si">{</span><span class="n">celltype</span><span class="si">}</span><span class="s2">` is not present in the data. Are you sure you used the correct name?&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"`</span><span class="si">{</span><span class="n">celltype</span><span class="si">}</span><span class="s2">` is not present in the data. Are you sure you used the correct name?"</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span>
 
     <span class="n">counts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
@@ -595,20 +595,20 @@ since the pseudobulk aggregation has already been done.</p>
         <span class="n">plot_volcano</span><span class="p">(</span>
             <span class="n">de_df</span><span class="p">,</span>
             <span class="n">celltype</span><span class="o">=</span><span class="n">celltype</span><span class="p">,</span>
-            <span class="n">contrast</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">cond</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">_vs_</span><span class="si">{</span><span class="n">cond</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">contrast</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cond</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">_vs_</span><span class="si">{</span><span class="n">cond</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
             <span class="n">save</span><span class="o">=</span><span class="n">save</span><span class="p">,</span>
-            <span class="n">output_path</span><span class="o">=</span><span class="n">output_path</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;.csv&quot;</span><span class="p">,</span> <span class="s2">&quot;_volcano.png&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="n">output_path</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">output_path</span><span class="o">=</span><span class="n">output_path</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">".csv"</span><span class="p">,</span> <span class="s2">"_volcano.png"</span><span class="p">)</span> <span class="k">if</span> <span class="n">output_path</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
             <span class="n">padj_thresh</span><span class="o">=</span><span class="n">padj_threshold</span><span class="p">,</span>
             <span class="n">lfc_thresh</span><span class="o">=</span><span class="n">lfc_threshold</span><span class="p">,</span>
         <span class="p">)</span>
 
-    <span class="n">sig</span> <span class="o">=</span> <span class="n">de_df</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;padj &lt; @padj_threshold &amp; abs(log2FoldChange) &gt; @lfc_threshold&quot;</span><span class="p">)</span>
+    <span class="n">sig</span> <span class="o">=</span> <span class="n">de_df</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"padj &lt; @padj_threshold &amp; abs(log2FoldChange) &gt; @lfc_threshold"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">save</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">output_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">output_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">&quot;sig_genes_</span><span class="si">{</span><span class="n">_safe_filename</span><span class="p">(</span><span class="n">celltype</span><span class="p">)</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">contrast_list</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">contrast_list</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">.csv&quot;</span><span class="p">)</span>
+            <span class="n">output_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">"sig_genes_</span><span class="si">{</span><span class="n">_safe_filename</span><span class="p">(</span><span class="n">celltype</span><span class="p">)</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">contrast_list</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">contrast_list</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">)</span>
         <span class="n">sig</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;The significant genes are written to a CSV file in the current running directory: </span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The significant genes are written to a CSV file in the current running directory: </span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">sig</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -620,7 +620,7 @@ since the pseudobulk aggregation has already been done.</p>
 
 
 <h2 id="STAIA.pseudobulk_per_condition" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">pseudobulk_per_condition</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">all_conditions</span><span class="p">,</span> <span class="n">condition_col</span><span class="o">=</span><span class="s1">&#39;label&#39;</span><span class="p">,</span> <span class="n">sample_col</span><span class="o">=</span><span class="s1">&#39;sample_id&#39;</span><span class="p">,</span> <span class="n">celltype_col</span><span class="o">=</span><span class="s1">&#39;cell_type&#39;</span><span class="p">,</span> <span class="n">save</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lfc_threshold</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">padj_threshold</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s1">&#39;raw_counts&#39;</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">pseudobulk_per_condition</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">all_conditions</span><span class="p">,</span> <span class="n">condition_col</span><span class="o">=</span><span class="s1">'label'</span><span class="p">,</span> <span class="n">sample_col</span><span class="o">=</span><span class="s1">'sample_id'</span><span class="p">,</span> <span class="n">celltype_col</span><span class="o">=</span><span class="s1">'cell_type'</span><span class="p">,</span> <span class="n">save</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lfc_threshold</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">padj_threshold</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s1">'raw_counts'</span><span class="p">)</span></code>
 
 </h2>
 
@@ -916,16 +916,16 @@ skipped are excluded.</p>
 <span class="normal">389</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">pseudobulk_per_condition</span><span class="p">(</span>
     <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
     <span class="n">all_conditions</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span>
-    <span class="n">condition_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;label&quot;</span><span class="p">,</span>
-    <span class="n">sample_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;sample_id&quot;</span><span class="p">,</span>
-    <span class="n">celltype_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;cell_type&quot;</span><span class="p">,</span>
+    <span class="n">condition_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"label"</span><span class="p">,</span>
+    <span class="n">sample_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"sample_id"</span><span class="p">,</span>
+    <span class="n">celltype_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cell_type"</span><span class="p">,</span>
     <span class="n">save</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">lfc_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span>
     <span class="n">padj_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
-    <span class="n">layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;raw_counts&quot;</span><span class="p">,</span>
+    <span class="n">layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raw_counts"</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Perform pseudobulk differential expression analysis across all condition</span>
 <span class="sd">    pairs.</span>
 
@@ -940,12 +940,12 @@ skipped are excluded.</p>
 <span class="sd">        Annotated data matrix containing raw counts and metadata.</span>
 <span class="sd">    all_conditions : list of str</span>
 <span class="sd">        List of condition labels to compare. All combinations are tested.</span>
-<span class="sd">    condition_col : str, default &quot;label&quot;</span>
+<span class="sd">    condition_col : str, default "label"</span>
 <span class="sd">        Column in ``adata.obs`` containing the condition/treatment group labels.</span>
 <span class="sd">        It must match values provided in ``all_conditions``.</span>
-<span class="sd">    sample_col : str, default &quot;sample_id&quot;</span>
+<span class="sd">    sample_col : str, default "sample_id"</span>
 <span class="sd">        Column in ``adata.obs`` identifying biological samples.</span>
-<span class="sd">    celltype_col : str, default &quot;cell_type&quot;</span>
+<span class="sd">    celltype_col : str, default "cell_type"</span>
 <span class="sd">        Column in ``adata.obs`` specifying cell type annotations.</span>
 <span class="sd">    save : bool, default True</span>
 <span class="sd">        Whether to save the significant genes to a CSV file.</span>
@@ -958,14 +958,14 @@ skipped are excluded.</p>
 <span class="sd">    padj_threshold : float, default 0.05</span>
 <span class="sd">        Maximum adjusted p-value for a gene to be considered significant.</span>
 <span class="sd">        Passed to each ``pseudobulk`` call.</span>
-<span class="sd">    layer : str, default &quot;raw_counts&quot;</span>
+<span class="sd">    layer : str, default "raw_counts"</span>
 <span class="sd">        Name of the layer in ``adata`` containing raw integer counts.</span>
 <span class="sd">        Passed to each ``pseudobulk`` call.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    dict</span>
-<span class="sd">        Nested dictionary with keys of the form ``(cell_type, &quot;condA_vs_condB&quot;)``</span>
+<span class="sd">        Nested dictionary with keys of the form ``(cell_type, "condA_vs_condB")``</span>
 <span class="sd">        and values being DataFrames of significant DE genes (``padj`` &lt;</span>
 <span class="sd">        ``padj_threshold``, ``|log2FoldChange|`` &gt; ``lfc_threshold``) for that</span>
 <span class="sd">        cell type and comparison. Comparisons or cell types that fail or are</span>
@@ -978,26 +978,26 @@ skipped are excluded.</p>
 <span class="sd">    - Results CSVs are saved to ``pseudobulk_results/{celltype}_{condA}_vs_{condB}.csv``</span>
 <span class="sd">    - Any cell type that raises an exception during DE analysis is skipped with a warning,</span>
 <span class="sd">      allowing the remaining comparisons to proceed.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">condition_pairs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">combinations</span><span class="p">(</span><span class="n">all_conditions</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
     <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
 
     <span class="k">if</span> <span class="n">condition_col</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;The provided label column (</span><span class="si">{</span><span class="n">condition_col</span><span class="si">}</span><span class="s2">) is not present in the data.</span><span class="se">\n</span><span class="s2"> Available columns: </span><span class="si">{</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">columns</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The provided label column (</span><span class="si">{</span><span class="n">condition_col</span><span class="si">}</span><span class="s2">) is not present in the data.</span><span class="se">\n</span><span class="s2"> Available columns: </span><span class="si">{</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">columns</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span>
 
     <span class="k">if</span> <span class="n">save</span><span class="p">:</span>
-        <span class="n">base_dir</span> <span class="o">=</span> <span class="n">output_path</span> <span class="k">if</span> <span class="n">output_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(),</span> <span class="s2">&quot;pseudobulk_results&quot;</span><span class="p">)</span>
+        <span class="n">base_dir</span> <span class="o">=</span> <span class="n">output_path</span> <span class="k">if</span> <span class="n">output_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(),</span> <span class="s2">"pseudobulk_results"</span><span class="p">)</span>
         <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">base_dir</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">cond_a</span><span class="p">,</span> <span class="n">cond_b</span> <span class="ow">in</span> <span class="n">condition_pairs</span><span class="p">:</span>
-        <span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">cond_a</span><span class="si">}</span><span class="s2">_vs_</span><span class="si">{</span><span class="n">cond_b</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cond_a</span><span class="si">}</span><span class="s2">_vs_</span><span class="si">{</span><span class="n">cond_b</span><span class="si">}</span><span class="s2">"</span>
         <span class="n">mask</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">condition_col</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="n">cond_a</span><span class="p">,</span> <span class="n">cond_b</span><span class="p">])</span>
         <span class="n">adata_sub</span> <span class="o">=</span> <span class="n">adata</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
         <span class="n">samples_per_cond</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">condition_col</span><span class="p">)[</span><span class="n">sample_col</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">samples_per_cond</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Skipped </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: not enough samples.&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Skipped </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: not enough samples."</span><span class="p">)</span>
             <span class="k">continue</span>
 
         <span class="n">pb_dict</span> <span class="o">=</span> <span class="n">_make_pseudobulk</span><span class="p">(</span>
@@ -1009,10 +1009,10 @@ skipped are excluded.</p>
         <span class="p">)</span>
 
         <span class="k">for</span> <span class="n">ct_focus</span> <span class="ow">in</span> <span class="n">pb_dict</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Processing </span><span class="si">{</span><span class="n">ct_focus</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Processing </span><span class="si">{</span><span class="n">ct_focus</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">ct_output_path</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">ct_focus</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">.csv&quot;</span><span class="p">)</span>
+                    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ct_focus</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">)</span>
                     <span class="k">if</span> <span class="n">save</span> <span class="k">else</span> <span class="kc">None</span>
                 <span class="p">)</span>
 
@@ -1033,7 +1033,7 @@ skipped are excluded.</p>
 
                 <span class="n">results</span><span class="p">[(</span><span class="n">ct_focus</span><span class="p">,</span> <span class="n">key</span><span class="p">)]</span> <span class="o">=</span> <span class="n">sig_genes</span>
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Skipped </span><span class="si">{</span><span class="n">ct_focus</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Skipped </span><span class="si">{</span><span class="n">ct_focus</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">results</span>
 </code></pre></div></td></tr></table></div>
             </details>

@@ -160,107 +160,13 @@
 
 
 <h2 id="STAIA.table.add_nuclei" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">add_nuclei</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">path_xenium</span><span class="p">,</span> <span class="n">label_id</span><span class="o">=</span><span class="s1">&#39;label_id&#39;</span><span class="p">,</span> <span class="n">cell_id</span><span class="o">=</span><span class="s1">&#39;cell_id&#39;</span><span class="p">,</span> <span class="n">shapes_layer</span><span class="o">=</span><span class="s1">&#39;nucleus_boundaries_fixed&#39;</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">add_nuclei</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">path_xenium</span><span class="p">,</span> <span class="n">label_id</span><span class="o">=</span><span class="s1">'label_id'</span><span class="p">,</span> <span class="n">cell_id</span><span class="o">=</span><span class="s1">'cell_id'</span><span class="p">,</span> <span class="n">shapes_layer</span><span class="o">=</span><span class="s1">'nucleus_boundaries_fixed'</span><span class="p">)</span></code>
 
 </h2>
 
 
     <div class="doc doc-contents ">
 
-        <p>Add nuclei inside the cells to a separate shape in the SpatialData object.</p>
-
-
-<table class="field-list">
-  <colgroup>
-    <col class="field-name" />
-    <col class="field-body" />
-  </colgroup>
-  <tbody valign="top">
-    <tr class="field">
-      <th class="field-name">Parameters:</th>
-      <td class="field-body">
-        <ul class="first simple">
-            <li>
-              <b><code>sdata</code></b>
-                  (<code><span title="spatialdata.SpatialData">SpatialData</span></code>)
-              –
-              <div class="doc-md-description">
-                <p>SpatialData object containing spatial transcriptomic information.</p>
-              </div>
-            </li>
-            <li>
-              <b><code>path_xenium</code></b>
-                  (<code><span title="str">str</span></code>)
-              –
-              <div class="doc-md-description">
-                <p>Path to the Xenium output of the segmentation file. Must contain <code>nucleus_boundaries.parquet</code></p>
-              </div>
-            </li>
-            <li>
-              <b><code>label_id</code></b>
-                  (<code><span title="str">str</span></code>, default:
-                      <code>&#34;label_id&#34;</code>
-)
-              –
-              <div class="doc-md-description">
-                <p>column in the Xenium parquet file shown the label IDs (unique per nuclei)</p>
-              </div>
-            </li>
-            <li>
-              <b><code>cell_id</code></b>
-                  (<code><span title="str">str</span></code>, default:
-                      <code>&#34;cell_id&#34;</code>
-)
-              –
-              <div class="doc-md-description">
-                <p>Column in the parquet file showing the unique cell IDs</p>
-              </div>
-            </li>
-            <li>
-              <b><code>shapes_layer</code></b>
-                  (<code><span title="str">str</span></code>, default:
-                      <code>&#34;nucleus_boundaries_fixed&#34;</code>
-)
-              –
-              <div class="doc-md-description">
-                <p>Shapes layer added to the sdata object containing the nucleus boundaries per nucleus in the cells</p>
-              </div>
-            </li>
-        </ul>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-<table class="field-list">
-  <colgroup>
-    <col class="field-name" />
-    <col class="field-body" />
-  </colgroup>
-  <tbody valign="top">
-    <tr class="field">
-      <th class="field-name">Returns:</th>
-      <td class="field-body">
-        <ul class="first simple">
-            <li>
-<b><code>sdata</code></b>(                  <code>sdata where a new shape which includes the nuclei in the cells has been added in shape</code>
-)              –
-              <div class="doc-md-description">
-                
-              </div>
-            </li>
-            <li>
-                  <code>``nucleus_boundaries_fixed``.</code>
-              –
-              <div class="doc-md-description">
-                
-              </div>
-            </li>
-        </ul>
-      </td>
-    </tr>
-  </tbody>
-</table>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>STAIA/table/_allocation.py</code></summary>
@@ -304,63 +210,21 @@
 <span class="normal">56</span>
 <span class="normal">57</span>
 <span class="normal">58</span>
-<span class="normal">59</span>
-<span class="normal">60</span>
-<span class="normal">61</span>
-<span class="normal">62</span>
-<span class="normal">63</span>
-<span class="normal">64</span>
-<span class="normal">65</span>
-<span class="normal">66</span>
-<span class="normal">67</span>
-<span class="normal">68</span>
-<span class="normal">69</span>
-<span class="normal">70</span>
-<span class="normal">71</span>
-<span class="normal">72</span>
-<span class="normal">73</span>
-<span class="normal">74</span>
-<span class="normal">75</span>
-<span class="normal">76</span>
-<span class="normal">77</span>
-<span class="normal">78</span>
-<span class="normal">79</span>
-<span class="normal">80</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_nuclei</span><span class="p">(</span>
-    <span class="n">sdata</span> <span class="p">:</span> <span class="n">SpatialData</span><span class="p">,</span>
-    <span class="n">path_xenium</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">label_id</span> <span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;label_id&quot;</span><span class="p">,</span>
-    <span class="n">cell_id</span> <span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;cell_id&quot;</span><span class="p">,</span>
-    <span class="n">shapes_layer</span> <span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;nucleus_boundaries_fixed&quot;</span>
+<span class="normal">59</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_nuclei</span><span class="p">(</span>
+    <span class="n">sdata</span><span class="p">:</span> <span class="n">SpatialData</span><span class="p">,</span>
+    <span class="n">path_xenium</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">label_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"label_id"</span><span class="p">,</span>
+    <span class="n">cell_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cell_id"</span><span class="p">,</span>
+    <span class="n">shapes_layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"nucleus_boundaries_fixed"</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Add nuclei inside the cells to a separate shape in the SpatialData object.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    sdata: SpatialData</span>
-<span class="sd">        SpatialData object containing spatial transcriptomic information.</span>
-<span class="sd">    path_xenium: str</span>
-<span class="sd">        Path to the Xenium output of the segmentation file. Must contain `nucleus_boundaries.parquet`</span>
-<span class="sd">    label_id : str, default &quot;label_id&quot;</span>
-<span class="sd">        column in the Xenium parquet file shown the label IDs (unique per nuclei)</span>
-<span class="sd">    cell_id : str, default &quot;cell_id&quot;</span>
-<span class="sd">        Column in the parquet file showing the unique cell IDs</span>
-<span class="sd">    shapes_layer : str, default &quot;nucleus_boundaries_fixed&quot;</span>
-<span class="sd">        Shapes layer added to the sdata object containing the nucleus boundaries per nucleus in the cells</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    sdata : sdata where a new shape which includes the nuclei in the cells has been added in shape</span>
-<span class="sd">    ``nucleus_boundaries_fixed``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">path_xenium</span><span class="p">):</span>
-        <span class="n">sep</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span> <span class="k">if</span> <span class="n">path_xenium</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;/&quot;</span>
-        <span class="n">path_xenium</span> <span class="o">=</span> <span class="n">path_xenium</span> <span class="o">+</span> <span class="n">sep</span> <span class="o">+</span> <span class="s2">&quot;nucleus_boundaries.parquet&quot;</span>
+        <span class="n">sep</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">path_xenium</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"/"</span>
+        <span class="n">path_xenium</span> <span class="o">=</span> <span class="n">path_xenium</span> <span class="o">+</span> <span class="n">sep</span> <span class="o">+</span> <span class="s2">"nucleus_boundaries.parquet"</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">path_xenium</span><span class="p">):</span>
         <span class="nb">print</span><span class="p">(</span>
-            <span class="s2">&quot;The path to the Xenium output (containing `nucleus_boundaries.parquet`) &quot;</span>
-            <span class="s2">&quot;does not exist. Change the path and try again.&quot;</span>
+            <span class="s2">"The path to the Xenium output (containing `nucleus_boundaries.parquet`) "</span>
+            <span class="s2">"does not exist. Change the path and try again."</span>
         <span class="p">)</span>
         <span class="k">return</span>
 
@@ -368,22 +232,22 @@
     <span class="n">gdf</span> <span class="o">=</span> <span class="n">_assign_nuclei</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">label_id</span><span class="p">,</span> <span class="n">cell_id</span><span class="p">)</span>
     <span class="n">parsed</span> <span class="o">=</span> <span class="n">ShapesModel</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">gdf</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="s2">&quot;nucleus_boundaries&quot;</span> <span class="ow">in</span> <span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"nucleus_boundaries"</span> <span class="ow">in</span> <span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">:</span>
         <span class="n">transform</span> <span class="o">=</span> <span class="n">get_transformation</span><span class="p">(</span>
-            <span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="s2">&quot;nucleus_boundaries&quot;</span><span class="p">],</span>
-            <span class="n">to_coordinate_system</span><span class="o">=</span><span class="s2">&quot;global&quot;</span>
+            <span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="s2">"nucleus_boundaries"</span><span class="p">],</span>
+            <span class="n">to_coordinate_system</span><span class="o">=</span><span class="s2">"global"</span>
         <span class="p">)</span>
-        <span class="n">set_transformation</span><span class="p">(</span><span class="n">parsed</span><span class="p">,</span> <span class="n">transform</span><span class="p">,</span> <span class="s2">&quot;global&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Copied transform from &#39;nucleus_boundaries&#39;:&quot;</span><span class="p">,</span> <span class="n">transform</span><span class="p">)</span>
+        <span class="n">set_transformation</span><span class="p">(</span><span class="n">parsed</span><span class="p">,</span> <span class="n">transform</span><span class="p">,</span> <span class="s2">"global"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Copied transform from 'nucleus_boundaries':"</span><span class="p">,</span> <span class="n">transform</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="c1"># fallback</span>
         <span class="n">transform</span> <span class="o">=</span> <span class="n">get_transformation</span><span class="p">(</span>
-            <span class="n">sdata</span><span class="o">.</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;transcripts&quot;</span><span class="p">],</span>
-            <span class="n">to_coordinate_system</span><span class="o">=</span><span class="s2">&quot;global&quot;</span>
+            <span class="n">sdata</span><span class="o">.</span><span class="n">points</span><span class="p">[</span><span class="s2">"transcripts"</span><span class="p">],</span>
+            <span class="n">to_coordinate_system</span><span class="o">=</span><span class="s2">"global"</span>
         <span class="p">)</span>
-        <span class="n">set_transformation</span><span class="p">(</span><span class="n">parsed</span><span class="p">,</span> <span class="n">transform</span><span class="p">,</span> <span class="s2">&quot;global&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Warning: &#39;nucleus_boundaries&#39; not found, copied transform &quot;</span>
-              <span class="s2">&quot;from transcripts instead:&quot;</span><span class="p">,</span> <span class="n">transform</span><span class="p">)</span>
+        <span class="n">set_transformation</span><span class="p">(</span><span class="n">parsed</span><span class="p">,</span> <span class="n">transform</span><span class="p">,</span> <span class="s2">"global"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Warning: 'nucleus_boundaries' not found, copied transform "</span>
+              <span class="s2">"from transcripts instead:"</span><span class="p">,</span> <span class="n">transform</span><span class="p">)</span>
 
     <span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="n">shapes_layer</span><span class="p">]</span> <span class="o">=</span> <span class="n">parsed</span>
     <span class="k">return</span> <span class="n">sdata</span>
@@ -397,14 +261,14 @@
 
 
 <h2 id="STAIA.table.get_adata_per_nucleus" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">get_adata_per_nucleus</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">table_layer</span><span class="o">=</span><span class="s1">&#39;table&#39;</span><span class="p">,</span> <span class="n">min_qv</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span> <span class="n">shapes_layer</span><span class="o">=</span><span class="s1">&#39;nucleus_boundaries_fixed&#39;</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">get_adata_per_nucleus</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">table_layer</span><span class="o">=</span><span class="s1">'table'</span><span class="p">,</span> <span class="n">min_qv</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span></code>
 
 </h2>
 
 
     <div class="doc doc-contents ">
 
-        <p>Return per-nucleus transcript counts and a matching per-cell fiber AnnData.</p>
+        <p>Return per-nucleus transcript counts and a matching per-cell fiber AnnData (excluding nuclei information).</p>
 <p>Uses the Xenium-provided <code>overlaps_nucleus</code> flag to identify nuclear
 transcripts (consistent with XeniumRanger), then uses a spatial join
 only to assign each nuclear transcript to a specific nucleus within its
@@ -458,17 +322,6 @@ value are excluded, consistent with XeniumRanger's default filter.
 Set to 0.0 to disable filtering.</p>
               </div>
             </li>
-            <li>
-              <b><code>shapes_layer</code></b>
-                  (<code><span title="str">str</span></code>, default:
-                      <code>&#34;nucleus_boundaries_fixed&#34;</code>
-)
-              –
-              <div class="doc-md-description">
-                <p>Shapes layer containing the nucleus boundaries per nucleus in the cells.
-This shapes layer is added by running <code>STAIA.add_nuclei()</code></p>
-              </div>
-            </li>
         </ul>
       </td>
     </tr>
@@ -492,13 +345,15 @@ This shapes layer is added by running <code>STAIA.add_nuclei()</code></p>
                 <p><code>(adata_per_nucleus, adata_fibers)</code></p>
 <ul>
 <li><code>adata_per_nucleus</code>: one row per nucleus, with <code>cell_id</code>,
-  <code>label_id</code>, <code>area</code>, <code>nuclear_counts</code> and <code>nuc_area_fraction</code>
-  in <code>.obs</code>.</li>
+  <code>label_id</code>, <code>area</code>, <code>nuclear_counts</code>, <code>in_cell</code>,
+  <code>nucleus_count</code>, and <code>in_multinucleated_cell</code> in <code>.obs</code>.
+  <code>in_multinucleated_cell</code> is True when the nucleus belongs to
+  a cell with more than one nucleus, used as a proxy for muscle
+  fiber nuclei in unannotated muscle biopsy data.</li>
 <li><code>adata_fibers</code>: one row per cell, counts outside all nuclei
   (total counts minus nuclear counts), with <code>cell_area</code>,
-  <code>nucleus_area</code>, <code>fiber_area</code>, <code>cytoplasmic_counts</code>,
-  <code>total_counts</code>, <code>nuc_area_fraction</code>, and
-  <code>fiber_area_fraction</code> in <code>.obs</code>.</li>
+  <code>nucleus_area</code>, <code>cytoplasm_area</code>, <code>cytoplasmic_counts</code>,
+  <code>nuc_area_fraction</code>, and <code>cytoplasm_area_fraction</code> in <code>.obs</code>.</li>
 </ul>
 <p>Both are stored in <code>sdata.tables</code> as <code>"adata_per_nucleus"</code>
 and <code>"adata_fibers_per_nucleus"</code>.</p>
@@ -512,7 +367,29 @@ and <code>"adata_fibers_per_nucleus"</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>STAIA/table/_allocation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 83</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
 <span class="normal"> 84</span>
 <span class="normal"> 85</span>
 <span class="normal"> 86</span>
@@ -836,9 +713,20 @@ and <code>"adata_fibers_per_nucleus"</code>.</p>
 <span class="normal">404</span>
 <span class="normal">405</span>
 <span class="normal">406</span>
-<span class="normal">407</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_adata_per_nucleus</span><span class="p">(</span><span class="n">sdata</span><span class="p">:</span> <span class="n">SpatialData</span><span class="p">,</span> <span class="n">table_layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;table&quot;</span><span class="p">,</span> <span class="n">min_qv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">20.0</span><span class="p">,</span> <span class="n">shapes_layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;nucleus_boundaries_fixed&quot;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Return per-nucleus transcript counts and a matching per-cell fiber AnnData.</span>
+<span class="normal">407</span>
+<span class="normal">408</span>
+<span class="normal">409</span>
+<span class="normal">410</span>
+<span class="normal">411</span>
+<span class="normal">412</span>
+<span class="normal">413</span>
+<span class="normal">414</span>
+<span class="normal">415</span>
+<span class="normal">416</span>
+<span class="normal">417</span>
+<span class="normal">418</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_adata_per_nucleus</span><span class="p">(</span><span class="n">sdata</span><span class="p">:</span> <span class="n">SpatialData</span><span class="p">,</span> <span class="n">table_layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"table"</span><span class="p">,</span> <span class="n">min_qv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">20.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return per-nucleus transcript counts and a matching per-cell fiber AnnData (excluding nuclei information).</span>
 
 <span class="sd">    Uses the Xenium-provided ``overlaps_nucleus`` flag to identify nuclear</span>
 <span class="sd">    transcripts (consistent with XeniumRanger), then uses a spatial join</span>
@@ -852,19 +740,16 @@ and <code>"adata_fibers_per_nucleus"</code>.</p>
 <span class="sd">    ----------</span>
 <span class="sd">    sdata : SpatialData</span>
 <span class="sd">        SpatialData object. Must contain:</span>
-<span class="sd">        - sdata.shapes[&quot;nucleus_boundaries_fixed&quot;]  (run STAIA.add_nuclei() first)</span>
-<span class="sd">        - sdata.shapes[&quot;cell_boundaries&quot;]</span>
-<span class="sd">        - sdata.points[&quot;transcripts&quot;]  with ``overlaps_nucleus`` and ``qv`` columns</span>
+<span class="sd">        - sdata.shapes["nucleus_boundaries_fixed"]  (run STAIA.add_nuclei() first)</span>
+<span class="sd">        - sdata.shapes["cell_boundaries"]</span>
+<span class="sd">        - sdata.points["transcripts"]  with ``overlaps_nucleus`` and ``qv`` columns</span>
 <span class="sd">        - sdata.tables[table_layer]</span>
-<span class="sd">    table_layer : str, default &quot;table&quot;</span>
+<span class="sd">    table_layer : str, default "table"</span>
 <span class="sd">        Key of the per-cell table in ``sdata.tables``.</span>
 <span class="sd">    min_qv : float, default 20.0</span>
 <span class="sd">        Minimum quality score threshold. Transcripts with qv below this</span>
-<span class="sd">        value are excluded, consistent with XeniumRanger&#39;s default filter.</span>
+<span class="sd">        value are excluded, consistent with XeniumRanger's default filter.</span>
 <span class="sd">        Set to 0.0 to disable filtering.</span>
-<span class="sd">    shapes_layer : str, default &quot;nucleus_boundaries_fixed&quot;</span>
-<span class="sd">        Shapes layer containing the nucleus boundaries per nucleus in the cells.</span>
-<span class="sd">        This shapes layer is added by running `STAIA.add_nuclei()`</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -872,67 +757,75 @@ and <code>"adata_fibers_per_nucleus"</code>.</p>
 <span class="sd">        ``(adata_per_nucleus, adata_fibers)``</span>
 
 <span class="sd">        - ``adata_per_nucleus``: one row per nucleus, with ``cell_id``,</span>
-<span class="sd">          ``label_id``, ``area``, ``nuclear_counts`` and ``nuc_area_fraction``</span>
-<span class="sd">          in ``.obs``.</span>
+<span class="sd">          ``label_id``, ``area``, ``nuclear_counts``, ``in_cell``,</span>
+<span class="sd">          ``nucleus_count``, and ``in_multinucleated_cell`` in ``.obs``.</span>
+<span class="sd">          ``in_multinucleated_cell`` is True when the nucleus belongs to</span>
+<span class="sd">          a cell with more than one nucleus, used as a proxy for muscle</span>
+<span class="sd">          fiber nuclei in unannotated muscle biopsy data.</span>
 <span class="sd">        - ``adata_fibers``: one row per cell, counts outside all nuclei</span>
 <span class="sd">          (total counts minus nuclear counts), with ``cell_area``,</span>
-<span class="sd">          ``nucleus_area``, ``fiber_area``, ``cytoplasmic_counts``,</span>
-<span class="sd">          ``total_counts``, ``nuc_area_fraction``, and</span>
-<span class="sd">          ``fiber_area_fraction`` in ``.obs``.</span>
+<span class="sd">          ``nucleus_area``, ``cytoplasm_area``, ``cytoplasmic_counts``,</span>
+<span class="sd">          ``nuc_area_fraction``, and ``cytoplasm_area_fraction`` in ``.obs``.</span>
 
-<span class="sd">        Both are stored in ``sdata.tables`` as ``&quot;adata_per_nucleus&quot;``</span>
-<span class="sd">        and ``&quot;adata_fibers_per_nucleus&quot;``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">shapes_layer</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">:</span>
+<span class="sd">        Both are stored in ``sdata.tables`` as ``"adata_per_nucleus"``</span>
+<span class="sd">        and ``"adata_fibers_per_nucleus"``.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="s2">"nucleus_boundaries_fixed"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Run STAIA.add_nuclei() first — &#39;</span><span class="si">{</span><span class="n">shapes_layer</span><span class="si">}</span><span class="s2">&#39; not found.&quot;</span>
+            <span class="s2">"Run STAIA.add_nuclei() first — 'nucleus_boundaries_fixed' not found."</span>
         <span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Building per-nucleus AnnData using overlaps_nucleus flag...&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Building per-nucleus AnnData using overlaps_nucleus flag..."</span><span class="p">)</span>
     <span class="n">adata</span> <span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="n">table_layer</span><span class="p">]</span>
 
-    <span class="c1"># PREPARE NUCLEUS SHAPES                                               </span>
-    <span class="n">nuc_shapes</span> <span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="n">shapes_layer</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-    <span class="n">nuc_shapes</span><span class="p">[</span><span class="s2">&quot;geometry&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">nuc_shapes</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">make_valid</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">_to_polygonal</span><span class="p">)</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="c1"># Prepare nucleus shapes                                               #</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="n">nuc_shapes</span> <span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="s2">"nucleus_boundaries_fixed"</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">nuc_shapes</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">]</span> <span class="o">=</span> <span class="n">nuc_shapes</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">make_valid</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">_to_polygonal</span><span class="p">)</span>
     <span class="n">nuc_shapes</span> <span class="o">=</span> <span class="n">nuc_shapes</span><span class="p">[</span><span class="n">nuc_shapes</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-    <span class="n">nuc_shapes</span><span class="p">[</span><span class="s2">&quot;nucleus_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">nuc_shapes</span><span class="o">.</span><span class="n">index</span>
+    <span class="n">nuc_shapes</span><span class="p">[</span><span class="s2">"nucleus_id"</span><span class="p">]</span> <span class="o">=</span> <span class="n">nuc_shapes</span><span class="o">.</span><span class="n">index</span>
     <span class="n">nuc_shapes</span> <span class="o">=</span> <span class="n">nuc_shapes</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="c1"># Compute area before anything else so it is available later</span>
-    <span class="n">nuc_shapes</span><span class="p">[</span><span class="s2">&quot;area&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">nuc_shapes</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">area</span>
-    <span class="n">nucleus_index</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">nuc_shapes</span><span class="p">[</span><span class="s2">&quot;nucleus_id&quot;</span><span class="p">])</span>
+    <span class="n">nuc_shapes</span><span class="p">[</span><span class="s2">"area"</span><span class="p">]</span> <span class="o">=</span> <span class="n">nuc_shapes</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">area</span>
+    <span class="n">nucleus_index</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">nuc_shapes</span><span class="p">[</span><span class="s2">"nucleus_id"</span><span class="p">])</span>
     <span class="n">gene_index</span>    <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">)</span>
 
+    <span class="c1"># ------------------------------------------------------------------ #</span>
     <span class="c1"># 1. Load transcripts, filter unassigned and by quality score         #</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Loading transcripts...&quot;</span><span class="p">)</span>
-    <span class="n">tx</span> <span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;transcripts&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
-    <span class="n">tx</span> <span class="o">=</span> <span class="n">tx</span><span class="p">[</span><span class="n">tx</span><span class="p">[</span><span class="s2">&quot;cell_id&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;UNASSIGNED&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Loading transcripts..."</span><span class="p">)</span>
+    <span class="n">tx</span> <span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">points</span><span class="p">[</span><span class="s2">"transcripts"</span><span class="p">]</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
+    <span class="n">tx</span> <span class="o">=</span> <span class="n">tx</span><span class="p">[</span><span class="n">tx</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"UNASSIGNED"</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">before</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">tx</span><span class="p">)</span>
-    <span class="n">tx</span> <span class="o">=</span> <span class="n">tx</span><span class="p">[</span><span class="n">tx</span><span class="p">[</span><span class="s2">&quot;qv&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">min_qv</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Transcripts after qv &gt;= </span><span class="si">{</span><span class="n">min_qv</span><span class="si">}</span><span class="s2"> filter: &quot;</span>
-          <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tx</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> (removed </span><span class="si">{</span><span class="n">before</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">tx</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+    <span class="n">tx</span> <span class="o">=</span> <span class="n">tx</span><span class="p">[</span><span class="n">tx</span><span class="p">[</span><span class="s2">"qv"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">min_qv</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Transcripts after qv &gt;= </span><span class="si">{</span><span class="n">min_qv</span><span class="si">}</span><span class="s2"> filter: "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tx</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> (removed </span><span class="si">{</span><span class="n">before</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">tx</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
 
     <span class="n">original_total</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
     <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tx</span><span class="p">)</span> <span class="o">-</span> <span class="n">original_total</span><span class="p">)</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">original_total</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.05</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;  WARNING: filtered transcript count (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tx</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">) differs &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;from original table total counts (</span><span class="si">{</span><span class="n">original_total</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">) by more &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;than 5%. The original table may have been built with a different &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;qv threshold. Consider adjusting min_qv.&quot;</span>
+            <span class="sa">f</span><span class="s2">"  WARNING: filtered transcript count (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tx</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">) differs "</span>
+            <span class="sa">f</span><span class="s2">"from original table total counts (</span><span class="si">{</span><span class="n">original_total</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">) by more "</span>
+            <span class="sa">f</span><span class="s2">"than 5%. The original table may have been built with a different "</span>
+            <span class="sa">f</span><span class="s2">"qv threshold. Consider adjusting min_qv."</span>
         <span class="p">)</span>
 
-    <span class="n">tx_nuc</span> <span class="o">=</span> <span class="n">tx</span><span class="p">[</span><span class="n">tx</span><span class="p">[</span><span class="s2">&quot;overlaps_nucleus&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">tx_nuc</span> <span class="o">=</span> <span class="n">tx</span><span class="p">[</span><span class="n">tx</span><span class="p">[</span><span class="s2">"overlaps_nucleus"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="k">del</span> <span class="n">tx</span>
     <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Nuclear transcripts: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tx_nuc</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Nuclear transcripts: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tx_nuc</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    <span class="c1"># 2. Spatial join: assign each nuclear transcript to a nucleus</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Spatial join: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tx_nuc</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> nuclear transcripts x &quot;</span>
-          <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">nuc_shapes</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> nuclei...&quot;</span><span class="p">)</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="c1"># 2. Spatial join: assign each nuclear transcript to a nucleus         #</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Spatial join: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tx_nuc</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> nuclear transcripts x "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">nuc_shapes</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> nuclei..."</span><span class="p">)</span>
 
     <span class="n">tx_nuc_gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span>
         <span class="n">tx_nuc</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-        <span class="n">geometry</span><span class="o">=</span><span class="n">gpd</span><span class="o">.</span><span class="n">points_from_xy</span><span class="p">(</span><span class="n">tx_nuc</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">tx_nuc</span><span class="p">[</span><span class="s2">&quot;y&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">),</span>
+        <span class="n">geometry</span><span class="o">=</span><span class="n">gpd</span><span class="o">.</span><span class="n">points_from_xy</span><span class="p">(</span><span class="n">tx_nuc</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">tx_nuc</span><span class="p">[</span><span class="s2">"y"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">),</span>
         <span class="n">crs</span><span class="o">=</span><span class="n">nuc_shapes</span><span class="o">.</span><span class="n">crs</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="k">del</span> <span class="n">tx_nuc</span>
@@ -940,48 +833,50 @@ and <code>"adata_fibers_per_nucleus"</code>.</p>
 
     <span class="n">joined</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">sjoin</span><span class="p">(</span>
         <span class="n">tx_nuc_gdf</span><span class="p">,</span>
-        <span class="n">nuc_shapes</span><span class="p">[[</span><span class="s2">&quot;nucleus_id&quot;</span><span class="p">,</span> <span class="s2">&quot;cell_id&quot;</span><span class="p">,</span> <span class="s2">&quot;label_id&quot;</span><span class="p">,</span> <span class="s2">&quot;geometry&quot;</span><span class="p">]],</span>
-        <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">,</span>
-        <span class="n">predicate</span><span class="o">=</span><span class="s2">&quot;within&quot;</span><span class="p">,</span>
+        <span class="n">nuc_shapes</span><span class="p">[[</span><span class="s2">"nucleus_id"</span><span class="p">,</span> <span class="s2">"cell_id"</span><span class="p">,</span> <span class="s2">"label_id"</span><span class="p">,</span> <span class="s2">"geometry"</span><span class="p">]],</span>
+        <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
+        <span class="n">predicate</span><span class="o">=</span><span class="s2">"within"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="k">del</span> <span class="n">tx_nuc_gdf</span>
     <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
 
-    <span class="n">unmatched</span> <span class="o">=</span> <span class="n">joined</span><span class="p">[</span><span class="s2">&quot;index_right&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">unmatched</span> <span class="o">=</span> <span class="n">joined</span><span class="p">[</span><span class="s2">"index_right"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">unmatched</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  WARNING: </span><span class="si">{</span><span class="n">unmatched</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> nuclear transcripts could not be &quot;</span>
-              <span class="sa">f</span><span class="s2">&quot;assigned to a specific nucleus (edge/boundary cases) — excluded.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  WARNING: </span><span class="si">{</span><span class="n">unmatched</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> nuclear transcripts could not be "</span>
+              <span class="sa">f</span><span class="s2">"assigned to a specific nucleus (edge/boundary cases) — excluded."</span><span class="p">)</span>
 
-    <span class="n">joined</span> <span class="o">=</span> <span class="n">joined</span><span class="p">[</span><span class="n">joined</span><span class="p">[</span><span class="s2">&quot;index_right&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">joined</span> <span class="o">=</span> <span class="n">joined</span><span class="p">[</span><span class="n">joined</span><span class="p">[</span><span class="s2">"index_right"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
     <span class="c1"># Map integer index_right to nucleus_id string</span>
-    <span class="n">joined</span><span class="p">[</span><span class="s2">&quot;nucleus_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">joined</span><span class="p">[</span><span class="s2">&quot;index_right&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
-        <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">nuc_shapes</span><span class="p">[</span><span class="s2">&quot;nucleus_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nuc_shapes</span><span class="p">)))</span>
+    <span class="n">joined</span><span class="p">[</span><span class="s2">"nucleus_id"</span><span class="p">]</span> <span class="o">=</span> <span class="n">joined</span><span class="p">[</span><span class="s2">"index_right"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+        <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">nuc_shapes</span><span class="p">[</span><span class="s2">"nucleus_id"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nuc_shapes</span><span class="p">)))</span>
     <span class="p">)</span>
 
-    <span class="c1"># 3. Build sparse count matrix using Categorical codes</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="c1"># 3. Build sparse count matrix using Categorical codes                 #</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
     <span class="n">nuc_cat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Categorical</span><span class="p">(</span>
-        <span class="n">joined</span><span class="p">[</span><span class="s2">&quot;nucleus_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">),</span>
+        <span class="n">joined</span><span class="p">[</span><span class="s2">"nucleus_id"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">),</span>
         <span class="n">categories</span><span class="o">=</span><span class="n">nucleus_index</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">),</span>
     <span class="p">)</span>
     <span class="n">gene_cat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Categorical</span><span class="p">(</span>
-        <span class="n">joined</span><span class="p">[</span><span class="s2">&quot;feature_name&quot;</span><span class="p">],</span>
+        <span class="n">joined</span><span class="p">[</span><span class="s2">"feature_name"</span><span class="p">],</span>
         <span class="n">categories</span><span class="o">=</span><span class="n">gene_index</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="n">valid</span> <span class="o">=</span> <span class="p">(</span><span class="n">nuc_cat</span><span class="o">.</span><span class="n">codes</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">gene_cat</span><span class="o">.</span><span class="n">codes</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Valid transcript-to-nucleus assignments: </span><span class="si">{</span><span class="n">valid</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> &quot;</span>
-          <span class="sa">f</span><span class="s2">&quot;out of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">joined</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Valid transcript-to-nucleus assignments: </span><span class="si">{</span><span class="n">valid</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> "</span>
+          <span class="sa">f</span><span class="s2">"out of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">joined</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">valid</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ERROR: No valid assignments after Categorical mapping.&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  nucleus_id sample:&quot;</span><span class="p">,</span> <span class="n">joined</span><span class="p">[</span><span class="s2">&quot;nucleus_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  nucleus_index sample:&quot;</span><span class="p">,</span> <span class="n">nucleus_index</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  feature_name sample:&quot;</span><span class="p">,</span> <span class="n">joined</span><span class="p">[</span><span class="s2">&quot;feature_name&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  gene_index sample:&quot;</span><span class="p">,</span> <span class="n">gene_index</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"ERROR: No valid assignments after Categorical mapping."</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"  nucleus_id sample:"</span><span class="p">,</span> <span class="n">joined</span><span class="p">[</span><span class="s2">"nucleus_id"</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"  nucleus_index sample:"</span><span class="p">,</span> <span class="n">nucleus_index</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"  feature_name sample:"</span><span class="p">,</span> <span class="n">joined</span><span class="p">[</span><span class="s2">"feature_name"</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"  gene_index sample:"</span><span class="p">,</span> <span class="n">gene_index</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;No transcripts could be assigned to nuclei. &quot;</span>
-            <span class="s2">&quot;Check the debug output above for index mismatches.&quot;</span>
+            <span class="s2">"No transcripts could be assigned to nuclei. "</span>
+            <span class="s2">"Check the debug output above for index mismatches."</span>
         <span class="p">)</span>
 
     <span class="n">nuc_pos</span>  <span class="o">=</span> <span class="n">nuc_cat</span><span class="o">.</span><span class="n">codes</span><span class="p">[</span><span class="n">valid</span><span class="p">]</span>
@@ -991,13 +886,15 @@ and <code>"adata_fibers_per_nucleus"</code>.</p>
         <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nuc_pos</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span> <span class="p">(</span><span class="n">nuc_pos</span><span class="p">,</span> <span class="n">gene_pos</span><span class="p">)),</span>
         <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nucleus_index</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">gene_index</span><span class="p">)),</span>
     <span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  nuc_X total counts: </span><span class="si">{</span><span class="n">nuc_X</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  nuc_X total counts: </span><span class="si">{</span><span class="n">nuc_X</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">del</span> <span class="n">joined</span><span class="p">,</span> <span class="n">nuc_cat</span><span class="p">,</span> <span class="n">gene_cat</span><span class="p">,</span> <span class="n">nuc_pos</span><span class="p">,</span> <span class="n">gene_pos</span>
     <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
 
-    <span class="c1"># 4. Build per-nucleus AnnData</span>
-    <span class="n">nuc_obs</span>       <span class="o">=</span> <span class="n">nuc_shapes</span><span class="p">[[</span><span class="s2">&quot;nucleus_id&quot;</span><span class="p">,</span> <span class="s2">&quot;cell_id&quot;</span><span class="p">,</span> <span class="s2">&quot;label_id&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="c1"># 4. Build per-nucleus AnnData                                         #</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="n">nuc_obs</span>       <span class="o">=</span> <span class="n">nuc_shapes</span><span class="p">[[</span><span class="s2">"nucleus_id"</span><span class="p">,</span> <span class="s2">"cell_id"</span><span class="p">,</span> <span class="s2">"label_id"</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">nuc_obs</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">nucleus_index</span>
 
     <span class="n">adata_per_nucleus</span> <span class="o">=</span> <span class="n">AnnData</span><span class="p">(</span>
@@ -1008,30 +905,31 @@ and <code>"adata_fibers_per_nucleus"</code>.</p>
     <span class="k">del</span> <span class="n">nuc_X</span>
     <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
 
-    <span class="c1"># 5. Build fiber AnnData by subtracting nuclear counts from original  </span>
-
-    <span class="c1"># per-cell counts — fiber = cytoplasmic only</span>
-    <span class="c1"># Map cell_id -&gt; row position in adata via adata.obs[&quot;cell_id&quot;]</span>
-
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="c1"># 5. Build fiber AnnData by subtracting nuclear counts from original  #</span>
+    <span class="c1"># per-cell counts — fiber = cytoplasmic only                          #</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="c1"># Map cell_id -&gt; row position in adata via adata.obs["cell_id"]</span>
     <span class="n">cell_id_to_pos</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
         <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">)),</span>
-        <span class="n">index</span><span class="o">=</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;cell_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">),</span>
+        <span class="n">index</span><span class="o">=</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">),</span>
     <span class="p">)</span>
 
-    <span class="n">cell_id_series</span>  <span class="o">=</span> <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;cell_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+    <span class="n">cell_id_series</span>  <span class="o">=</span> <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
     <span class="n">nucleus_to_cell</span> <span class="o">=</span> <span class="n">cell_id_series</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">cell_id_to_pos</span><span class="p">)</span>
+
     <span class="n">n_unmapped</span> <span class="o">=</span> <span class="n">nucleus_to_cell</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">n_unmapped</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  WARNING: </span><span class="si">{</span><span class="n">n_unmapped</span><span class="si">}</span><span class="s2"> nuclei could not be mapped to a cell &quot;</span>
-              <span class="sa">f</span><span class="s2">&quot;— excluded from fiber subtraction (expected for nuclei &quot;</span>
-              <span class="sa">f</span><span class="s2">&quot;outside cell boundaries).&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  WARNING: </span><span class="si">{</span><span class="n">n_unmapped</span><span class="si">}</span><span class="s2"> nuclei could not be mapped to a cell "</span>
+              <span class="sa">f</span><span class="s2">"— excluded from fiber subtraction (expected for nuclei "</span>
+              <span class="sa">f</span><span class="s2">"outside cell boundaries)."</span><span class="p">)</span>
 
-    <span class="n">valid_mask</span> <span class="o">=</span> <span class="n">nucleus_to_cell</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">values</span>
+    <span class="n">valid_mask</span>      <span class="o">=</span> <span class="n">nucleus_to_cell</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">values</span>
     <span class="n">valid_positions</span> <span class="o">=</span> <span class="n">nucleus_to_cell</span><span class="p">[</span><span class="n">valid_mask</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
-    <span class="n">n_cells</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">)</span>
-    <span class="n">n_valid</span> <span class="o">=</span> <span class="n">valid_mask</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">n_cells</span>         <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">)</span>
+    <span class="n">n_valid</span>         <span class="o">=</span> <span class="n">valid_mask</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Nuclei mapped to cells: </span><span class="si">{</span><span class="n">n_valid</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">adata_per_nucleus</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Nuclei mapped to cells: </span><span class="si">{</span><span class="n">n_valid</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">adata_per_nucleus</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="n">summation_matrix</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">(</span>
         <span class="p">(</span>
@@ -1041,17 +939,17 @@ and <code>"adata_fibers_per_nucleus"</code>.</p>
         <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">n_cells</span><span class="p">,</span> <span class="n">n_valid</span><span class="p">),</span>
     <span class="p">)</span>
 
-    <span class="n">nuc_X_valid</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">(</span><span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">X</span><span class="p">[</span><span class="n">valid_mask</span><span class="p">])</span>
+    <span class="n">nuc_X_valid</span>         <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">(</span><span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">X</span><span class="p">[</span><span class="n">valid_mask</span><span class="p">])</span>
     <span class="n">nuc_counts_per_cell</span> <span class="o">=</span> <span class="n">summation_matrix</span> <span class="o">@</span> <span class="n">nuc_X_valid</span>
     <span class="k">del</span> <span class="n">summation_matrix</span><span class="p">,</span> <span class="n">nuc_X_valid</span>
     <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  nuc_counts_per_cell shape: </span><span class="si">{</span><span class="n">nuc_counts_per_cell</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  nuc_counts_per_cell total: </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">nuc_counts_per_cell</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  nuc_counts_per_cell shape: </span><span class="si">{</span><span class="n">nuc_counts_per_cell</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  nuc_counts_per_cell total: </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">nuc_counts_per_cell</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Reindex columns to match adata.var_names exactly before subtraction</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">var_names</span><span class="p">)</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">)):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  WARNING: var_names differ — reindexing nuc_counts_per_cell columns...&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"  WARNING: var_names differ — reindexing nuc_counts_per_cell columns..."</span><span class="p">)</span>
         <span class="n">col_pos</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">var_names</span><span class="p">)</span><span class="o">.</span><span class="n">get_indexer</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">)</span>
         <span class="n">present</span> <span class="o">=</span> <span class="n">col_pos</span> <span class="o">&gt;=</span> <span class="mi">0</span>
         <span class="n">reindexed</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">lil_matrix</span><span class="p">((</span><span class="n">n_cells</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">)),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
@@ -1069,14 +967,8 @@ and <code>"adata_fibers_per_nucleus"</code>.</p>
     <span class="n">fiber_X</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">fiber_X</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">a_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">a_max</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
     <span class="n">fiber_X</span><span class="o">.</span><span class="n">eliminate_zeros</span><span class="p">()</span>
 
-    <span class="c1"># print(f&quot;  whole_X total: {int(sp.csr_matrix(adata.X).sum()):,}&quot;)</span>
-    <span class="c1"># print(f&quot;  fiber_X total: {int(fiber_X.sum()):,}&quot;)</span>
-    <span class="c1"># print(f&quot;  nuc_X total:   {int(adata_per_nucleus.X.sum()):,}&quot;)</span>
-    <span class="c1"># print(f&quot;  fiber + nuc should equal whole: &quot;</span>
-    <span class="c1">#       f&quot;{int(fiber_X.sum()) + int(adata_per_nucleus.X.sum()):,}&quot;)</span>
-
-    <span class="n">obsm</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;spatial&quot;</span><span class="p">:</span> <span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="p">[</span><span class="s2">&quot;spatial&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()}</span> <span class="k">if</span> <span class="s2">&quot;spatial&quot;</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">obsm</span> <span class="k">else</span> <span class="p">{}</span>
-    <span class="n">obs</span>  <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;region&quot;</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">obsm</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"spatial"</span><span class="p">:</span> <span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="p">[</span><span class="s2">"spatial"</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()}</span> <span class="k">if</span> <span class="s2">"spatial"</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">obsm</span> <span class="k">else</span> <span class="p">{}</span>
+    <span class="n">obs</span>  <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"region"</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
     <span class="n">adata_fibers</span> <span class="o">=</span> <span class="n">AnnData</span><span class="p">(</span>
         <span class="n">X</span><span class="o">=</span><span class="n">fiber_X</span><span class="p">,</span>
@@ -1087,7 +979,9 @@ and <code>"adata_fibers_per_nucleus"</code>.</p>
     <span class="k">del</span> <span class="n">fiber_X</span>
     <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
 
-    <span class="c1"># 6. QC metrics, areas, fractions and count columns</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="c1"># 6. QC metrics, areas, fractions and count columns                   #</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
     <span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">calculate_qc_metrics</span><span class="p">(</span>
         <span class="n">adata_per_nucleus</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">percent_top</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">log1p</span><span class="o">=</span><span class="kc">False</span>
     <span class="p">)</span>
@@ -1096,70 +990,97 @@ and <code>"adata_fibers_per_nucleus"</code>.</p>
     <span class="p">)</span>
 
     <span class="c1"># Explicit count columns</span>
-    <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;nuclear_counts&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+    <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"nuclear_counts"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
         <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     <span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
-    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;cytoplasmic_counts&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;total_counts&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;total_counts&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;total_counts&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+
+    <span class="c1"># cytoplasmic_counts from fiber_X row sums; restore total_counts to whole-cell</span>
+    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cytoplasmic_counts"</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_counts"</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_counts"</span><span class="p">]</span>       <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_counts"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
 
     <span class="c1"># Per-nucleus area from nuc_shapes</span>
-    <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;area&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;nucleus_id&quot;</span><span class="p">]</span>
-        <span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">nuc_shapes</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;nucleus_id&quot;</span><span class="p">)[</span><span class="s2">&quot;area&quot;</span><span class="p">])</span>
+    <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"area"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"nucleus_id"</span><span class="p">]</span>
+        <span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">nuc_shapes</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"nucleus_id"</span><span class="p">)[</span><span class="s2">"area"</span><span class="p">])</span>
     <span class="p">)</span>
 
     <span class="c1"># Sum nucleus areas per cell from adata_per_nucleus</span>
     <span class="n">nucleus_area_per_cell</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;cell_id&quot;</span><span class="p">)[</span><span class="s2">&quot;area&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"cell_id"</span><span class="p">)[</span><span class="s2">"area"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
     <span class="p">)</span>
     <span class="n">nucleus_area_per_cell</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">nucleus_area_per_cell</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
 
     <span class="c1"># Cell area from adata.obs — already in µm² from XeniumRanger</span>
-    <span class="n">cell_area</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;cell_id&quot;</span><span class="p">)[</span><span class="s2">&quot;cell_area&quot;</span><span class="p">]</span>
+    <span class="n">cell_area</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"cell_id"</span><span class="p">)[</span><span class="s2">"cell_area"</span><span class="p">]</span>
     <span class="n">cell_area</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">cell_area</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
 
-    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;cell_area&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;cell_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">cell_area</span><span class="p">)</span>
+    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cell_area"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">cell_area</span><span class="p">)</span>
     <span class="p">)</span>
-    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;nucleus_area&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;cell_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">nucleus_area_per_cell</span><span class="p">)</span>
+    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"nucleus_area"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">nucleus_area_per_cell</span><span class="p">)</span>
     <span class="p">)</span>
-    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;cytoplasm_area&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;cell_area&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;nucleus_area&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cytoplasm_area"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cell_area"</span><span class="p">]</span> <span class="o">-</span> <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"nucleus_area"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
     <span class="p">)</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;nuc_area_fraction&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;nucleus_area&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;cell_area&quot;</span><span class="p">]</span>
+    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"nuc_area_fraction"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"nucleus_area"</span><span class="p">]</span> <span class="o">/</span> <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cell_area"</span><span class="p">]</span>
     <span class="p">)</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">upper</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
-    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;cytoplasm_area_fraction&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="mi">1</span> <span class="o">-</span> <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;nuc_area_fraction&quot;</span><span class="p">]</span>
+    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cytoplasm_area_fraction"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="mi">1</span> <span class="o">-</span> <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"nuc_area_fraction"</span><span class="p">]</span>
     <span class="p">)</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
-    <span class="c1"># 7. Store into sdata via TableModel.parse</span>
-    <span class="n">region_key</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">uns</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;spatialdata_attrs&quot;</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;region_key&quot;</span><span class="p">,</span> <span class="s2">&quot;region&quot;</span><span class="p">)</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="c1"># 7. Store into sdata via TableModel.parse                             #</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="n">region_key</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">uns</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"spatialdata_attrs"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"region_key"</span><span class="p">,</span> <span class="s2">"region"</span><span class="p">)</span>
 
     <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">region_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Categorical</span><span class="p">(</span>
-        <span class="p">[</span><span class="n">shapes_layer</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">adata_per_nucleus</span><span class="p">)</span>
+        <span class="p">[</span><span class="s2">"nucleus_boundaries_fixed"</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">adata_per_nucleus</span><span class="p">)</span>
     <span class="p">)</span>
-    <span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;adata_per_nucleus&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">TableModel</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span>
+    <span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"adata_per_nucleus"</span><span class="p">]</span> <span class="o">=</span> <span class="n">TableModel</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span>
         <span class="n">adata_per_nucleus</span><span class="p">,</span>
-        <span class="n">region</span><span class="o">=</span><span class="n">shapes_layer</span><span class="p">,</span>
+        <span class="n">region</span><span class="o">=</span><span class="s2">"nucleus_boundaries_fixed"</span><span class="p">,</span>
         <span class="n">region_key</span><span class="o">=</span><span class="n">region_key</span><span class="p">,</span>
-        <span class="n">instance_key</span><span class="o">=</span><span class="s2">&quot;label_id&quot;</span><span class="p">,</span>
+        <span class="n">instance_key</span><span class="o">=</span><span class="s2">"label_id"</span><span class="p">,</span>
     <span class="p">)</span>
 
+    <span class="c1"># Add per-nucleus annotations AFTER TableModel.parse so they are not dropped</span>
+    <span class="n">cells_in_adata</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">))</span>
+    <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"in_cell"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">cells_in_adata</span><span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Map nucleus_count from adata.obs via cell_id — multinucleated cells</span>
+    <span class="c1"># (nucleus_count &gt; 1) are a proxy for muscle fiber cells in unannotated</span>
+    <span class="c1"># muscle biopsy data, since muscle fibers are characteristically multinucleated</span>
+    <span class="n">nucleus_count_map</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"cell_id"</span><span class="p">)[</span><span class="s2">"nucleus_count"</span><span class="p">]</span>
+    <span class="n">nucleus_count_map</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">nucleus_count_map</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+    <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"nucleus_count"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">nucleus_count_map</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"in_multinucleated_cell"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"nucleus_count"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Sync all new columns back into sdata</span>
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"in_cell"</span><span class="p">,</span> <span class="s2">"nucleus_count"</span><span class="p">,</span> <span class="s2">"in_multinucleated_cell"</span><span class="p">]:</span>
+        <span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"adata_per_nucleus"</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">col</span><span class="p">]</span>
+
+    <span class="c1"># Drop total_counts before parse — identical to transcript_counts</span>
+    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span> <span class="o">=</span> <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"total_counts"</span><span class="p">])</span>
     <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">region_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Categorical</span><span class="p">(</span>
-        <span class="p">[</span><span class="s2">&quot;cell_boundaries&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">adata_fibers</span><span class="p">)</span>
+        <span class="p">[</span><span class="s2">"cell_boundaries"</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">adata_fibers</span><span class="p">)</span>
     <span class="p">)</span>
-    <span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;adata_fibers_per_nucleus&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">TableModel</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span>
+    <span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"adata_fibers_per_nucleus"</span><span class="p">]</span> <span class="o">=</span> <span class="n">TableModel</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span>
         <span class="n">adata_fibers</span><span class="p">,</span>
-        <span class="n">region</span><span class="o">=</span><span class="s2">&quot;cell_boundaries&quot;</span><span class="p">,</span>
+        <span class="n">region</span><span class="o">=</span><span class="s2">"cell_boundaries"</span><span class="p">,</span>
         <span class="n">region_key</span><span class="o">=</span><span class="n">region_key</span><span class="p">,</span>
-        <span class="n">instance_key</span><span class="o">=</span><span class="s2">&quot;cell_id&quot;</span><span class="p">,</span>
+        <span class="n">instance_key</span><span class="o">=</span><span class="s2">"cell_id"</span><span class="p">,</span>
     <span class="p">)</span>
 
-    <span class="c1"># print(f&quot;Done. adata_per_nucleus: {adata_per_nucleus.shape}, &quot;</span>
-    <span class="c1">#       f&quot;adata_fibers: {adata_fibers.shape}&quot;)</span>
-    <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span> <span class="o">=</span> <span class="n">adata_fibers</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;total_counts&quot;</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Done. adata_per_nucleus: </span><span class="si">{</span><span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, "</span>
+          <span class="sa">f</span><span class="s2">"adata_fibers: </span><span class="si">{</span><span class="n">adata_fibers</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">adata_per_nucleus</span><span class="p">,</span> <span class="n">adata_fibers</span>
 </code></pre></div></td></tr></table></div>
             </details>

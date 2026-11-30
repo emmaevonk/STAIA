@@ -254,7 +254,7 @@
     <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
     <span class="n">target_sum</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mf">1e4</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    This function normalizes the AnnData object by counts.</span>
 
 <span class="sd">    Parameters</span>
@@ -267,7 +267,7 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">        Annotated data matrix including normalized counts.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># normal normalization (on counts)</span>
     <span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">normalize_total</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">target_sum</span><span class="o">=</span><span class="n">target_sum</span><span class="p">)</span>
     <span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
@@ -282,7 +282,7 @@
 
 
 <h2 id="STAIA.size_normalization" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">size_normalization</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">table_layer</span><span class="o">=</span><span class="s1">&#39;table&#39;</span><span class="p">,</span> <span class="n">shape_layer</span><span class="o">=</span><span class="s1">&#39;cell_boundaries&#39;</span><span class="p">,</span> <span class="n">cellsize_key</span><span class="o">=</span><span class="s1">&#39;shapeSize&#39;</span><span class="p">,</span> <span class="n">cell_id_col</span><span class="o">=</span><span class="s1">&#39;cell_ID&#39;</span><span class="p">,</span> <span class="n">target_sum</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">log1p</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">size_normalization</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">table_layer</span><span class="o">=</span><span class="s1">'table'</span><span class="p">,</span> <span class="n">shape_layer</span><span class="o">=</span><span class="s1">'cell_boundaries'</span><span class="p">,</span> <span class="n">cellsize_key</span><span class="o">=</span><span class="s1">'shapeSize'</span><span class="p">,</span> <span class="n">cell_id_col</span><span class="o">=</span><span class="s1">'cell_ID'</span><span class="p">,</span> <span class="n">target_sum</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">log1p</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
 
 </h2>
 
@@ -465,14 +465,14 @@ convention (GitHub: https://github.com/saeyslab/napari-sparrow/tree/main).</p>
 <span class="normal">116</span>
 <span class="normal">117</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">size_normalization</span><span class="p">(</span>
     <span class="n">sdata</span><span class="p">:</span> <span class="n">SpatialData</span><span class="p">,</span>
-    <span class="n">table_layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;table&quot;</span><span class="p">,</span>
-    <span class="n">shape_layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;cell_boundaries&quot;</span><span class="p">,</span>
-    <span class="n">cellsize_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;shapeSize&quot;</span><span class="p">,</span>
-    <span class="n">cell_id_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;cell_ID&quot;</span><span class="p">,</span>
+    <span class="n">table_layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"table"</span><span class="p">,</span>
+    <span class="n">shape_layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cell_boundaries"</span><span class="p">,</span>
+    <span class="n">cellsize_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"shapeSize"</span><span class="p">,</span>
+    <span class="n">cell_id_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cell_ID"</span><span class="p">,</span>
     <span class="n">target_sum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">100.0</span><span class="p">,</span>
     <span class="n">log1p</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AnnData</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Size-normalize a SpatialData object by cell area, following the SPArrOW </span>
 <span class="sd">    convention (GitHub: https://github.com/saeyslab/napari-sparrow/tree/main).</span>
 
@@ -480,13 +480,13 @@ convention (GitHub: https://github.com/saeyslab/napari-sparrow/tree/main).</p>
 <span class="sd">    ----------</span>
 <span class="sd">    sdata: SpatialData</span>
 <span class="sd">        SpatialData object containing spatial transcriptomic information.</span>
-<span class="sd">    table_layer: str, default &quot;table&quot;</span>
+<span class="sd">    table_layer: str, default "table"</span>
 <span class="sd">        Table layer in the SpatialData object.</span>
-<span class="sd">    shape_layer: str, default &quot;cell_boundaries&quot;</span>
+<span class="sd">    shape_layer: str, default "cell_boundaries"</span>
 <span class="sd">        Shapes layer in the SpatialData object from where area is computed.</span>
-<span class="sd">    cellsize_key: str, default &quot;shapeSize&quot;</span>
+<span class="sd">    cellsize_key: str, default "shapeSize"</span>
 <span class="sd">        Column name for the cell sizes (computed in this function).</span>
-<span class="sd">    cell_id_col: str, default &quot;cell_ID&quot;</span>
+<span class="sd">    cell_id_col: str, default "cell_ID"</span>
 <span class="sd">        Column in object where cell IDs can be found.</span>
 <span class="sd">    target_sum: float, default 100.0</span>
 <span class="sd">        Scaling factor after area normalization (SPArrOW uses 100).</span>
@@ -496,22 +496,22 @@ convention (GitHub: https://github.com/saeyslab/napari-sparrow/tree/main).</p>
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    AnnData with:</span>
-<span class="sd">        - adata.layers[&#39;raw_counts&#39;]: counts before normalization</span>
-<span class="sd">        - adata.layers[&#39;size_normalized&#39;]: size-normalized counts (before log1p)</span>
+<span class="sd">        - adata.layers['raw_counts']: counts before normalization</span>
+<span class="sd">        - adata.layers['size_normalized']: size-normalized counts (before log1p)</span>
 <span class="sd">        - adata.X: log1p-transformed size-normalized counts (if log1p is True)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># check if input data is really sdata</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">AnnData</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Expected input is SpatialData (mandatory layer: shapes). You provided AnnData. Performing counts normalization instead.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Expected input is SpatialData (mandatory layer: shapes). You provided AnnData. Performing counts normalization instead."</span><span class="p">)</span>
         <span class="n">adata</span> <span class="o">=</span> <span class="n">counts_normalized</span><span class="p">(</span><span class="n">sdata</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Counts normalization finished.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Counts normalization finished."</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">adata</span>
 
     <span class="n">adata</span> <span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="n">table_layer</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">gdf</span> <span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="n">shape_layer</span><span class="p">]</span>
     <span class="n">cell_areas</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">area</span>
     <span class="k">if</span> <span class="n">cellsize_key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">cellsize_key</span><span class="si">}</span><span class="s2">&#39; not in the data. Computing </span><span class="si">{</span><span class="n">cellsize_key</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">cellsize_key</span><span class="si">}</span><span class="s2">' not in the data. Computing </span><span class="si">{</span><span class="n">cellsize_key</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
         <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">cellsize_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">cell_id_col</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">cell_areas</span><span class="p">)</span>
 
         <span class="c1"># filter for invalid entries</span>

@@ -91,6 +91,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#STAIA.plot.spatial_clustering.run_banksy">run_banksy</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#STAIA.plot.spatial_clustering.add_banksy">add_banksy</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#cellcharter">CellCharter</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#STAIA.plot.spatial_clustering.run_cellcharter">run_cellcharter</a>
@@ -177,7 +179,7 @@
 
 
 <h2 id="STAIA.plot.spatial_clustering.run_banksy" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">run_banksy</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">coord_keys</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x_centroid&#39;</span><span class="p">,</span> <span class="s1">&#39;y_centroid&#39;</span><span class="p">,</span> <span class="s1">&#39;spatial&#39;</span><span class="p">),</span> <span class="n">resolutions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="n">pca_dims</span><span class="o">=</span><span class="p">[</span><span class="mi">20</span><span class="p">],</span> <span class="n">lambda_list</span><span class="o">=</span><span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="n">max_m</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">nonspatial</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="s1">&#39;banksy_output&#39;</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">run_banksy</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">coord_keys</span><span class="o">=</span><span class="p">(</span><span class="s1">'x_centroid'</span><span class="p">,</span> <span class="s1">'y_centroid'</span><span class="p">,</span> <span class="s1">'spatial'</span><span class="p">),</span> <span class="n">resolutions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="n">pca_dims</span><span class="o">=</span><span class="p">[</span><span class="mi">20</span><span class="p">],</span> <span class="n">lambda_list</span><span class="o">=</span><span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="n">max_m</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">nonspatial</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="s1">'banksy_output'</span><span class="p">)</span></code>
 
 </h2>
 
@@ -299,51 +301,305 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>STAIA/plot/spatial_clustering/_banksy.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 24</span>
-<span class="normal"> 25</span>
-<span class="normal"> 26</span>
-<span class="normal"> 27</span>
-<span class="normal"> 28</span>
-<span class="normal"> 29</span>
-<span class="normal"> 30</span>
-<span class="normal"> 31</span>
-<span class="normal"> 32</span>
-<span class="normal"> 33</span>
-<span class="normal"> 34</span>
-<span class="normal"> 35</span>
-<span class="normal"> 36</span>
-<span class="normal"> 37</span>
-<span class="normal"> 38</span>
-<span class="normal"> 39</span>
-<span class="normal"> 40</span>
-<span class="normal"> 41</span>
-<span class="normal"> 42</span>
-<span class="normal"> 43</span>
-<span class="normal"> 44</span>
-<span class="normal"> 45</span>
-<span class="normal"> 46</span>
-<span class="normal"> 47</span>
-<span class="normal"> 48</span>
-<span class="normal"> 49</span>
-<span class="normal"> 50</span>
-<span class="normal"> 51</span>
-<span class="normal"> 52</span>
-<span class="normal"> 53</span>
-<span class="normal"> 54</span>
-<span class="normal"> 55</span>
-<span class="normal"> 56</span>
-<span class="normal"> 57</span>
-<span class="normal"> 58</span>
-<span class="normal"> 59</span>
-<span class="normal"> 60</span>
-<span class="normal"> 61</span>
-<span class="normal"> 62</span>
-<span class="normal"> 63</span>
-<span class="normal"> 64</span>
-<span class="normal"> 65</span>
-<span class="normal"> 66</span>
-<span class="normal"> 67</span>
-<span class="normal"> 68</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run_banksy</span><span class="p">(</span>
+        <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
+        <span class="n">coord_keys</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"x_centroid"</span><span class="p">,</span> <span class="s2">"y_centroid"</span><span class="p">,</span> <span class="s2">"spatial"</span><span class="p">),</span>
+        <span class="n">resolutions</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+        <span class="n">pca_dims</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">20</span><span class="p">],</span>
+        <span class="n">lambda_list</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span>
+        <span class="n">max_m</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">nonspatial</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">output_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"banksy_output"</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Main pipeline.</span>
+
+<span class="sd">    Assumptions:</span>
+<span class="sd">        - data is already log normalized (either by size or counts)</span>
+<span class="sd">        - data is already filtered</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    adata : AnnData</span>
+<span class="sd">        Annotated data matrix </span>
+<span class="sd">    coord_keys : Tuple[str], default ("x_centroid", "y_centroid", "spatial")</span>
+<span class="sd">        Coordinate keys present in adata.obsm</span>
+<span class="sd">    resolutions : List[float], default [0.5, 1.0]</span>
+<span class="sd">        Leiden resolutions</span>
+<span class="sd">    pca_dims : List[int], default [20]</span>
+<span class="sd">        Amount of dimensions used for the PCA.</span>
+<span class="sd">    lambda_list : List[float], default [0.2, 0.8]</span>
+<span class="sd">        Lambda values used to generate BANKSY matrix</span>
+<span class="sd">    max_m : int, default 1</span>
+<span class="sd">        Int value used to initialize BANKSY</span>
+<span class="sd">    output_path : str, default "banksy_output"</span>
+<span class="sd">        File path to the BANKSY output.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    results_df, banksy_matrix</span>
+<span class="sd">        Results of BANKSY</span>
+<span class="sd">    """</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Please take into account that running the BANKSY algorithm can take "</span> \
+          <span class="s2">"a while before finishing. Have patience... "</span><span class="p">)</span>
+    <span class="n">adata</span> <span class="o">=</span> <span class="n">_preprocess</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+
+    <span class="c1"># initialize banksy</span>
+    <span class="n">banksy_dict</span> <span class="o">=</span> <span class="n">initialize_banksy</span><span class="p">(</span>
+        <span class="n">adata</span><span class="p">,</span> 
+        <span class="n">coord_keys</span><span class="o">=</span><span class="n">coord_keys</span><span class="p">,</span>
+        <span class="n">num_neighbours</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+        <span class="n">nbr_weight_decay</span><span class="o">=</span><span class="s2">"scaled_gaussian"</span><span class="p">,</span>
+        <span class="n">max_m</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">plt_edge_hist</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">plt_nbr_weights</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">plt_agf_angles</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">plt_theta</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
+
+    <span class="n">banksy_dict</span><span class="p">,</span> <span class="n">banksy_matrix</span> <span class="o">=</span> <span class="n">generate_banksy_matrix</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">banksy_dict</span><span class="p">,</span> <span class="n">lambda_list</span><span class="p">,</span> <span class="n">max_m</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">nonspatial</span><span class="p">:</span>
+        <span class="n">banksy_dict</span><span class="p">[</span><span class="s2">"nonspatial"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="mf">0.0</span><span class="p">:</span> <span class="p">{</span><span class="s2">"adata"</span><span class="p">:</span> <span class="n">concatenate_all</span><span class="p">([</span><span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="p">],</span> <span class="mi">0</span><span class="p">,</span> <span class="n">adata</span><span class="o">=</span><span class="n">adata</span><span class="p">),</span> <span class="p">}</span>
+        <span class="p">}</span>
+
+    <span class="n">pca_umap</span><span class="p">(</span><span class="n">banksy_dict</span><span class="p">,</span>
+            <span class="n">pca_dims</span> <span class="o">=</span> <span class="n">pca_dims</span><span class="p">,</span>
+            <span class="n">add_umap</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="n">plt_remaining_var</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="n">results_df</span><span class="p">,</span> <span class="n">max_num_labels</span> <span class="o">=</span> <span class="n">run_Leiden_partition</span><span class="p">(</span>
+        <span class="n">banksy_dict</span><span class="p">,</span>
+        <span class="n">resolutions</span><span class="p">,</span>
+        <span class="n">num_nn</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+        <span class="n">num_iterations</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">partition_seed</span> <span class="o">=</span> <span class="mi">1234</span><span class="p">,</span>
+        <span class="n">match_labels</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">c_map</span> <span class="o">=</span>  <span class="s1">'tab20'</span> <span class="c1"># specify color map</span>
+    <span class="n">weights_graph</span> <span class="o">=</span>  <span class="n">banksy_dict</span><span class="p">[</span><span class="s1">'scaled_gaussian'</span><span class="p">][</span><span class="s1">'weights'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="n">plot_results</span><span class="p">(</span>
+        <span class="n">results_df</span><span class="p">,</span>
+        <span class="n">weights_graph</span><span class="p">,</span>
+        <span class="n">c_map</span><span class="p">,</span>
+        <span class="n">match_labels</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">coord_keys</span> <span class="o">=</span> <span class="n">coord_keys</span><span class="p">,</span>
+        <span class="n">max_num_labels</span>  <span class="o">=</span>  <span class="n">max_num_labels</span><span class="p">,</span> 
+        <span class="n">save_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s1">'tmp_png'</span><span class="p">),</span>
+        <span class="n">save_fig</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="c1"># save the spatial map of all clusters</span>
+        <span class="n">save_seperate_fig</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="c1"># save the figure of all clusters plotted seperately</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">results_df</span><span class="p">,</span> <span class="n">banksy_matrix</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="STAIA.plot.spatial_clustering.add_banksy" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">add_banksy</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">results_df</span><span class="p">,</span> <span class="n">lambda_param</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">key_added</span><span class="o">=</span><span class="s1">'banksy_domain'</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Add the BANKSY domains of one lambda / resolution combination to <code>adata</code>.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>adata</code></b>
+                  (<code><span title="anndata.AnnData">AnnData</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Annotated data matrix the domains are added to.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>results_df</code></b>
+                  (<code><span title="pandas.DataFrame">DataFrame</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>First output of :func:<code>run_banksy</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>lambda_param</code></b>
+                  (<code><span title="float">float</span></code>, default:
+                      <code>0.8</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Lambda value to use. Must be in the <code>lambda_list</code> given to run_banksy.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>resolution</code></b>
+                  (<code><span title="float">float</span></code>, default:
+                      <code>1.0</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Leiden resolution to use. Must be in the <code>resolutions</code> given to run_banksy.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>key_added</code></b>
+                  (<code><span title="str">str</span></code>, default:
+                      <code>&#34;banksy_domain&#34;</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Column in <code>adata.obs</code> where the domains are stored.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="anndata.AnnData">AnnData</span></code>
+              –
+              <div class="doc-md-description">
+                <p><code>adata</code> with the BANKSY domains in <code>adata.obs[key_added]</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">results_df</span><span class="p">,</span> <span class="n">banksy_matrix</span> <span class="o">=</span> <span class="n">run_banksy</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">adata</span> <span class="o">=</span> <span class="n">add_banksy</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">results_df</span><span class="p">,</span> <span class="n">lambda_param</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>STAIA/plot/spatial_clustering/_banksy.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 68</span>
 <span class="normal"> 69</span>
 <span class="normal"> 70</span>
 <span class="normal"> 71</span>
@@ -391,99 +647,65 @@
 <span class="normal">113</span>
 <span class="normal">114</span>
 <span class="normal">115</span>
-<span class="normal">116</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run_banksy</span><span class="p">(</span>
-        <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
-        <span class="n">coord_keys</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;x_centroid&quot;</span><span class="p">,</span> <span class="s2">&quot;y_centroid&quot;</span><span class="p">,</span> <span class="s2">&quot;spatial&quot;</span><span class="p">),</span>
-        <span class="n">resolutions</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
-        <span class="n">pca_dims</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">20</span><span class="p">],</span>
-        <span class="n">lambda_list</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span>
-        <span class="n">max_m</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-        <span class="n">nonspatial</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="n">output_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;banksy_output&quot;</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_banksy</span><span class="p">(</span>
+    <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
+    <span class="n">results_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">lambda_param</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.8</span><span class="p">,</span>
+    <span class="n">resolution</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">key_added</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"banksy_domain"</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Main pipeline.</span>
-
-<span class="sd">    Assumptions:</span>
-<span class="sd">        - data is already log normalized (either by size or counts)</span>
-<span class="sd">        - data is already filtered</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Add the BANKSY domains of one lambda / resolution combination to ``adata``.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    adata : AnnData</span>
-<span class="sd">        Annotated data matrix </span>
-<span class="sd">    coord_keys : Tuple[str], default (&quot;x_centroid&quot;, &quot;y_centroid&quot;, &quot;spatial&quot;)</span>
-<span class="sd">        Coordinate keys present in adata.obsm</span>
-<span class="sd">    resolutions : List[float], default [0.5, 1.0]</span>
-<span class="sd">        Leiden resolutions</span>
-<span class="sd">    pca_dims : List[int], default [20]</span>
-<span class="sd">        Amount of dimensions used for the PCA.</span>
-<span class="sd">    lambda_list : List[float], default [0.2, 0.8]</span>
-<span class="sd">        Lambda values used to generate BANKSY matrix</span>
-<span class="sd">    max_m : int, default 1</span>
-<span class="sd">        Int value used to initialize BANKSY</span>
-<span class="sd">    output_path : str, default &quot;banksy_output&quot;</span>
-<span class="sd">        File path to the BANKSY output.</span>
+<span class="sd">        Annotated data matrix the domains are added to.</span>
+<span class="sd">    results_df : pd.DataFrame</span>
+<span class="sd">        First output of :func:`run_banksy`.</span>
+<span class="sd">    lambda_param : float, default 0.8</span>
+<span class="sd">        Lambda value to use. Must be in the ``lambda_list`` given to run_banksy.</span>
+<span class="sd">    resolution : float, default 1.0</span>
+<span class="sd">        Leiden resolution to use. Must be in the ``resolutions`` given to run_banksy.</span>
+<span class="sd">    key_added : str, default "banksy_domain"</span>
+<span class="sd">        Column in ``adata.obs`` where the domains are stored.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    results_df, banksy_matrix</span>
-<span class="sd">        Results of BANKSY</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Please take into account that running the BANKSY algorithm can take &quot;</span> \
-          <span class="s2">&quot;a while before finishing. Have patience... &quot;</span><span class="p">)</span>
-    <span class="n">adata</span> <span class="o">=</span> <span class="n">_preprocess</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+<span class="sd">    AnnData</span>
+<span class="sd">        ``adata`` with the BANKSY domains in ``adata.obs[key_added]``.</span>
 
-    <span class="c1"># initialize banksy</span>
-    <span class="n">banksy_dict</span> <span class="o">=</span> <span class="n">initialize_banksy</span><span class="p">(</span>
-        <span class="n">adata</span><span class="p">,</span> 
-        <span class="n">coord_keys</span><span class="o">=</span><span class="n">coord_keys</span><span class="p">,</span>
-        <span class="n">num_neighbours</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
-        <span class="n">nbr_weight_decay</span><span class="o">=</span><span class="s2">&quot;scaled_gaussian&quot;</span><span class="p">,</span>
-        <span class="n">max_m</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-        <span class="n">plt_edge_hist</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">plt_nbr_weights</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">plt_agf_angles</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-        <span class="n">plt_theta</span><span class="o">=</span><span class="kc">True</span>
-    <span class="p">)</span>
-
-    <span class="n">banksy_dict</span><span class="p">,</span> <span class="n">banksy_matrix</span> <span class="o">=</span> <span class="n">generate_banksy_matrix</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">banksy_dict</span><span class="p">,</span> <span class="n">lambda_list</span><span class="p">,</span> <span class="n">max_m</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">nonspatial</span><span class="p">:</span>
-        <span class="n">banksy_dict</span><span class="p">[</span><span class="s2">&quot;nonspatial&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="mf">0.0</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;adata&quot;</span><span class="p">:</span> <span class="n">concatenate_all</span><span class="p">([</span><span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="p">],</span> <span class="mi">0</span><span class="p">,</span> <span class="n">adata</span><span class="o">=</span><span class="n">adata</span><span class="p">),</span> <span class="p">}</span>
-        <span class="p">}</span>
-
-    <span class="n">pca_umap</span><span class="p">(</span><span class="n">banksy_dict</span><span class="p">,</span>
-            <span class="n">pca_dims</span> <span class="o">=</span> <span class="n">pca_dims</span><span class="p">,</span>
-            <span class="n">add_umap</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-            <span class="n">plt_remaining_var</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; results_df, banksy_matrix = run_banksy(adata)</span>
+<span class="sd">    &gt;&gt;&gt; adata = add_banksy(adata, results_df, lambda_param=0.8, resolution=1.0)</span>
+<span class="sd">    """</span>
+    <span class="n">spatial</span> <span class="o">=</span> <span class="n">results_df</span><span class="p">[</span><span class="n">results_df</span><span class="p">[</span><span class="s2">"decay"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"nonspatial"</span><span class="p">]</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="n">spatial</span><span class="p">[</span>
+        <span class="p">(</span><span class="n">spatial</span><span class="p">[</span><span class="s2">"lambda_param"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="o">==</span> <span class="nb">round</span><span class="p">(</span><span class="n">lambda_param</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+        <span class="o">&amp;</span> <span class="p">(</span><span class="n">spatial</span><span class="p">[</span><span class="s2">"resolution"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="o">==</span> <span class="nb">round</span><span class="p">(</span><span class="n">resolution</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"No BANKSY run found for lambda_param=</span><span class="si">{</span><span class="n">lambda_param</span><span class="si">}</span><span class="s2">, resolution=</span><span class="si">{</span><span class="n">resolution</span><span class="si">}</span><span class="s2">. "</span>
+            <span class="sa">f</span><span class="s2">"Available lambdas: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">spatial</span><span class="p">[</span><span class="s1">'lambda_param'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span><span class="si">}</span><span class="s2">, "</span>
+            <span class="sa">f</span><span class="s2">"resolutions: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">spatial</span><span class="p">[</span><span class="s1">'resolution'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span><span class="si">}</span><span class="s2">."</span>
         <span class="p">)</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
-    <span class="n">results_df</span><span class="p">,</span> <span class="n">max_num_labels</span> <span class="o">=</span> <span class="n">run_Leiden_partition</span><span class="p">(</span>
-        <span class="n">banksy_dict</span><span class="p">,</span>
-        <span class="n">resolutions</span><span class="p">,</span>
-        <span class="n">num_nn</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
-        <span class="n">num_iterations</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
-        <span class="n">partition_seed</span> <span class="o">=</span> <span class="mi">1234</span><span class="p">,</span>
-        <span class="n">match_labels</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="p">)</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"relabeled"</span><span class="p">]</span> <span class="k">if</span> <span class="s2">"relabeled"</span> <span class="ow">in</span> <span class="n">row</span><span class="o">.</span><span class="n">index</span> <span class="k">else</span> <span class="n">row</span><span class="p">[</span><span class="s2">"labels"</span><span class="p">]</span>
+    <span class="n">domains</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">labels</span><span class="o">.</span><span class="n">dense</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">row</span><span class="p">[</span><span class="s2">"adata"</span><span class="p">]</span><span class="o">.</span><span class="n">obs_names</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+    <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">key_added</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Categorical</span><span class="p">(</span><span class="n">domains</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">))</span>
 
-    <span class="n">c_map</span> <span class="o">=</span>  <span class="s1">&#39;tab20&#39;</span> <span class="c1"># specify color map</span>
-    <span class="n">weights_graph</span> <span class="o">=</span>  <span class="n">banksy_dict</span><span class="p">[</span><span class="s1">&#39;scaled_gaussian&#39;</span><span class="p">][</span><span class="s1">&#39;weights&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Added </span><span class="si">{</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">key_added</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> BANKSY domains to adata.obs['</span><span class="si">{</span><span class="n">key_added</span><span class="si">}</span><span class="s2">'] "</span>
+          <span class="sa">f</span><span class="s2">"(lambda=</span><span class="si">{</span><span class="n">lambda_param</span><span class="si">}</span><span class="s2">, resolution=</span><span class="si">{</span><span class="n">resolution</span><span class="si">}</span><span class="s2">)."</span><span class="p">)</span>
 
-    <span class="n">plot_results</span><span class="p">(</span>
-        <span class="n">results_df</span><span class="p">,</span>
-        <span class="n">weights_graph</span><span class="p">,</span>
-        <span class="n">c_map</span><span class="p">,</span>
-        <span class="n">match_labels</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="n">coord_keys</span> <span class="o">=</span> <span class="n">coord_keys</span><span class="p">,</span>
-        <span class="n">max_num_labels</span>  <span class="o">=</span>  <span class="n">max_num_labels</span><span class="p">,</span> 
-        <span class="n">save_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s1">&#39;tmp_png&#39;</span><span class="p">),</span>
-        <span class="n">save_fig</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="c1"># save the spatial map of all clusters</span>
-        <span class="n">save_seperate_fig</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="c1"># save the figure of all clusters plotted seperately</span>
-    <span class="p">)</span>
-    <span class="k">return</span> <span class="n">results_df</span><span class="p">,</span> <span class="n">banksy_matrix</span>
+    <span class="k">return</span> <span class="n">adata</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -530,7 +752,7 @@
 
 
 <h2 id="STAIA.plot.spatial_clustering.run_cellcharter" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">run_cellcharter</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_clusters</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">epoch</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">library_key</span><span class="o">=</span><span class="s1">&#39;sample&#39;</span><span class="p">,</span> <span class="n">force_recompute</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">accelerator</span><span class="o">=</span><span class="s1">&#39;cpu&#39;</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">run_cellcharter</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_clusters</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">epoch</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">library_key</span><span class="o">=</span><span class="s1">'sample'</span><span class="p">,</span> <span class="n">force_recompute</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">accelerator</span><span class="o">=</span><span class="s1">'cpu'</span><span class="p">)</span></code>
 
 </h2>
 
@@ -695,8 +917,8 @@ reproducibility across runs.</li>
 
 <p><span class="doc-section-title">Examples:</span></p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">prepare_cellcharter</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">stability_cellcharter</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;results/&quot;</span><span class="p">))</span>  <span class="c1"># pick n_clusters from the plot</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">run_cellcharter</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_clusters</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;results/&quot;</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stability_cellcharter</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"results/"</span><span class="p">))</span>  <span class="c1"># pick n_clusters from the plot</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">run_cellcharter</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_clusters</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"results/"</span><span class="p">))</span>
 </code></pre></div>
 
 
@@ -807,16 +1029,16 @@ reproducibility across runs.</li>
         <span class="n">output_dir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">plot</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="n">epoch</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20</span><span class="p">,</span>
-        <span class="n">library_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;sample&quot;</span><span class="p">,</span>
+        <span class="n">library_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"sample"</span><span class="p">,</span>
         <span class="n">force_recompute</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="n">accelerator</span><span class="o">=</span><span class="s2">&quot;cpu&quot;</span>
+        <span class="n">accelerator</span><span class="o">=</span><span class="s2">"cpu"</span>
     <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    End-to-end CellCharter pipeline for spatial domain identification.</span>
 
 <span class="sd">    Orchestrate the full analysis pipeline:</span>
 <span class="sd">    1. Dimensionality reduction via scVI and neighbor embedding aggregation</span>
-<span class="sd">       (skipped if ``adata.obsm[&quot;X_cellcharter&quot;]`` already exists — e.g. from</span>
+<span class="sd">       (skipped if ``adata.obsm["X_cellcharter"]`` already exists — e.g. from</span>
 <span class="sd">       a prior call to :func:`prepare_cellcharter` or :func:`stability_cellcharter` —</span>
 <span class="sd">       unless ``force_recompute=True``)</span>
 <span class="sd">    2. Gaussian Mixture Model clustering into ``n_clusters`` spatial domains</span>
@@ -837,22 +1059,22 @@ reproducibility across runs.</li>
 <span class="sd">        saved to disk.</span>
 <span class="sd">    plot : bool, optional</span>
 <span class="sd">        If ``True``, display the scVI training loss curve after model fitting</span>
-<span class="sd">        (only relevant if ``X_cellcharter`` doesn&#39;t already exist, or if</span>
+<span class="sd">        (only relevant if ``X_cellcharter`` doesn't already exist, or if</span>
 <span class="sd">        ``force_recompute=True``).</span>
 <span class="sd">        Default is ``True``.</span>
 <span class="sd">    epoch: int, default 20</span>
 <span class="sd">        Maximum number of training epochs. Only takes effect if</span>
-<span class="sd">        ``X_cellcharter`` doesn&#39;t already exist or ``force_recompute=True``</span>
-<span class="sd">        — otherwise it&#39;s silently unused, so a warning is printed if it</span>
+<span class="sd">        ``X_cellcharter`` doesn't already exist or ``force_recompute=True``</span>
+<span class="sd">        — otherwise it's silently unused, so a warning is printed if it</span>
 <span class="sd">        differs from being applied.</span>
-<span class="sd">    library_key : str, default &quot;sample&quot;</span>
+<span class="sd">    library_key : str, default "sample"</span>
 <span class="sd">        Column in ``adata.obs`` used to distinguish tissue sections or </span>
 <span class="sd">        samples. Same caveat as ``epoch`` above.</span>
 <span class="sd">    force_recompute : bool, default False</span>
 <span class="sd">        If ``True``, always re-run scVI + neighbor aggregation even if</span>
-<span class="sd">        ``adata.obsm[&quot;X_cellcharter&quot;]`` already exists, using the ``epoch``</span>
+<span class="sd">        ``adata.obsm["X_cellcharter"]`` already exists, using the ``epoch``</span>
 <span class="sd">        and ``library_key`` given here.</span>
-<span class="sd">    accelerator : str, default &quot;cpu&quot;</span>
+<span class="sd">    accelerator : str, default "cpu"</span>
 <span class="sd">        parameter showing either `gpu` or `cpu`</span>
 
 <span class="sd">    Returns</span>
@@ -861,46 +1083,46 @@ reproducibility across runs.</li>
 <span class="sd">        Results are saved to disk as ``adata_with_spatial_domains.h5ad``</span>
 <span class="sd">        (gzip-compressed). The ``adata`` object is modified in-place with</span>
 <span class="sd">        the following additions:</span>
-<span class="sd">        - ``adata.obsm[&quot;X_scVI&quot;]``: scVI latent representation (float32), if not already present</span>
-<span class="sd">        - ``adata.obsp[&quot;spatial_connectivities&quot;]``: spatial connectivity matrix, if not already present</span>
-<span class="sd">        - ``adata.obsm[&quot;X_cellcharter&quot;]``: aggregated neighbor embeddings, if not already present</span>
-<span class="sd">        - ``adata.obs[&quot;spatial_domain&quot;]``: predicted spatial domain labels</span>
+<span class="sd">        - ``adata.obsm["X_scVI"]``: scVI latent representation (float32), if not already present</span>
+<span class="sd">        - ``adata.obsp["spatial_connectivities"]``: spatial connectivity matrix, if not already present</span>
+<span class="sd">        - ``adata.obsm["X_cellcharter"]``: aggregated neighbor embeddings, if not already present</span>
+<span class="sd">        - ``adata.obs["spatial_domain"]``: predicted spatial domain labels</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
 <span class="sd">    - Global random seeds are fixed to ``12345`` via ``seed_everything`` for</span>
 <span class="sd">    reproducibility across runs.</span>
-<span class="sd">    - Scanpy&#39;s figure output directory is set to ``output_dir`` when provided.</span>
+<span class="sd">    - Scanpy's figure output directory is set to ``output_dir`` when provided.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; prepare_cellcharter(adata)</span>
-<span class="sd">    &gt;&gt;&gt; stability_cellcharter(adata, output_dir=Path(&quot;results/&quot;))  # pick n_clusters from the plot</span>
-<span class="sd">    &gt;&gt;&gt; run_cellcharter(adata, n_clusters=7, output_dir=Path(&quot;results/&quot;))</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    &gt;&gt;&gt; stability_cellcharter(adata, output_dir=Path("results/"))  # pick n_clusters from the plot</span>
+<span class="sd">    &gt;&gt;&gt; run_cellcharter(adata, n_clusters=7, output_dir=Path("results/"))</span>
+<span class="sd">    """</span>
     <span class="n">seed_everything</span><span class="p">(</span><span class="mi">12345</span><span class="p">)</span>
     <span class="n">scvi</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">seed</span> <span class="o">=</span> <span class="mi">12345</span>
     <span class="k">if</span> <span class="n">output_dir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">sc</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">figdir</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="s2">&quot;X_cellcharter&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">obsm</span> <span class="ow">or</span> <span class="n">force_recompute</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"X_cellcharter"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">obsm</span> <span class="ow">or</span> <span class="n">force_recompute</span><span class="p">:</span>
         <span class="n">adata</span> <span class="o">=</span> <span class="n">prepare_cellcharter</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">epoch</span><span class="o">=</span><span class="n">epoch</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="n">plot</span><span class="p">,</span> <span class="n">library_key</span><span class="o">=</span><span class="n">library_key</span><span class="p">,</span> <span class="n">accelerator</span><span class="o">=</span><span class="n">accelerator</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span>
-            <span class="s2">&quot;adata.obsm[&#39;X_cellcharter&#39;] already exists — reusing it and skipping &quot;</span>
-            <span class="s2">&quot;scVI/neighbor-aggregation. &#39;epoch&#39; and &#39;library_key&#39; had no effect this &quot;</span>
-            <span class="s2">&quot;call. Pass force_recompute=True to recompute from scratch.&quot;</span>
+            <span class="s2">"adata.obsm['X_cellcharter'] already exists — reusing it and skipping "</span>
+            <span class="s2">"scVI/neighbor-aggregation. 'epoch' and 'library_key' had no effect this "</span>
+            <span class="s2">"call. Pass force_recompute=True to recompute from scratch."</span>
         <span class="p">)</span>
 
     <span class="n">adata</span> <span class="o">=</span> <span class="n">_cluster</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_cluster</span><span class="o">=</span><span class="n">n_clusters</span><span class="p">,</span> <span class="n">accelerator</span><span class="o">=</span><span class="n">accelerator</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">output_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">adata</span><span class="o">.</span><span class="n">write_h5ad</span><span class="p">(</span><span class="s2">&quot;adata_with_spatial_domains.h5ad&quot;</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="s2">&quot;gzip&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Written the spatial clusters found by CellCharter to &#39;adata_with_spatial_domains.h5ad&#39;&quot;</span><span class="p">)</span>
+        <span class="n">adata</span><span class="o">.</span><span class="n">write_h5ad</span><span class="p">(</span><span class="s2">"adata_with_spatial_domains.h5ad"</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="s2">"gzip"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Written the spatial clusters found by CellCharter to 'adata_with_spatial_domains.h5ad'"</span><span class="p">)</span>
 
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">adata</span><span class="o">.</span><span class="n">write_h5ad</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">/adata_with_spatial_domains.h5ad&quot;</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="s2">&quot;gzip&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Written the spatial clusters found by CellCharter to &#39;</span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">/adata_with_spatial_domains.h5ad&#39;&quot;</span><span class="p">)</span>
+        <span class="n">adata</span><span class="o">.</span><span class="n">write_h5ad</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">/adata_with_spatial_domains.h5ad"</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="s2">"gzip"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Written the spatial clusters found by CellCharter to '</span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">/adata_with_spatial_domains.h5ad'"</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -911,7 +1133,7 @@ reproducibility across runs.</li>
 
 
 <h2 id="STAIA.plot.spatial_clustering.stability_cellcharter" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">stability_cellcharter</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_clusters</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">max_runs</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">convergence_tol</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">stability_cellcharter</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_clusters</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">max_runs</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">convergence_tol</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span></code>
 
 </h2>
 
@@ -1079,16 +1301,16 @@ internally and created if it doesn't exist yet.</p>
     <span class="n">n_clusters</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
     <span class="n">max_runs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
     <span class="n">convergence_tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span><span class="p">,</span>
-    <span class="n">output_dir</span> <span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+    <span class="n">output_dir</span> <span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="s2">""</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Computes the stability graph of CellCharter, showing the clustering stability.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    adata : AnnData</span>
 <span class="sd">        Annotated data matrix containing CellCharter results — i.e.</span>
-<span class="sd">        ``adata.obsm[&quot;X_cellcharter&quot;]`` must already exist. Call</span>
+<span class="sd">        ``adata.obsm["X_cellcharter"]`` must already exist. Call</span>
 <span class="sd">        :func:`prepare_cellcharter` (or :func:`run_cellcharter`, which calls</span>
 <span class="sd">        it automatically) first.</span>
 <span class="sd">    n_clusters : tuple[int], default (2, 10)</span>
@@ -1099,9 +1321,9 @@ internally and created if it doesn't exist yet.</p>
 <span class="sd">        Convergence tolerance for the clustering stability. If the Mean Absolute Percentage</span>
 <span class="sd">        Error between consecutive iterations is below `convergence_tol` the algorithm stops</span>
 <span class="sd">        at `max_runs`.</span>
-<span class="sd">    output_dir : Path or str, default &quot;&quot;</span>
+<span class="sd">    output_dir : Path or str, default ""</span>
 <span class="sd">        Directory the stability plot is saved to. Coerced to a ``Path``</span>
-<span class="sd">        internally and created if it doesn&#39;t exist yet.</span>
+<span class="sd">        internally and created if it doesn't exist yet.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -1109,13 +1331,13 @@ internally and created if it doesn't exist yet.</p>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    The clustering stability plot is saved as &#39;clustering_stability_cellcharter.png&#39;.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="s2">&quot;X_cellcharter&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="p">:</span>
+<span class="sd">    The clustering stability plot is saved as 'clustering_stability_cellcharter.png'.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="s2">"X_cellcharter"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;adata.obsm[&#39;X_cellcharter&#39;] not found. Run `prepare_cellcharter(adata)` &quot;</span>
-            <span class="s2">&quot;(or `run_cellcharter(adata)`, which calls it automatically) before &quot;</span>
-            <span class="s2">&quot;`stability_cellcharter`.&quot;</span>
+            <span class="s2">"adata.obsm['X_cellcharter'] not found. Run `prepare_cellcharter(adata)` "</span>
+            <span class="s2">"(or `run_cellcharter(adata)`, which calls it automatically) before "</span>
+            <span class="s2">"`stability_cellcharter`."</span>
         <span class="p">)</span>
 
     <span class="n">output_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
@@ -1126,8 +1348,8 @@ internally and created if it doesn't exist yet.</p>
         <span class="n">max_runs</span><span class="o">=</span><span class="n">max_runs</span><span class="p">,</span>
         <span class="n">convergence_tol</span><span class="o">=</span><span class="n">convergence_tol</span>
     <span class="p">)</span>
-    <span class="n">autok</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">use_rep</span><span class="o">=</span><span class="s2">&quot;X_cellcharter&quot;</span><span class="p">)</span>
-    <span class="n">cc</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">autok_stability</span><span class="p">(</span><span class="n">autok</span><span class="p">,</span> <span class="n">save</span><span class="o">=</span><span class="n">output_dir</span> <span class="o">/</span> <span class="s2">&quot;clustering_stability_cellcharter.png&quot;</span><span class="p">)</span>
+    <span class="n">autok</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">use_rep</span><span class="o">=</span><span class="s2">"X_cellcharter"</span><span class="p">)</span>
+    <span class="n">cc</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">autok_stability</span><span class="p">(</span><span class="n">autok</span><span class="p">,</span> <span class="n">save</span><span class="o">=</span><span class="n">output_dir</span> <span class="o">/</span> <span class="s2">"clustering_stability_cellcharter.png"</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1138,7 +1360,7 @@ internally and created if it doesn't exist yet.</p>
 
 
 <h2 id="STAIA.plot.spatial_clustering.prepare_cellcharter" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">prepare_cellcharter</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">epoch</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">library_key</span><span class="o">=</span><span class="s1">&#39;sample&#39;</span><span class="p">,</span> <span class="n">accelerator</span><span class="o">=</span><span class="s1">&#39;cpu&#39;</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">prepare_cellcharter</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">epoch</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">library_key</span><span class="o">=</span><span class="s1">'sample'</span><span class="p">,</span> <span class="n">accelerator</span><span class="o">=</span><span class="s1">'cpu'</span><span class="p">)</span></code>
 
 </h2>
 
@@ -1313,15 +1535,15 @@ run_cellcharter(adata, n_clusters=k, output_dir="results")
         <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
         <span class="n">epoch</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20</span><span class="p">,</span>
         <span class="n">plot</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="n">library_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;sample&quot;</span><span class="p">,</span>
-        <span class="n">accelerator</span><span class="o">=</span><span class="s2">&quot;cpu&quot;</span><span class="p">,</span>
+        <span class="n">library_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"sample"</span><span class="p">,</span>
+        <span class="n">accelerator</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Run CellCharter&#39;s preprocessing pipeline: scVI dimensionality reduction</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Run CellCharter's preprocessing pipeline: scVI dimensionality reduction</span>
 <span class="sd">    followed by spatial neighborhood-graph construction and neighbor</span>
 <span class="sd">    embedding aggregation.</span>
 
-<span class="sd">    This produces ``adata.obsm[&quot;X_cellcharter&quot;]``, the representation used</span>
+<span class="sd">    This produces ``adata.obsm["X_cellcharter"]``, the representation used</span>
 <span class="sd">    by both :func:`stability_cellcharter` (to help choose the number of</span>
 <span class="sd">    spatial domains) and :func:`run_cellcharter` (to perform the final</span>
 <span class="sd">    clustering). Splitting this out of ``run_cellcharter`` means the</span>
@@ -1338,7 +1560,7 @@ run_cellcharter(adata, n_clusters=k, output_dir="results")
 <span class="sd">        training before this limit is reached.</span>
 <span class="sd">    plot : bool, default True</span>
 <span class="sd">        If ``True``, display the scVI training loss curve after model fitting.</span>
-<span class="sd">    library_key : str, default &quot;sample&quot;</span>
+<span class="sd">    library_key : str, default "sample"</span>
 <span class="sd">        Column in ``adata.obs`` used to distinguish tissue sections or</span>
 <span class="sd">        samples.</span>
 
@@ -1346,27 +1568,27 @@ run_cellcharter(adata, n_clusters=k, output_dir="results")
 <span class="sd">    -------</span>
 <span class="sd">    AnnData</span>
 <span class="sd">        The input ``adata`` object, updated in-place with:</span>
-<span class="sd">        - ``adata.obsm[&quot;X_scVI&quot;]``: scVI latent representation (float32)</span>
-<span class="sd">        - ``adata.obsp[&quot;spatial_connectivities&quot;]``: spatial connectivity matrix</span>
-<span class="sd">        - ``adata.obsm[&quot;X_cellcharter&quot;]``: aggregated neighbor embeddings</span>
+<span class="sd">        - ``adata.obsm["X_scVI"]``: scVI latent representation (float32)</span>
+<span class="sd">        - ``adata.obsp["spatial_connectivities"]``: spatial connectivity matrix</span>
+<span class="sd">        - ``adata.obsm["X_cellcharter"]``: aggregated neighbor embeddings</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
 <span class="sd">    Recommended workflow::</span>
 
 <span class="sd">        prepare_cellcharter(adata)</span>
-<span class="sd">        stability_cellcharter(adata, output_dir=&quot;results&quot;)   # inspect plot, pick k</span>
-<span class="sd">        run_cellcharter(adata, n_clusters=k, output_dir=&quot;results&quot;)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        stability_cellcharter(adata, output_dir="results")   # inspect plot, pick k</span>
+<span class="sd">        run_cellcharter(adata, n_clusters=k, output_dir="results")</span>
+<span class="sd">    """</span>
     <span class="n">seed_everything</span><span class="p">(</span><span class="mi">12345</span><span class="p">)</span>
     <span class="n">scvi</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">seed</span> <span class="o">=</span> <span class="mi">12345</span>
-    <span class="n">scvi</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">accelerator</span> <span class="o">=</span> <span class="s2">&quot;cpu&quot;</span>
+    <span class="n">scvi</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">accelerator</span> <span class="o">=</span> <span class="s2">"cpu"</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="n">_dim_red</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">epoch</span><span class="o">=</span><span class="n">epoch</span><span class="p">,</span> <span class="n">accelerator</span><span class="o">=</span><span class="n">accelerator</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">plot</span><span class="p">:</span>
         <span class="n">_plot_epoch</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
 
-    <span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="p">[</span><span class="s2">&quot;X_scVI&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_latent_representation</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="p">[</span><span class="s2">"X_scVI"</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_latent_representation</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
     <span class="n">adata</span> <span class="o">=</span> <span class="n">_neigh_aggr</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">library_key</span><span class="o">=</span><span class="n">library_key</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">adata</span>
 </code></pre></div></td></tr></table></div>
@@ -1415,7 +1637,7 @@ run_cellcharter(adata, n_clusters=k, output_dir="results")
 
 
 <h2 id="STAIA.plot.spatial_clustering.save_gp_dict" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">save_gp_dict</span><span class="p">(</span><span class="n">species</span><span class="o">=</span><span class="s1">&#39;human&#39;</span><span class="p">,</span> <span class="n">save_path</span><span class="o">=</span><span class="s1">&#39;gp_dict&#39;</span><span class="p">,</span> <span class="n">include_mebocost</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">gene_orthologs_mapping_file_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">save_gp_dict</span><span class="p">(</span><span class="n">species</span><span class="o">=</span><span class="s1">'human'</span><span class="p">,</span> <span class="n">save_path</span><span class="o">=</span><span class="s1">'gp_dict'</span><span class="p">,</span> <span class="n">include_mebocost</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">gene_orthologs_mapping_file_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
 
 </h2>
 
@@ -1658,33 +1880,33 @@ skip all extraction and just load and return it, unless
 <span class="normal">495</span>
 <span class="normal">496</span>
 <span class="normal">497</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">save_gp_dict</span><span class="p">(</span>
-    <span class="n">species</span><span class="o">=</span><span class="s2">&quot;human&quot;</span><span class="p">,</span>
-    <span class="n">save_path</span><span class="o">=</span><span class="s2">&quot;gp_dict&quot;</span><span class="p">,</span>
+    <span class="n">species</span><span class="o">=</span><span class="s2">"human"</span><span class="p">,</span>
+    <span class="n">save_path</span><span class="o">=</span><span class="s2">"gp_dict"</span><span class="p">,</span>
     <span class="n">include_mebocost</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">gene_orthologs_mapping_file_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">overwrite</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Build the combined gene-program (GP) dictionary NicheCompass needs for training, from OmniPath (ligand-receptor), NicheNet (ligand-receptor target), and, optionally, MEBOCOST (metabolite-enzyme-sensor) interactions, and cache it to disk.</span>
 
 <span class="sd">    This is meant to be run once per species (it downloads and parses several fairly large reference databases), after which the resulting ``combined_gp_dict.json`` can just be loaded from disk every subsequent training run.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    species : str, default &quot;human&quot;</span>
+<span class="sd">    species : str, default "human"</span>
 <span class="sd">        Species to build gene programs for. Passed through to all three</span>
-<span class="sd">        extraction functions. NicheCompass / MEBOCOST support &quot;human&quot; and</span>
-<span class="sd">        &quot;mouse&quot;.</span>
-<span class="sd">    save_path : str, default &quot;gp_dict&quot;</span>
+<span class="sd">        extraction functions. NicheCompass / MEBOCOST support "human" and</span>
+<span class="sd">        "mouse".</span>
+<span class="sd">    save_path : str, default "gp_dict"</span>
 <span class="sd">        Directory in which all intermediate reference files (OmniPath /</span>
 <span class="sd">        NicheNet networks, MEBOCOST tables) and the final</span>
-<span class="sd">        ``combined_gp_dict.json`` are stored. Created if it doesn&#39;t exist.</span>
+<span class="sd">        ``combined_gp_dict.json`` are stored. Created if it doesn't exist.</span>
 <span class="sd">    include_mebocost : bool, default True</span>
 <span class="sd">        Whether to additionally retrieve MEBOCOST metabolite-sensor gene</span>
-<span class="sd">        programs. MEBOCOST doesn&#39;t ship its interaction tables with the</span>
+<span class="sd">        programs. MEBOCOST doesn't ship its interaction tables with the</span>
 <span class="sd">        `nichecompass` package, so this function downloads the four TSVs</span>
-<span class="sd">        NicheCompass&#39;s own tutorials rely on directly from the</span>
-<span class="sd">        NicheCompass GitHub repo (this is the manual `curl` step you&#39;d</span>
+<span class="sd">        NicheCompass's own tutorials rely on directly from the</span>
+<span class="sd">        NicheCompass GitHub repo (this is the manual `curl` step you'd</span>
 <span class="sd">        otherwise have to run yourself, see ``_download_mebocost_files``</span>
 <span class="sd">        below). If the download fails (e.g. no internet access in this</span>
 <span class="sd">        environment) a warning is printed and MEBOCOST is skipped rather</span>
@@ -1708,39 +1930,39 @@ skip all extraction and just load and return it, unless
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
 <span class="sd">    Requires the `nichecompass` package to be installed and importable.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">combined_gp_dict_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span> <span class="s2">&quot;combined_gp_dict.json&quot;</span><span class="p">)</span>
+    <span class="n">combined_gp_dict_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span> <span class="s2">"combined_gp_dict.json"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">combined_gp_dict_path</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">overwrite</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Found existing combined GP dict at `</span><span class="si">{</span><span class="n">combined_gp_dict_path</span><span class="si">}</span><span class="s2">`, &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;loading it instead of recomputing (pass overwrite=True to &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;force recomputation)&quot;</span>
+            <span class="sa">f</span><span class="s2">"Found existing combined GP dict at `</span><span class="si">{</span><span class="n">combined_gp_dict_path</span><span class="si">}</span><span class="s2">`, "</span>
+            <span class="sa">f</span><span class="s2">"loading it instead of recomputing (pass overwrite=True to "</span>
+            <span class="sa">f</span><span class="s2">"force recomputation)"</span>
         <span class="p">)</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">combined_gp_dict_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">combined_gp_dict_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Etracting OmniPath ligand-receptor programs...&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Etracting OmniPath ligand-receptor programs..."</span><span class="p">)</span>
     <span class="n">omnipath_gp_dict</span> <span class="o">=</span> <span class="n">extract_gp_dict_from_omnipath_lr_interactions</span><span class="p">(</span>
         <span class="n">species</span><span class="o">=</span><span class="n">species</span><span class="p">,</span>
         <span class="n">load_from_disk</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">save_to_disk</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">lr_network_file_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">save_path</span><span class="si">}</span><span class="s2">/omnipath_lr_network.csv&quot;</span><span class="p">,</span>
+        <span class="n">lr_network_file_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">save_path</span><span class="si">}</span><span class="s2">/omnipath_lr_network.csv"</span><span class="p">,</span>
         <span class="n">gene_orthologs_mapping_file_path</span><span class="o">=</span><span class="n">gene_orthologs_mapping_file_path</span><span class="p">,</span>
         <span class="n">plot_gp_gene_count_distributions</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Extracting NicheNet ligand-receptor-target gene programs...&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Extracting NicheNet ligand-receptor-target gene programs..."</span><span class="p">)</span>
     <span class="n">nichenet_gp_dict</span> <span class="o">=</span> <span class="n">extract_gp_dict_from_nichenet_lrt_interactions</span><span class="p">(</span>
         <span class="n">species</span><span class="o">=</span><span class="n">species</span><span class="p">,</span>
-        <span class="n">version</span><span class="o">=</span><span class="s2">&quot;v2&quot;</span><span class="p">,</span>
+        <span class="n">version</span><span class="o">=</span><span class="s2">"v2"</span><span class="p">,</span>
         <span class="n">keep_target_genes_ratio</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span>
         <span class="n">max_n_target_genes_per_gp</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span>
         <span class="n">load_from_disk</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">save_to_disk</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">lr_network_file_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">save_path</span><span class="si">}</span><span class="s2">/nichenet_lr_network_v2_</span><span class="si">{</span><span class="n">species</span><span class="si">}</span><span class="s2">.csv&quot;</span><span class="p">,</span>
-        <span class="n">ligand_target_matrix_file_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">save_path</span><span class="si">}</span><span class="s2">/nichenet_ligand_target_matrix_v2_</span><span class="si">{</span><span class="n">species</span><span class="si">}</span><span class="s2">.csv&quot;</span><span class="p">,</span>
+        <span class="n">lr_network_file_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">save_path</span><span class="si">}</span><span class="s2">/nichenet_lr_network_v2_</span><span class="si">{</span><span class="n">species</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">,</span>
+        <span class="n">ligand_target_matrix_file_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">save_path</span><span class="si">}</span><span class="s2">/nichenet_ligand_target_matrix_v2_</span><span class="si">{</span><span class="n">species</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">,</span>
         <span class="n">plot_gp_gene_count_distributions</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span>
 
@@ -1749,31 +1971,31 @@ skip all extraction and just load and return it, unless
     <span class="k">if</span> <span class="n">include_mebocost</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">mebocost_dir</span> <span class="o">=</span> <span class="n">_download_mebocost_files</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span> <span class="n">species</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Extracting MEBOCOST metabolite-sensor gene programs...&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Extracting MEBOCOST metabolite-sensor gene programs..."</span><span class="p">)</span>
             <span class="n">mebocost_gp_dict</span> <span class="o">=</span> <span class="n">extract_gp_dict_from_mebocost_ms_interactions</span><span class="p">(</span>
-                <span class="n">dir_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">save_path</span><span class="si">}</span><span class="s2">/data/gene_programs/metabolite_enzyme_sensor_gps&quot;</span><span class="p">,</span>
+                <span class="n">dir_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">save_path</span><span class="si">}</span><span class="s2">/data/gene_programs/metabolite_enzyme_sensor_gps"</span><span class="p">,</span>
                 <span class="n">species</span><span class="o">=</span><span class="n">species</span><span class="p">,</span>
                 <span class="n">plot_gp_gene_count_distributions</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="n">gp_dicts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">mebocost_gp_dict</span><span class="p">)</span>
         <span class="k">except</span> <span class="p">(</span><span class="n">urllib</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">URLError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Warning: could not retrieve MEBOCOST gene programs (</span><span class="si">{</span><span class="n">e</span><span class="si">!r}</span><span class="s2">). Contuining with OmniPath + NicheNet GPs only.&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Warning: could not retrieve MEBOCOST gene programs (</span><span class="si">{</span><span class="n">e</span><span class="si">!r}</span><span class="s2">). Contuining with OmniPath + NicheNet GPs only."</span><span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Filtering and combining gene programs...&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Filtering and combining gene programs..."</span><span class="p">)</span>
     <span class="n">combined_gp_dict</span> <span class="o">=</span> <span class="n">filter_and_combine_gp_dict_gps_v2</span><span class="p">(</span><span class="n">gp_dicts</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Combining GP programs is finished.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Combining GP programs is finished."</span><span class="p">)</span>
 
     <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="vm">__file__</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">)</span>
 
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">combined_gp_dict_path</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">combined_gp_dict_path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="c1"># json.dump(combined_gp_dict, f)</span>
         <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">combined_gp_dict</span><span class="p">))</span>
 
     <span class="nb">print</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;Saved combined gene program dictionary with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">combined_gp_dict</span><span class="p">)</span><span class="si">}</span><span class="s2"> gene programs to &#39;</span><span class="si">{</span><span class="n">combined_gp_dict_path</span><span class="si">}</span><span class="s2">&#39;.&quot;</span>
+        <span class="sa">f</span><span class="s2">"Saved combined gene program dictionary with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">combined_gp_dict</span><span class="p">)</span><span class="si">}</span><span class="s2"> gene programs to '</span><span class="si">{</span><span class="n">combined_gp_dict_path</span><span class="si">}</span><span class="s2">'."</span>
     <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -1785,7 +2007,7 @@ skip all extraction and just load and return it, unless
 
 
 <h2 id="STAIA.plot.spatial_clustering.niche_analysis_train" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">niche_analysis_train</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">gp_dict_path</span><span class="p">,</span> <span class="n">sample_key</span><span class="o">=</span><span class="s1">&#39;sample&#39;</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s1">&#39;./artifacts&#39;</span><span class="p">,</span> <span class="n">dataset_name</span><span class="o">=</span><span class="s1">&#39;xenium_muscle&#39;</span><span class="p">,</span> <span class="n">spatial_key</span><span class="o">=</span><span class="s1">&#39;spatial&#39;</span><span class="p">,</span> <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">radius_around</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">min_cells_around</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">conv_layer_encoder</span><span class="o">=</span><span class="s1">&#39;gatv2conv&#39;</span><span class="p">,</span> <span class="n">active_gp_thresh_ratio</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">cat_covariates_embeds_nums</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_epochs</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">n_epochs_all_gps</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">lambda_edge_recon</span><span class="o">=</span><span class="mf">500000.0</span><span class="p">,</span> <span class="n">lambda_gene_expr_recon</span><span class="o">=</span><span class="mf">300.0</span><span class="p">,</span> <span class="n">lambda_l1_masked</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">lambda_l1_addon</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span> <span class="n">edge_batch_size</span><span class="o">=</span><span class="mi">4096</span><span class="p">,</span> <span class="n">n_sampled_neighbors</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">use_cuda_if_available</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">cell_type_key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">leiden_resolutions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">spot_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">log_bayes_factor_thresh</span><span class="o">=</span><span class="mf">2.3</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">niche_analysis_train</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">gp_dict_path</span><span class="p">,</span> <span class="n">sample_key</span><span class="o">=</span><span class="s1">'sample'</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s1">'./artifacts'</span><span class="p">,</span> <span class="n">dataset_name</span><span class="o">=</span><span class="s1">'xenium_muscle'</span><span class="p">,</span> <span class="n">spatial_key</span><span class="o">=</span><span class="s1">'spatial'</span><span class="p">,</span> <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">radius_around</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">min_cells_around</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">conv_layer_encoder</span><span class="o">=</span><span class="s1">'gatv2conv'</span><span class="p">,</span> <span class="n">active_gp_thresh_ratio</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">cat_covariates_embeds_nums</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_epochs</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">n_epochs_all_gps</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">lambda_edge_recon</span><span class="o">=</span><span class="mf">500000.0</span><span class="p">,</span> <span class="n">lambda_gene_expr_recon</span><span class="o">=</span><span class="mf">300.0</span><span class="p">,</span> <span class="n">lambda_l1_masked</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">lambda_l1_addon</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span> <span class="n">edge_batch_size</span><span class="o">=</span><span class="mi">4096</span><span class="p">,</span> <span class="n">n_sampled_neighbors</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">use_cuda_if_available</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">cell_type_key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">leiden_resolutions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">spot_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">log_bayes_factor_thresh</span><span class="o">=</span><span class="mf">2.3</span><span class="p">)</span></code>
 
 </h2>
 
@@ -2039,16 +2261,16 @@ sample_key : str
 <span class="normal">266</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">niche_analysis_train</span><span class="p">(</span>
     <span class="n">adata</span><span class="p">,</span>
     <span class="n">gp_dict_path</span><span class="p">,</span>
-    <span class="n">sample_key</span> <span class="o">=</span> <span class="s2">&quot;sample&quot;</span><span class="p">,</span>
-    <span class="n">output_dir</span><span class="o">=</span><span class="s2">&quot;./artifacts&quot;</span><span class="p">,</span>
-    <span class="n">dataset_name</span><span class="o">=</span><span class="s2">&quot;xenium_muscle&quot;</span><span class="p">,</span>
-    <span class="n">spatial_key</span><span class="o">=</span><span class="s2">&quot;spatial&quot;</span><span class="p">,</span>
+    <span class="n">sample_key</span> <span class="o">=</span> <span class="s2">"sample"</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s2">"./artifacts"</span><span class="p">,</span>
+    <span class="n">dataset_name</span><span class="o">=</span><span class="s2">"xenium_muscle"</span><span class="p">,</span>
+    <span class="n">spatial_key</span><span class="o">=</span><span class="s2">"spatial"</span><span class="p">,</span>
     <span class="c1"># spatial graph</span>
     <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
     <span class="n">radius_around</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">min_cells_around</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
     <span class="c1"># model architecture</span>
-    <span class="n">conv_layer_encoder</span><span class="o">=</span><span class="s2">&quot;gatv2conv&quot;</span><span class="p">,</span>
+    <span class="n">conv_layer_encoder</span><span class="o">=</span><span class="s2">"gatv2conv"</span><span class="p">,</span>
     <span class="n">active_gp_thresh_ratio</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
     <span class="n">cat_covariates_embeds_nums</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
     <span class="c1"># training</span>
@@ -2067,7 +2289,7 @@ sample_key : str
     <span class="n">spot_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
     <span class="n">log_bayes_factor_thresh</span><span class="o">=</span><span class="mf">2.3</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Full NicheCompass pipeline for multiple Xenium samples.</span>
 
 <span class="sd">    Builds per-sample spatial graphs (as disconnected components), loads a</span>
@@ -2086,7 +2308,7 @@ sample_key : str
 <span class="sd">        See module docstring for how to create this file.</span>
 <span class="sd">   sample_key : str</span>
 <span class="sd">        Column in adata.obs that identifies each sample. The function splits</span>
-<span class="sd">        on this column and uses it for batch correction. Default: &quot;sample&quot;.</span>
+<span class="sd">        on this column and uses it for batch correction. Default: "sample".</span>
 <span class="sd">    output_dir : str</span>
 <span class="sd">        Root folder for all outputs (model, figures, CSVs).</span>
 <span class="sd">    dataset_name : str</span>
@@ -2101,7 +2323,7 @@ sample_key : str
 <span class="sd">    min_cells_around : int</span>
 <span class="sd">        Minimum neighbors within radius_around to keep a cell.</span>
 <span class="sd">    conv_layer_encoder : str</span>
-<span class="sd">        &#39;gatv2conv&#39; (recommended, better quality) or &#39;gcnconv&#39; (faster).</span>
+<span class="sd">        'gatv2conv' (recommended, better quality) or 'gcnconv' (faster).</span>
 <span class="sd">    cat_covariates_embeds_nums : int</span>
 <span class="sd">        Embedding dimension for the sample/batch covariate. Default 3.</span>
 <span class="sd">    n_epochs : int</span>
@@ -2113,7 +2335,7 @@ sample_key : str
 <span class="sd">    leiden_resolutions : list of float, optional</span>
 <span class="sd">        Leiden resolutions to run. Defaults to [0.1, 0.2, ..., 1.0].</span>
 <span class="sd">    log_bayes_factor_thresh : float</span>
-<span class="sd">        Threshold for differential GP testing. 2.3 = &#39;strong evidence&#39;.</span>
+<span class="sd">        Threshold for differential GP testing. 2.3 = 'strong evidence'.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -2122,22 +2344,22 @@ sample_key : str
 <span class="sd">    adata : AnnData</span>
 <span class="sd">        Combined AnnData with latent embedding and niche cluster labels</span>
 <span class="sd">        for all samples.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">if</span> <span class="n">leiden_resolutions</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">leiden_resolutions</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span>
 
     <span class="c1"># Fixed AnnData keys</span>
-    <span class="n">adj_key</span> <span class="o">=</span> <span class="s2">&quot;spatial_connectivities&quot;</span>
-    <span class="n">latent_key</span> <span class="o">=</span> <span class="s2">&quot;nichecompass_latent&quot;</span>
-    <span class="n">differential_gp_test_results_key</span> <span class="o">=</span> <span class="s2">&quot;nichecompass_differential_gp_test_results&quot;</span>
+    <span class="n">adj_key</span> <span class="o">=</span> <span class="s2">"spatial_connectivities"</span>
+    <span class="n">latent_key</span> <span class="o">=</span> <span class="s2">"nichecompass_latent"</span>
+    <span class="n">differential_gp_test_results_key</span> <span class="o">=</span> <span class="s2">"nichecompass_differential_gp_test_results"</span>
 
     <span class="c1"># Setup</span>
     <span class="n">model_folder_path</span><span class="p">,</span> <span class="n">figure_folder_path</span> <span class="o">=</span> <span class="n">_setup_output_dirs</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">dataset_name</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="si">{</span><span class="s1">&#39;=&#39;</span><span class="o">*</span><span class="mi">60</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;NicheCompass — TRAINING&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Model will be saved to: </span><span class="si">{</span><span class="n">model_folder_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;=&#39;</span><span class="o">*</span><span class="mi">60</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="s1">'='</span><span class="o">*</span><span class="mi">60</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"NicheCompass — TRAINING"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Model will be saved to: </span><span class="si">{</span><span class="n">model_folder_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'='</span><span class="o">*</span><span class="mi">60</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Per-sample spatial graphs</span>
     <span class="n">adatas_by_sample</span> <span class="o">=</span> <span class="n">_build_per_sample_spatial_graphs</span><span class="p">(</span>
@@ -2152,8 +2374,8 @@ sample_key : str
 
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">adatas_by_sample</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;No samples remaining after filtering. Check your sample_key &quot;</span>
-            <span class="s2">&quot;and radius_around / min_cells_around settings.&quot;</span>
+            <span class="s2">"No samples remaining after filtering. Check your sample_key "</span>
+            <span class="s2">"and radius_around / min_cells_around settings."</span>
         <span class="p">)</span>
 
     <span class="c1"># Stitch into one disconnected graph</span>
@@ -2163,21 +2385,21 @@ sample_key : str
     <span class="n">adata_combined</span> <span class="o">=</span> <span class="n">_load_and_add_gps</span><span class="p">(</span><span class="n">adata_combined</span><span class="p">,</span> <span class="n">gp_dict_path</span><span class="p">)</span>
 
     <span class="c1"># Initialize model with batch correction</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Initializing NicheCompass model...&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Initializing NicheCompass model..."</span><span class="p">)</span>
     <span class="n">model</span> <span class="o">=</span> <span class="n">NicheCompass</span><span class="p">(</span>
         <span class="n">adata_combined</span><span class="p">,</span>
         <span class="n">counts_key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">adj_key</span><span class="o">=</span><span class="n">adj_key</span><span class="p">,</span>
         <span class="n">cat_covariates_keys</span><span class="o">=</span><span class="p">[</span><span class="n">sample_key</span><span class="p">],</span>
-        <span class="n">cat_covariates_embeds_injection</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;gene_expr_decoder&quot;</span><span class="p">],</span>
+        <span class="n">cat_covariates_embeds_injection</span><span class="o">=</span><span class="p">[</span><span class="s2">"gene_expr_decoder"</span><span class="p">],</span>
         <span class="n">cat_covariates_embeds_nums</span><span class="o">=</span><span class="p">[</span><span class="n">cat_covariates_embeds_nums</span><span class="p">],</span>
         <span class="n">cat_covariates_no_edges</span><span class="o">=</span><span class="p">[</span><span class="kc">True</span><span class="p">],</span>
-        <span class="n">gp_names_key</span><span class="o">=</span><span class="s2">&quot;nichecompass_gp_names&quot;</span><span class="p">,</span>
-        <span class="n">active_gp_names_key</span><span class="o">=</span><span class="s2">&quot;nichecompass_active_gp_names&quot;</span><span class="p">,</span>
-        <span class="n">gp_targets_mask_key</span><span class="o">=</span><span class="s2">&quot;nichecompass_gp_targets&quot;</span><span class="p">,</span>
-        <span class="n">gp_targets_categories_mask_key</span><span class="o">=</span><span class="s2">&quot;nichecompass_gp_targets_categories&quot;</span><span class="p">,</span>
-        <span class="n">gp_sources_mask_key</span><span class="o">=</span><span class="s2">&quot;nichecompass_gp_sources&quot;</span><span class="p">,</span>
-        <span class="n">gp_sources_categories_mask_key</span><span class="o">=</span><span class="s2">&quot;nichecompass_gp_sources_categories&quot;</span><span class="p">,</span>
+        <span class="n">gp_names_key</span><span class="o">=</span><span class="s2">"nichecompass_gp_names"</span><span class="p">,</span>
+        <span class="n">active_gp_names_key</span><span class="o">=</span><span class="s2">"nichecompass_active_gp_names"</span><span class="p">,</span>
+        <span class="n">gp_targets_mask_key</span><span class="o">=</span><span class="s2">"nichecompass_gp_targets"</span><span class="p">,</span>
+        <span class="n">gp_targets_categories_mask_key</span><span class="o">=</span><span class="s2">"nichecompass_gp_targets_categories"</span><span class="p">,</span>
+        <span class="n">gp_sources_mask_key</span><span class="o">=</span><span class="s2">"nichecompass_gp_sources"</span><span class="p">,</span>
+        <span class="n">gp_sources_categories_mask_key</span><span class="o">=</span><span class="s2">"nichecompass_gp_sources_categories"</span><span class="p">,</span>
         <span class="n">latent_key</span><span class="o">=</span><span class="n">latent_key</span><span class="p">,</span>
         <span class="n">conv_layer_encoder</span><span class="o">=</span><span class="n">conv_layer_encoder</span><span class="p">,</span>
         <span class="n">active_gp_thresh_ratio</span><span class="o">=</span><span class="n">active_gp_thresh_ratio</span><span class="p">,</span>
@@ -2203,9 +2425,9 @@ sample_key : str
         <span class="n">dir_path</span><span class="o">=</span><span class="n">model_folder_path</span><span class="p">,</span>
         <span class="n">overwrite</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">save_adata</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">adata_file_name</span><span class="o">=</span><span class="s2">&quot;nichecompass_adata.h5ad&quot;</span><span class="p">,</span>
+        <span class="n">adata_file_name</span><span class="o">=</span><span class="s2">"nichecompass_adata.h5ad"</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Model saved to: </span><span class="si">{</span><span class="n">model_folder_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Model saved to: </span><span class="si">{</span><span class="n">model_folder_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Cluster + visualize + differential GPs</span>
     <span class="n">adata</span> <span class="o">=</span> <span class="n">_cluster_and_visualize</span><span class="p">(</span>
@@ -2220,7 +2442,7 @@ sample_key : str
         <span class="n">figure_folder_path</span><span class="o">=</span><span class="n">figure_folder_path</span><span class="p">,</span>
     <span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Done. Figures saved to: </span><span class="si">{</span><span class="n">figure_folder_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Done. Figures saved to: </span><span class="si">{</span><span class="n">figure_folder_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">model_folder_path</span><span class="p">,</span> <span class="n">adata</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -2232,7 +2454,7 @@ sample_key : str
 
 
 <h2 id="STAIA.plot.spatial_clustering.niche_analysis_load" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">niche_analysis_load</span><span class="p">(</span><span class="n">model_folder_path</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s1">&#39;./artifacts&#39;</span><span class="p">,</span> <span class="n">dataset_name</span><span class="o">=</span><span class="s1">&#39;xenium_tissue&#39;</span><span class="p">,</span> <span class="n">sample_key</span><span class="o">=</span><span class="s1">&#39;sample&#39;</span><span class="p">,</span> <span class="n">cell_type_key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">leiden_resolutions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">spot_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">log_bayes_factor_thresh</span><span class="o">=</span><span class="mf">2.3</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">niche_analysis_load</span><span class="p">(</span><span class="n">model_folder_path</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s1">'./artifacts'</span><span class="p">,</span> <span class="n">dataset_name</span><span class="o">=</span><span class="s1">'xenium_tissue'</span><span class="p">,</span> <span class="n">sample_key</span><span class="o">=</span><span class="s1">'sample'</span><span class="p">,</span> <span class="n">cell_type_key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">leiden_resolutions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">spot_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">log_bayes_factor_thresh</span><span class="o">=</span><span class="mf">2.3</span><span class="p">)</span></code>
 
 </h2>
 
@@ -2399,16 +2621,16 @@ sample_key : str
 <span class="normal">376</span>
 <span class="normal">377</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">niche_analysis_load</span><span class="p">(</span>
     <span class="n">model_folder_path</span><span class="p">,</span>
-    <span class="n">output_dir</span><span class="o">=</span><span class="s2">&quot;./artifacts&quot;</span><span class="p">,</span>
-    <span class="n">dataset_name</span><span class="o">=</span><span class="s2">&quot;xenium_tissue&quot;</span><span class="p">,</span>
-    <span class="n">sample_key</span><span class="o">=</span><span class="s2">&quot;sample&quot;</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s2">"./artifacts"</span><span class="p">,</span>
+    <span class="n">dataset_name</span><span class="o">=</span><span class="s2">"xenium_tissue"</span><span class="p">,</span>
+    <span class="n">sample_key</span><span class="o">=</span><span class="s2">"sample"</span><span class="p">,</span>
     <span class="c1"># analysis — can differ freely from the training run</span>
     <span class="n">cell_type_key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">leiden_resolutions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">spot_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
     <span class="n">log_bayes_factor_thresh</span><span class="o">=</span><span class="mf">2.3</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Load a previously trained NicheCompass model and its saved adata from</span>
 <span class="sd">    disk, then re-run clustering and visualization. No retraining needed.</span>
 
@@ -2430,7 +2652,7 @@ sample_key : str
 <span class="sd">        Used to name figure subfolders inside output_dir.</span>
 <span class="sd">   sample_key : str</span>
 <span class="sd">        Column in adata.obs that identifies each sample. Must match what</span>
-<span class="sd">        was used during training. Default: &quot;sample&quot;.</span>
+<span class="sd">        was used during training. Default: "sample".</span>
 <span class="sd">    cell_type_key : str, optional</span>
 <span class="sd">        adata.obs column with cell type labels. Can be added after training —</span>
 <span class="sd">        just add the column to the saved adata before calling this function.</span>
@@ -2450,44 +2672,44 @@ sample_key : str
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
 <span class="sd">    To add cell type labels to the saved adata after training:</span>
-<span class="sd">        adata = sc.read_h5ad(&quot;&lt;model_folder&gt;/nichecompass_adata.h5ad&quot;)</span>
-<span class="sd">        adata.obs[&quot;cell_type&quot;] = &lt;your labels&gt;</span>
-<span class="sd">        adata.write_h5ad(&quot;&lt;model_folder&gt;/nichecompass_adata.h5ad&quot;)</span>
-<span class="sd">        # Then call niche_analysis_load(..., cell_type_key=&quot;cell_type&quot;)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        adata = sc.read_h5ad("&lt;model_folder&gt;/nichecompass_adata.h5ad")</span>
+<span class="sd">        adata.obs["cell_type"] = &lt;your labels&gt;</span>
+<span class="sd">        adata.write_h5ad("&lt;model_folder&gt;/nichecompass_adata.h5ad")</span>
+<span class="sd">        # Then call niche_analysis_load(..., cell_type_key="cell_type")</span>
+<span class="sd">    """</span>
 
     <span class="k">if</span> <span class="n">leiden_resolutions</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">leiden_resolutions</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span>
 
     <span class="c1"># Fixed keys — must match training</span>
-    <span class="n">latent_key</span>                       <span class="o">=</span> <span class="s2">&quot;nichecompass_latent&quot;</span>
-    <span class="n">differential_gp_test_results_key</span> <span class="o">=</span> <span class="s2">&quot;nichecompass_differential_gp_test_results&quot;</span>
+    <span class="n">latent_key</span>                       <span class="o">=</span> <span class="s2">"nichecompass_latent"</span>
+    <span class="n">differential_gp_test_results_key</span> <span class="o">=</span> <span class="s2">"nichecompass_differential_gp_test_results"</span>
 
     <span class="c1"># Setup</span>
     <span class="n">figure_folder_path</span> <span class="o">=</span> <span class="n">_make_figure_dir</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">dataset_name</span><span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="si">{</span><span class="s1">&#39;=&#39;</span><span class="o">*</span><span class="mi">60</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;NicheCompass — LOAD FROM DISK (no retraining)&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Loading model from: </span><span class="si">{</span><span class="n">model_folder_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;=&#39;</span><span class="o">*</span><span class="mi">60</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="s1">'='</span><span class="o">*</span><span class="mi">60</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"NicheCompass — LOAD FROM DISK (no retraining)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Loading model from: </span><span class="si">{</span><span class="n">model_folder_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'='</span><span class="o">*</span><span class="mi">60</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Load saved adata (GP masks already baked in)</span>
-    <span class="n">adata_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">model_folder_path</span><span class="p">,</span> <span class="s2">&quot;nichecompass_adata.h5ad&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Loading saved adata from: </span><span class="si">{</span><span class="n">adata_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">adata_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">model_folder_path</span><span class="p">,</span> <span class="s2">"nichecompass_adata.h5ad"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Loading saved adata from: </span><span class="si">{</span><span class="n">adata_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">adata</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">read_h5ad</span><span class="p">(</span><span class="n">adata_path</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Cells: </span><span class="si">{</span><span class="n">adata</span><span class="o">.</span><span class="n">n_obs</span><span class="si">}</span><span class="s2"> | Genes: </span><span class="si">{</span><span class="n">adata</span><span class="o">.</span><span class="n">n_vars</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Cells: </span><span class="si">{</span><span class="n">adata</span><span class="o">.</span><span class="n">n_obs</span><span class="si">}</span><span class="s2"> | Genes: </span><span class="si">{</span><span class="n">adata</span><span class="o">.</span><span class="n">n_vars</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">sample_key</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Samples: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">sample_key</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Samples: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">sample_key</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Load model weights</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Loading trained model weights...&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Loading trained model weights..."</span><span class="p">)</span>
     <span class="n">model</span> <span class="o">=</span> <span class="n">NicheCompass</span><span class="o">.</span><span class="n">load</span><span class="p">(</span>
         <span class="n">dir_path</span><span class="o">=</span><span class="n">model_folder_path</span><span class="p">,</span>
         <span class="n">adata</span><span class="o">=</span><span class="n">adata</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="c1"># Recompute latent embedding from loaded weights</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Computing latent embedding...&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Computing latent embedding..."</span><span class="p">)</span>
     <span class="n">latent</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_latent_representation</span><span class="p">()</span>
     <span class="n">model</span><span class="o">.</span><span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="p">[</span><span class="n">latent_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">latent</span>
 
@@ -2504,7 +2726,7 @@ sample_key : str
         <span class="n">figure_folder_path</span><span class="o">=</span><span class="n">figure_folder_path</span><span class="p">,</span>
     <span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Done. Figures saved to: </span><span class="si">{</span><span class="n">figure_folder_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Done. Figures saved to: </span><span class="si">{</span><span class="n">figure_folder_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">adata</span>
 </code></pre></div></td></tr></table></div>
             </details>

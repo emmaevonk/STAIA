@@ -162,7 +162,7 @@
 
 
 <h2 id="STAIA.convert_sdata_adata" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">convert_sdata_adata</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">table_key</span><span class="o">=</span><span class="s1">&#39;table&#39;</span><span class="p">,</span> <span class="n">leiden_resolution</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">convert_sdata_adata</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">table_key</span><span class="o">=</span><span class="s1">'table'</span><span class="p">,</span> <span class="n">leiden_resolution</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span></code>
 
 </h2>
 
@@ -275,7 +275,7 @@
 
 <p><span class="doc-section-title">Examples:</span></p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">adata</span> <span class="o">=</span> <span class="n">convert_sdata_adata</span><span class="p">(</span><span class="n">sdata</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;leiden&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"leiden"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
 </code></pre></div>
 
 
@@ -330,17 +330,17 @@
 <span class="normal">127</span>
 <span class="normal">128</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">convert_sdata_adata</span><span class="p">(</span>
     <span class="n">sdata</span><span class="p">:</span> <span class="n">SpatialData</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
-    <span class="n">table_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;table&quot;</span><span class="p">,</span>
+    <span class="n">table_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"table"</span><span class="p">,</span>
     <span class="n">leiden_resolution</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AnnData</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Extract an AnnData table from a SpatialData object.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    sdata : SpatialData</span>
 <span class="sd">        SpatialData object containing a table layer.</span>
-<span class="sd">    table_key : str, default=&quot;table&quot;</span>
+<span class="sd">    table_key : str, default="table"</span>
 <span class="sd">        Key in ``sdata.tables`` containing the expression matrix.</span>
 <span class="sd">    leiden_resolution : float, default=0.3</span>
 <span class="sd">        Resolution parameter for Leiden clustering.</span>
@@ -349,7 +349,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    AnnData</span>
 <span class="sd">        Copy of the selected table with Leiden cluster labels stored in</span>
-<span class="sd">        ``adata.obs[&quot;leiden&quot;]``.</span>
+<span class="sd">        ``adata.obs["leiden"]``.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -369,8 +369,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; adata = convert_sdata_adata(sdata)</span>
-<span class="sd">    &gt;&gt;&gt; adata.obs[&quot;leiden&quot;].value_counts()</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    &gt;&gt;&gt; adata.obs["leiden"].value_counts()</span>
+<span class="sd">    """</span>
     <span class="n">adata</span><span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="n">table_key</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
     <span class="c1"># add leiden column to it for later visualizations</span>
@@ -470,9 +470,9 @@ location as a Zarr store.</p>
 </details>
 
 <p><span class="doc-section-title">Examples:</span></p>
-    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">sdata</span> <span class="o">=</span> <span class="n">read_data</span><span class="p">(</span><span class="s2">&quot;xenium_run/&quot;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">sdata</span> <span class="o">=</span> <span class="n">read_data</span><span class="p">(</span><span class="s2">&quot;data.zarr&quot;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">read_data</span><span class="p">(</span><span class="s2">&quot;xenium_run/&quot;</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="s2">&quot;processed.zarr&quot;</span><span class="p">)</span>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">sdata</span> <span class="o">=</span> <span class="n">read_data</span><span class="p">(</span><span class="s2">"xenium_run/"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sdata</span> <span class="o">=</span> <span class="n">read_data</span><span class="p">(</span><span class="s2">"data.zarr"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">read_data</span><span class="p">(</span><span class="s2">"xenium_run/"</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="s2">"processed.zarr"</span><span class="p">)</span>
 </code></pre></div>
 
 
@@ -540,7 +540,7 @@ location as a Zarr store.</p>
     <span class="n">xenium_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Read Xenium data into a SpatialData object.</span>
 
 <span class="sd">    This function loads spatial transcriptomics data from either:</span>
@@ -571,25 +571,25 @@ location as a Zarr store.</p>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; sdata = read_data(&quot;xenium_run/&quot;)</span>
-<span class="sd">    &gt;&gt;&gt; sdata = read_data(&quot;data.zarr&quot;)</span>
-<span class="sd">    &gt;&gt;&gt; read_data(&quot;xenium_run/&quot;, output_path=&quot;processed.zarr&quot;)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    &gt;&gt;&gt; sdata = read_data("xenium_run/")</span>
+<span class="sd">    &gt;&gt;&gt; sdata = read_data("data.zarr")</span>
+<span class="sd">    &gt;&gt;&gt; read_data("xenium_run/", output_path="processed.zarr")</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">xenium_path</span><span class="p">)</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;.zarr&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">xenium_path</span><span class="p">)</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".zarr"</span><span class="p">):</span>
             <span class="n">sdata</span> <span class="o">=</span> <span class="n">read_zarr</span><span class="p">(</span><span class="n">xenium_path</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">sdata</span> <span class="o">=</span> <span class="n">xenium</span><span class="p">(</span><span class="n">xenium_path</span><span class="p">)</span>
 
         <span class="c1"># Write to zarr file in the output directory (path + .zarr) if output path is given</span>
         <span class="k">if</span> <span class="n">output_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">output_path</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;.zarr&quot;</span><span class="p">):</span>
-                <span class="n">output_path</span> <span class="o">=</span> <span class="n">output_path</span> <span class="o">+</span> <span class="s2">&quot;sdata.zarr&quot;</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">output_path</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".zarr"</span><span class="p">):</span>
+                <span class="n">output_path</span> <span class="o">=</span> <span class="n">output_path</span> <span class="o">+</span> <span class="s2">"sdata.zarr"</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">output_path</span><span class="p">):</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span>
                 <span class="n">sdata</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span>
             <span class="k">elif</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">output_path</span><span class="p">):</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;The path to the output (</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">) already exists. Not overwriting an existing file. The sdata file is returned through this function.&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The path to the output (</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">) already exists. Not overwriting an existing file. The sdata file is returned through this function."</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">sdata</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">sdata</span>
@@ -605,7 +605,7 @@ location as a Zarr store.</p>
 
 
 <h2 id="STAIA.roi" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">roi</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">x_min</span><span class="p">,</span> <span class="n">x_max</span><span class="p">,</span> <span class="n">y_min</span><span class="p">,</span> <span class="n">y_max</span><span class="p">,</span> <span class="n">spatial_key</span><span class="o">=</span><span class="s1">&#39;spatial&#39;</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">roi</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">x_min</span><span class="p">,</span> <span class="n">x_max</span><span class="p">,</span> <span class="n">y_min</span><span class="p">,</span> <span class="n">y_max</span><span class="p">,</span> <span class="n">spatial_key</span><span class="o">=</span><span class="s1">'spatial'</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
 
 </h2>
 
@@ -787,22 +787,22 @@ defined by a bounding box.</p>
         <span class="n">x_max</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
         <span class="n">y_min</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
         <span class="n">y_max</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-        <span class="n">spatial_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;spatial&quot;</span><span class="p">,</span>
+        <span class="n">spatial_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"spatial"</span><span class="p">,</span>
         <span class="n">copy</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AnnData</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Subset an AnnData object to a spatial Region of Interest (ROI)</span>
 <span class="sd">    defined by a bounding box.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    adata : AnnData</span>
-<span class="sd">        Input AnnData object with spatial coordinates in adata.obsm[&#39;spatial&#39;]</span>
+<span class="sd">        Input AnnData object with spatial coordinates in adata.obsm['spatial']</span>
 <span class="sd">    x_min, x_max : float</span>
 <span class="sd">        Horizontal bounds of the bounding box.</span>
 <span class="sd">    y_min, y_max : float</span>
 <span class="sd">        Vertical bounds of the bounding box.</span>
-<span class="sd">    spatial_key : str, default &quot;spatial&quot;</span>
+<span class="sd">    spatial_key : str, default "spatial"</span>
 <span class="sd">        Key in adata.obsm where spatial coordinates are stored.</span>
 <span class="sd">    copy : bool, default True</span>
 <span class="sd">        If True, return a copy of the subset. If False, return a view.</span>
@@ -815,12 +815,12 @@ defined by a bounding box.</p>
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; adata = STAIA.roi(adata, x_min=0, x_max=200, y_min=0, y_min=300)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># check if spatial exists in data</span>
     <span class="k">if</span> <span class="n">spatial_key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">spatial_key</span><span class="si">}</span><span class="s2">&#39; not found in adata.obsm. &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;Available keys: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">spatial_key</span><span class="si">}</span><span class="s2">' not found in adata.obsm. "</span>
+            <span class="sa">f</span><span class="s2">"Available keys: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
 
     <span class="n">coords</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="p">[</span><span class="n">spatial_key</span><span class="p">]</span>
@@ -832,13 +832,13 @@ defined by a bounding box.</p>
     <span class="n">n_selected</span> <span class="o">=</span> <span class="n">mask</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">n_selected</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;No cells found within bounding box &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;x=[</span><span class="si">{</span><span class="n">x_min</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">x_max</span><span class="si">}</span><span class="s2">], y=[</span><span class="si">{</span><span class="n">y_min</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">y_max</span><span class="si">}</span><span class="s2">].</span><span class="se">\n</span><span class="s2">&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;Coordinate range in your data: &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;x: [</span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">], &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;y: [</span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">]&quot;</span>
+            <span class="sa">f</span><span class="s2">"No cells found within bounding box "</span>
+            <span class="sa">f</span><span class="s2">"x=[</span><span class="si">{</span><span class="n">x_min</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">x_max</span><span class="si">}</span><span class="s2">], y=[</span><span class="si">{</span><span class="n">y_min</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">y_max</span><span class="si">}</span><span class="s2">].</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"Coordinate range in your data: "</span>
+            <span class="sa">f</span><span class="s2">"x: [</span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">], "</span>
+            <span class="sa">f</span><span class="s2">"y: [</span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">]"</span>
         <span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Selected </span><span class="si">{</span><span class="n">n_selected</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">adata</span><span class="o">.</span><span class="n">n_obs</span><span class="si">}</span><span class="s2"> cells in the ROI.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Selected </span><span class="si">{</span><span class="n">n_selected</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">adata</span><span class="o">.</span><span class="n">n_obs</span><span class="si">}</span><span class="s2"> cells in the ROI."</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">adata</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span> <span class="k">if</span> <span class="n">copy</span> <span class="k">else</span> <span class="n">adata</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span>
 </code></pre></div></td></tr></table></div>

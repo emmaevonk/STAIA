@@ -162,7 +162,7 @@
 
 
 <h2 id="STAIA.frac_transcripts" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">frac_transcripts</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">label_unassigned</span><span class="o">=</span><span class="s1">&#39;UNASSIGNED&#39;</span><span class="p">,</span> <span class="n">tran</span><span class="o">=</span><span class="s1">&#39;transcripts&#39;</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">frac_transcripts</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">label_unassigned</span><span class="o">=</span><span class="s1">'UNASSIGNED'</span><span class="p">,</span> <span class="n">tran</span><span class="o">=</span><span class="s1">'transcripts'</span><span class="p">)</span></code>
 
 </h2>
 
@@ -313,10 +313,10 @@ changing the original SpatialData object.</p>
 <span class="normal">61</span>
 <span class="normal">62</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">frac_transcripts</span><span class="p">(</span>
     <span class="n">sdata</span><span class="p">:</span> <span class="n">SpatialData</span><span class="p">,</span>
-    <span class="n">label_unassigned</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;UNASSIGNED&quot;</span><span class="p">,</span>
-    <span class="n">tran</span> <span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;transcripts&quot;</span>
+    <span class="n">label_unassigned</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"UNASSIGNED"</span><span class="p">,</span>
+    <span class="n">tran</span> <span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"transcripts"</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Compute fraction fo transcripts allocated.</span>
 
 <span class="sd">    This function calculates the percentage of transcripts allocated and </span>
@@ -326,10 +326,10 @@ changing the original SpatialData object.</p>
 <span class="sd">    ----------</span>
 <span class="sd">    sdata : SpatialData</span>
 <span class="sd">        SpatialData object containing Xenium output containing </span>
-<span class="sd">        sdata.points[&quot;transcripts&quot;].</span>
-<span class="sd">    label_unassigned : str, default &quot;UNASSIGNED&quot;</span>
+<span class="sd">        sdata.points["transcripts"].</span>
+<span class="sd">    label_unassigned : str, default "UNASSIGNED"</span>
 <span class="sd">        The label assigned to unassigned transcripts.</span>
-<span class="sd">    tran : str, default &quot;transcripts&quot;</span>
+<span class="sd">    tran : str, default "transcripts"</span>
 <span class="sd">        Column name showing the transcripts in sdata.</span>
 
 <span class="sd">    Returns</span>
@@ -348,15 +348,15 @@ changing the original SpatialData object.</p>
 <span class="sd">    &gt;&gt;&gt; frac_transcripts(sdata)</span>
 <span class="sd">    92.34</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">_errorhandler</span><span class="p">(</span><span class="n">sdata</span><span class="p">):</span>
         <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
     <span class="c1"># Get the percentage of transcripts allocated</span>
     <span class="k">if</span> <span class="n">tran</span> <span class="ow">in</span> <span class="n">sdata</span><span class="o">.</span><span class="n">points</span><span class="p">:</span>
         <span class="n">transcripts</span> <span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">points</span><span class="p">[</span><span class="n">tran</span><span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;``</span><span class="si">{</span><span class="n">tran</span><span class="si">}</span><span class="s2">`` is not found in sdata.points. Fractions </span><span class="se">\</span>
-<span class="s2">              of transcripts can not be computed.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"``</span><span class="si">{</span><span class="n">tran</span><span class="si">}</span><span class="s2">`` is not found in sdata.points. Fractions </span><span class="se">\</span>
+<span class="s2">              of transcripts can not be computed."</span><span class="p">)</span>
         <span class="k">return</span>
 
     <span class="c1"># Get all assigned reads</span>
@@ -365,7 +365,7 @@ changing the original SpatialData object.</p>
     <span class="c1"># Compute percentage</span>
     <span class="n">perc_assigned_transcripts</span> <span class="o">=</span> <span class="n">assigned</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">transcripts</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
 
-    <span class="k">return</span> <span class="s2">&quot;</span><span class="si">%.2f</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">perc_assigned_transcripts</span>
+    <span class="k">return</span> <span class="s2">"</span><span class="si">%.2f</span><span class="s2">"</span> <span class="o">%</span> <span class="n">perc_assigned_transcripts</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -487,7 +487,7 @@ staining_positive()</p>
 <span class="normal">194</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">metrics</span><span class="p">(</span>
         <span class="n">sdata</span><span class="p">:</span> <span class="n">SpatialData</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Compute basic spatial quality metrics.</span>
 
 <span class="sd">    This function evaluates:</span>
@@ -513,7 +513,7 @@ staining_positive()</p>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; metrics(sdata)</span>
 <span class="sd">    (92.3, 85.7)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">_errorhandler</span><span class="p">(</span><span class="n">sdata</span><span class="p">):</span>
         <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
     <span class="n">perc_assigned_transcripts</span> <span class="o">=</span> <span class="n">frac_transcripts</span><span class="p">(</span><span class="n">sdata</span><span class="p">)</span>
@@ -529,7 +529,7 @@ staining_positive()</p>
 
 
 <h2 id="STAIA.staining_positive" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">staining_positive</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="s1">&#39;DAPI&#39;</span><span class="p">,</span> <span class="n">allocation</span><span class="o">=</span><span class="s1">&#39;cell&#39;</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">staining_positive</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="s1">'DAPI'</span><span class="p">,</span> <span class="n">allocation</span><span class="o">=</span><span class="s1">'cell'</span><span class="p">)</span></code>
 
 </h2>
 
@@ -655,7 +655,7 @@ mask (e.g., cell boundaries).</p>
 </details>
 
 <p><span class="doc-section-title">Examples:</span></p>
-    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">staining_positive</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="s2">&quot;CD45)</span>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">staining_positive</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="s2">"CD45)</span>
 <span class="go">87.12</span>
 </code></pre></div>
 
@@ -751,13 +751,13 @@ mask (e.g., cell boundaries).</p>
 <span class="normal">151</span>
 <span class="normal">152</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">staining_positive</span><span class="p">(</span>
         <span class="n">sdata</span><span class="p">:</span> <span class="n">SpatialData</span><span class="p">,</span>
-        <span class="n">channel</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;DAPI&quot;</span><span class="p">,</span>
-        <span class="n">allocation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;cell&quot;</span>
+        <span class="n">channel</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"DAPI"</span><span class="p">,</span>
+        <span class="n">allocation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cell"</span>
  <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Computes the percentage of staining positive pixels allocated.</span>
 
-<span class="sd">    This function thresholds a morphology channel using Otsu&#39;s method and</span>
+<span class="sd">    This function thresholds a morphology channel using Otsu's method and</span>
 <span class="sd">    calculates the fraction of positive pixels that fall within a segmentation</span>
 <span class="sd">    mask (e.g., cell boundaries).</span>
 
@@ -765,14 +765,14 @@ mask (e.g., cell boundaries).</p>
 <span class="sd">    ----------</span>
 <span class="sd">    sdata : SpatialData</span>
 <span class="sd">        SpatialData object containing:</span>
-<span class="sd">        - sdata.images[&quot;morphology_focus&quot;]</span>
-<span class="sd">        - sdata.labels[&quot;cell_lables&quot;]</span>
-<span class="sd">    channel : str, default &quot;ATP1A1/CD45/E-Cadherin&quot;</span>
+<span class="sd">        - sdata.images["morphology_focus"]</span>
+<span class="sd">        - sdata.labels["cell_lables"]</span>
+<span class="sd">    channel : str, default "ATP1A1/CD45/E-Cadherin"</span>
 <span class="sd">        Channel name in the morphology image used for staining detection.</span>
-<span class="sd">    allocation : {&quot;cell&quot;, &quot;nucleus&quot;}, default &quot;cell&quot;</span>
+<span class="sd">    allocation : {"cell", "nucleus"}, default "cell"</span>
 <span class="sd">        Segmentation mask used for allocation:</span>
-<span class="sd">        - &quot;cell&quot;: use cell segmentation</span>
-<span class="sd">        - &quot;nucleus&quot;: use nuclear segmentation (if available)</span>
+<span class="sd">        - "cell": use cell segmentation</span>
+<span class="sd">        - "nucleus": use nuclear segmentation (if available)</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -799,17 +799,17 @@ mask (e.g., cell boundaries).</p>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; staining_positive(sdata, channel=&quot;CD45)</span>
+<span class="sd">    &gt;&gt;&gt; staining_positive(sdata, channel="CD45)</span>
 <span class="sd">    87.12</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">_errorhandler</span><span class="p">(</span><span class="n">sdata</span><span class="p">):</span>
         <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
-    <span class="n">img</span> <span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="s2">&quot;morphology_focus&quot;</span><span class="p">]</span>
-    <span class="n">cell_labels</span> <span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="s2">&quot;cell_labels&quot;</span><span class="p">]</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="s2">"morphology_focus"</span><span class="p">]</span>
+    <span class="n">cell_labels</span> <span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="s2">"cell_labels"</span><span class="p">]</span>
 
     <span class="c1"># Get data at highest resolution</span>
-    <span class="n">img_level</span> <span class="o">=</span> <span class="n">img</span><span class="p">[</span><span class="s2">&quot;scale0&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">data_vars</span><span class="p">[</span><span class="s2">&quot;image&quot;</span><span class="p">]</span>
-    <span class="n">labels_level</span> <span class="o">=</span> <span class="n">cell_labels</span><span class="p">[</span><span class="s2">&quot;scale0&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">data_vars</span><span class="p">[</span><span class="s2">&quot;image&quot;</span><span class="p">]</span>
+    <span class="n">img_level</span> <span class="o">=</span> <span class="n">img</span><span class="p">[</span><span class="s2">"scale0"</span><span class="p">]</span><span class="o">.</span><span class="n">data_vars</span><span class="p">[</span><span class="s2">"image"</span><span class="p">]</span>
+    <span class="n">labels_level</span> <span class="o">=</span> <span class="n">cell_labels</span><span class="p">[</span><span class="s2">"scale0"</span><span class="p">]</span><span class="o">.</span><span class="n">data_vars</span><span class="p">[</span><span class="s2">"image"</span><span class="p">]</span>
 
     <span class="n">stain</span> <span class="o">=</span> <span class="n">img_level</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">c</span><span class="o">=</span><span class="n">channel</span><span class="p">)</span>
     <span class="n">stain_np</span> <span class="o">=</span> <span class="n">stain</span><span class="o">.</span><span class="n">values</span>
@@ -820,14 +820,14 @@ mask (e.g., cell boundaries).</p>
     <span class="n">positive_mask</span> <span class="o">=</span> <span class="n">stain_smooth</span> <span class="o">&gt;</span> <span class="n">thres</span>
 
     <span class="c1"># For cell allocation</span>
-    <span class="k">if</span> <span class="n">allocation</span> <span class="o">==</span> <span class="s2">&quot;cell&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">allocation</span> <span class="o">==</span> <span class="s2">"cell"</span><span class="p">:</span>
         <span class="n">seg_mask</span> <span class="o">=</span> <span class="n">labels_level</span><span class="o">.</span><span class="n">values</span> <span class="o">&gt;</span> <span class="mi">0</span>
     <span class="c1"># For nuclear allocation</span>
-    <span class="k">elif</span> <span class="n">allocation</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;nucl&quot;</span><span class="p">):</span>
-        <span class="n">labels_level</span> <span class="o">=</span> <span class="n">cell_labels</span><span class="p">[</span><span class="s2">&quot;scale0&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">data_vars</span><span class="p">[</span><span class="s2">&quot;image&quot;</span><span class="p">]</span>
+    <span class="k">elif</span> <span class="n">allocation</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"nucl"</span><span class="p">):</span>
+        <span class="n">labels_level</span> <span class="o">=</span> <span class="n">cell_labels</span><span class="p">[</span><span class="s2">"scale0"</span><span class="p">]</span><span class="o">.</span><span class="n">data_vars</span><span class="p">[</span><span class="s2">"image"</span><span class="p">]</span>
         <span class="n">seg_mask</span> <span class="o">=</span> <span class="n">labels_level</span><span class="o">.</span><span class="n">values</span> <span class="o">&gt;</span> <span class="mi">0</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">allocation</span><span class="si">}</span><span class="s2">&#39; is not a valid input. Using default (cell allocation).&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">allocation</span><span class="si">}</span><span class="s2">' is not a valid input. Using default (cell allocation)."</span><span class="p">)</span>
         <span class="n">seg_mask</span> <span class="o">=</span> <span class="n">labels_level</span><span class="o">.</span><span class="n">values</span> <span class="o">&gt;</span> <span class="mi">0</span>
 
     <span class="c1"># Get percentage</span>
@@ -836,7 +836,7 @@ mask (e.g., cell boundaries).</p>
 
     <span class="n">percentage_allocated</span> <span class="o">=</span> <span class="n">allocated_positive_pixels</span> <span class="o">/</span> <span class="n">positive_pixels</span> <span class="o">*</span> <span class="mi">100</span>
 
-    <span class="k">return</span> <span class="s2">&quot;</span><span class="si">%.2f</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">percentage_allocated</span>
+    <span class="k">return</span> <span class="s2">"</span><span class="si">%.2f</span><span class="s2">"</span> <span class="o">%</span> <span class="n">percentage_allocated</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>

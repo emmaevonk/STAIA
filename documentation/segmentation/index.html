@@ -456,43 +456,43 @@ return code.</p>
 <p><span class="doc-section-title">Examples:</span></p>
     <p>SLURM submission matching your team's typical usage:</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">staia</span><span class="o">.</span><span class="n">xeniumranger</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="n">xenium_bundle</span><span class="o">=</span><span class="s2">&quot;/path/to/xenium/bundle&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="n">run_id</span><span class="o">=</span><span class="s2">&quot;sample_01&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="n">output_path</span><span class="o">=</span><span class="s2">&quot;/results/xeniumranger/&quot;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">xenium_bundle</span><span class="o">=</span><span class="s2">"/path/to/xenium/bundle"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">run_id</span><span class="o">=</span><span class="s2">"sample_01"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">output_path</span><span class="o">=</span><span class="s2">"/results/xeniumranger/"</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">expansion_distance</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="n">boundary_stain</span><span class="o">=</span><span class="s2">&quot;ATP1A1/CD45/E-Cadherin&quot;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">boundary_stain</span><span class="o">=</span><span class="s2">"ATP1A1/CD45/E-Cadherin"</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">segment_large_cells</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">localcores</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">localmem</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">slurm_args</span><span class="o">=</span><span class="p">{</span>
-<span class="gp">... </span>        <span class="s2">&quot;time&quot;</span><span class="p">:</span> <span class="s2">&quot;08:00:00&quot;</span><span class="p">,</span>
-<span class="gp">... </span>        <span class="s2">&quot;mem&quot;</span><span class="p">:</span> <span class="s2">&quot;128G&quot;</span><span class="p">,</span>
-<span class="gp">... </span>        <span class="s2">&quot;cpus&quot;</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span>
-<span class="gp">... </span>        <span class="s2">&quot;partition&quot;</span><span class="p">:</span> <span class="s2">&quot;gpu-long&quot;</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"time"</span><span class="p">:</span> <span class="s2">"08:00:00"</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"mem"</span><span class="p">:</span> <span class="s2">"128G"</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"cpus"</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"partition"</span><span class="p">:</span> <span class="s2">"gpu-long"</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="p">},</span>
 <span class="gp">... </span><span class="p">)</span>
 </code></pre></div>
     <p>Generate the script only, without submitting:</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">staia</span><span class="o">.</span><span class="n">xeniumranger</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="n">xenium_bundle</span><span class="o">=</span><span class="s2">&quot;/path/to/xenium/bundle&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="n">run_id</span><span class="o">=</span><span class="s2">&quot;sample_01&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="n">output_path</span><span class="o">=</span><span class="s2">&quot;/results/xeniumranger/&quot;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">xenium_bundle</span><span class="o">=</span><span class="s2">"/path/to/xenium/bundle"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">run_id</span><span class="o">=</span><span class="s2">"sample_01"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">output_path</span><span class="o">=</span><span class="s2">"/results/xeniumranger/"</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">submit</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
 <span class="gp">... </span><span class="p">)</span>
 </code></pre></div>
     <p>Local run (no SLURM):</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">staia</span><span class="o">.</span><span class="n">xeniumranger</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="n">xenium_bundle</span><span class="o">=</span><span class="s2">&quot;/path/to/xenium/bundle&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="n">run_id</span><span class="o">=</span><span class="s2">&quot;sample_01&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="n">output_path</span><span class="o">=</span><span class="s2">&quot;/results/xeniumranger/&quot;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">xenium_bundle</span><span class="o">=</span><span class="s2">"/path/to/xenium/bundle"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">run_id</span><span class="o">=</span><span class="s2">"sample_01"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">output_path</span><span class="o">=</span><span class="s2">"/results/xeniumranger/"</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">use_slurm</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
 <span class="gp">... </span><span class="p">)</span>
 </code></pre></div>
     <p>Disable automatic version patching:</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">staia</span><span class="o">.</span><span class="n">xeniumranger</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="n">xenium_bundle</span><span class="o">=</span><span class="s2">&quot;/path/to/xenium/bundle&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="n">run_id</span><span class="o">=</span><span class="s2">&quot;sample_01&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="n">output_path</span><span class="o">=</span><span class="s2">&quot;/results/xeniumranger/&quot;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">xenium_bundle</span><span class="o">=</span><span class="s2">"/path/to/xenium/bundle"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">run_id</span><span class="o">=</span><span class="s2">"sample_01"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">output_path</span><span class="o">=</span><span class="s2">"/results/xeniumranger/"</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">patch_version_mismatch</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
 <span class="gp">... </span><span class="p">)</span>
 </code></pre></div>
@@ -752,7 +752,7 @@ return code.</p>
     <span class="n">xeniumranger_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">patch_version_mismatch</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Re-segment Xenium data using XeniumRanger.</span>
 
 <span class="sd">    XeniumRanger ``resegment`` re-runs cell segmentation on an existing</span>
@@ -770,7 +770,7 @@ return code.</p>
 <span class="sd">    (e.g. XeniumAnalyzer 4.0.2 vs XeniumRanger 4.0.0), the</span>
 <span class="sd">    ``experiment.xenium`` file inside the bundle is patched automatically:</span>
 
-<span class="sd">    - The ``&quot;segmented_cell_boundary_large_frac&quot;`` key is removed.</span>
+<span class="sd">    - The ``"segmented_cell_boundary_large_frac"`` key is removed.</span>
 <span class="sd">    - All ``minor_version`` fields are reset to ``0``.</span>
 
 <span class="sd">    A backup (``experiment.xenium.orig``) is always written before any</span>
@@ -785,7 +785,7 @@ return code.</p>
 <span class="sd">    run_id : str</span>
 <span class="sd">        Unique identifier for this run, passed to ``--id``. XeniumRanger</span>
 <span class="sd">        uses this as the name of its output subdirectory, so it must be</span>
-<span class="sd">        unique per invocation (e.g. ``&quot;sample_01_reseg&quot;``).</span>
+<span class="sd">        unique per invocation (e.g. ``"sample_01_reseg"``).</span>
 <span class="sd">    output_path : str or Path</span>
 <span class="sd">        Parent directory where XeniumRanger creates its ``&lt;run_id&gt;/`` output</span>
 <span class="sd">        folder. Results land in ``&lt;output_path&gt;/&lt;run_id&gt;/outs/``.</span>
@@ -795,11 +795,11 @@ return code.</p>
 <span class="sd">        uses only the nucleus boundary. Larger values capture more cytoplasm.</span>
 <span class="sd">    boundary_stain : str or None, default=None</span>
 <span class="sd">        Name of the stain channel used to define cell boundaries, passed to</span>
-<span class="sd">        ``--boundary-stain`` (e.g. ``&quot;ATP1A1/CD45/E-Cadherin&quot;``). If ``None``</span>
+<span class="sd">        ``--boundary-stain`` (e.g. ``"ATP1A1/CD45/E-Cadherin"``). If ``None``</span>
 <span class="sd">        the flag is omitted and XeniumRanger uses its default boundary channel.</span>
 <span class="sd">    interior_stain : str or None, default=None</span>
 <span class="sd">        Name of the stain channel used to identify the cell interior, passed</span>
-<span class="sd">        to ``--interior-stain`` (e.g. ``&quot;DAPI&quot;``). If ``None`` the flag is</span>
+<span class="sd">        to ``--interior-stain`` (e.g. ``"DAPI"``). If ``None`` the flag is</span>
 <span class="sd">        omitted.</span>
 <span class="sd">    segment_large_cells : bool, default=True</span>
 <span class="sd">        Whether to apply the large-cell segmentation step, passed to</span>
@@ -808,7 +808,7 @@ return code.</p>
 <span class="sd">    localcores : int or None, default=None</span>
 <span class="sd">        Maximum number of CPU cores XeniumRanger may use. If ``None``,</span>
 <span class="sd">        XeniumRanger uses all cores available on the node.</span>
-<span class="sd">        Tip: set this to match ``slurm_args[&quot;cpus&quot;]`` to avoid</span>
+<span class="sd">        Tip: set this to match ``slurm_args["cpus"]`` to avoid</span>
 <span class="sd">        over-subscribing the node.</span>
 <span class="sd">    localmem : int or None, default=None</span>
 <span class="sd">        Maximum memory in GB XeniumRanger may use. If ``None``,</span>
@@ -825,12 +825,12 @@ return code.</p>
 <span class="sd">    slurm_args : dict or None, default=None</span>
 <span class="sd">        SLURM resource directives. Accepted keys:</span>
 
-<span class="sd">        - ``&quot;time&quot;`` — wall-clock limit, e.g. ``&quot;08:00:00&quot;``</span>
-<span class="sd">        - ``&quot;mem&quot;`` — memory per node, e.g. ``&quot;256G&quot;``</span>
-<span class="sd">        - ``&quot;cpus&quot;`` — CPUs per task, e.g. ``16``</span>
-<span class="sd">        - ``&quot;partition&quot;`` — queue name</span>
-<span class="sd">        - ``&quot;job_name&quot;`` — name shown in ``squeue``</span>
-<span class="sd">        - ``&quot;account&quot;`` — billing account</span>
+<span class="sd">        - ``"time"`` — wall-clock limit, e.g. ``"08:00:00"``</span>
+<span class="sd">        - ``"mem"`` — memory per node, e.g. ``"256G"``</span>
+<span class="sd">        - ``"cpus"`` — CPUs per task, e.g. ``16``</span>
+<span class="sd">        - ``"partition"`` — queue name</span>
+<span class="sd">        - ``"job_name"`` — name shown in ``squeue``</span>
+<span class="sd">        - ``"account"`` — billing account</span>
 
 <span class="sd">        Values override the defaults (8 h, 256 GB, 16 CPUs).</span>
 <span class="sd">    script_path : str, Path or None, default=None</span>
@@ -841,7 +841,7 @@ return code.</p>
 <span class="sd">        no activation line is added.</span>
 <span class="sd">    xeniumranger_path : str, Path or None, default=None</span>
 <span class="sd">        Full path to the directory containing the ``xeniumranger`` executable,</span>
-<span class="sd">        e.g. ``&quot;/opt/software/xeniumranger-3.0.1&quot;``. If ``None``,</span>
+<span class="sd">        e.g. ``"/opt/software/xeniumranger-3.0.1"``. If ``None``,</span>
 <span class="sd">        ``xeniumranger`` is assumed to be on ``PATH``.</span>
 <span class="sd">    patch_version_mismatch : bool, default=True</span>
 <span class="sd">        If ``True`` (the default), automatically check for XeniumAnalyzer /</span>
@@ -865,67 +865,67 @@ return code.</p>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    SLURM submission matching your team&#39;s typical usage:</span>
+<span class="sd">    SLURM submission matching your team's typical usage:</span>
 
 <span class="sd">    &gt;&gt;&gt; staia.xeniumranger(</span>
-<span class="sd">    ...     xenium_bundle=&quot;/path/to/xenium/bundle&quot;,</span>
-<span class="sd">    ...     run_id=&quot;sample_01&quot;,</span>
-<span class="sd">    ...     output_path=&quot;/results/xeniumranger/&quot;,</span>
+<span class="sd">    ...     xenium_bundle="/path/to/xenium/bundle",</span>
+<span class="sd">    ...     run_id="sample_01",</span>
+<span class="sd">    ...     output_path="/results/xeniumranger/",</span>
 <span class="sd">    ...     expansion_distance=0,</span>
-<span class="sd">    ...     boundary_stain=&quot;ATP1A1/CD45/E-Cadherin&quot;,</span>
+<span class="sd">    ...     boundary_stain="ATP1A1/CD45/E-Cadherin",</span>
 <span class="sd">    ...     segment_large_cells=True,</span>
 <span class="sd">    ...     localcores=16,</span>
 <span class="sd">    ...     localmem=120,</span>
 <span class="sd">    ...     slurm_args={</span>
-<span class="sd">    ...         &quot;time&quot;: &quot;08:00:00&quot;,</span>
-<span class="sd">    ...         &quot;mem&quot;: &quot;128G&quot;,</span>
-<span class="sd">    ...         &quot;cpus&quot;: 16,</span>
-<span class="sd">    ...         &quot;partition&quot;: &quot;gpu-long&quot;,</span>
+<span class="sd">    ...         "time": "08:00:00",</span>
+<span class="sd">    ...         "mem": "128G",</span>
+<span class="sd">    ...         "cpus": 16,</span>
+<span class="sd">    ...         "partition": "gpu-long",</span>
 <span class="sd">    ...     },</span>
 <span class="sd">    ... )</span>
 
 <span class="sd">    Generate the script only, without submitting:</span>
 
 <span class="sd">    &gt;&gt;&gt; staia.xeniumranger(</span>
-<span class="sd">    ...     xenium_bundle=&quot;/path/to/xenium/bundle&quot;,</span>
-<span class="sd">    ...     run_id=&quot;sample_01&quot;,</span>
-<span class="sd">    ...     output_path=&quot;/results/xeniumranger/&quot;,</span>
+<span class="sd">    ...     xenium_bundle="/path/to/xenium/bundle",</span>
+<span class="sd">    ...     run_id="sample_01",</span>
+<span class="sd">    ...     output_path="/results/xeniumranger/",</span>
 <span class="sd">    ...     submit=False,</span>
 <span class="sd">    ... )</span>
 
 <span class="sd">    Local run (no SLURM):</span>
 
 <span class="sd">    &gt;&gt;&gt; staia.xeniumranger(</span>
-<span class="sd">    ...     xenium_bundle=&quot;/path/to/xenium/bundle&quot;,</span>
-<span class="sd">    ...     run_id=&quot;sample_01&quot;,</span>
-<span class="sd">    ...     output_path=&quot;/results/xeniumranger/&quot;,</span>
+<span class="sd">    ...     xenium_bundle="/path/to/xenium/bundle",</span>
+<span class="sd">    ...     run_id="sample_01",</span>
+<span class="sd">    ...     output_path="/results/xeniumranger/",</span>
 <span class="sd">    ...     use_slurm=False,</span>
 <span class="sd">    ... )</span>
 
 <span class="sd">    Disable automatic version patching:</span>
 
 <span class="sd">    &gt;&gt;&gt; staia.xeniumranger(</span>
-<span class="sd">    ...     xenium_bundle=&quot;/path/to/xenium/bundle&quot;,</span>
-<span class="sd">    ...     run_id=&quot;sample_01&quot;,</span>
-<span class="sd">    ...     output_path=&quot;/results/xeniumranger/&quot;,</span>
+<span class="sd">    ...     xenium_bundle="/path/to/xenium/bundle",</span>
+<span class="sd">    ...     run_id="sample_01",</span>
+<span class="sd">    ...     output_path="/results/xeniumranger/",</span>
 <span class="sd">    ...     patch_version_mismatch=False,</span>
 <span class="sd">    ... )</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">xenium_bundle</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">xenium_bundle</span><span class="p">)</span>
     <span class="n">output_path</span>   <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">xenium_bundle</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;xenium_bundle does not exist: &#39;</span><span class="si">{</span><span class="n">xenium_bundle</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"xenium_bundle does not exist: '</span><span class="si">{</span><span class="n">xenium_bundle</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">xeniumranger_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">Path</span><span class="p">(</span><span class="n">xeniumranger_path</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;xeniumranger_path does not exist: &#39;</span><span class="si">{</span><span class="n">xeniumranger_path</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"xeniumranger_path does not exist: '</span><span class="si">{</span><span class="n">xeniumranger_path</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
 
     <span class="n">output_path</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="n">executable</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">xeniumranger_path</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;xeniumranger&quot;</span><span class="p">)</span>
+        <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">xeniumranger_path</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"xeniumranger"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">xeniumranger_path</span>
-        <span class="k">else</span> <span class="s2">&quot;xeniumranger&quot;</span>
+        <span class="k">else</span> <span class="s2">"xeniumranger"</span>
     <span class="p">)</span>
 
     <span class="c1"># Version check + patch (runs before the job is submitted / started)</span>
@@ -951,7 +951,7 @@ return code.</p>
 
     <span class="k">if</span> <span class="n">use_slurm</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">_run_slurm</span><span class="p">(</span>
-            <span class="n">method</span><span class="o">=</span><span class="s2">&quot;xeniumranger&quot;</span><span class="p">,</span>
+            <span class="n">method</span><span class="o">=</span><span class="s2">"xeniumranger"</span><span class="p">,</span>
             <span class="n">command</span><span class="o">=</span><span class="n">command</span><span class="p">,</span>
             <span class="n">output_path</span><span class="o">=</span><span class="n">output_path</span><span class="p">,</span>
             <span class="n">submit</span><span class="o">=</span><span class="n">submit</span><span class="p">,</span>
@@ -959,16 +959,16 @@ return code.</p>
             <span class="n">script_path</span><span class="o">=</span><span class="n">script_path</span><span class="p">,</span>
             <span class="n">conda_env</span><span class="o">=</span><span class="n">conda_env</span><span class="p">,</span>
             <span class="n">meta</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;Input (xenium bundle)&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">xenium_bundle</span><span class="p">),</span>
-                <span class="s2">&quot;Output&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">output_path</span><span class="p">),</span>
-                <span class="s2">&quot;Run ID&quot;</span><span class="p">:</span> <span class="n">run_id</span><span class="p">,</span>
-                <span class="s2">&quot;Expansion distance&quot;</span><span class="p">:</span> <span class="n">expansion_distance</span><span class="p">,</span>
-                <span class="s2">&quot;Boundary stain&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">boundary_stain</span><span class="p">)</span> <span class="k">if</span> <span class="n">boundary_stain</span> <span class="k">else</span> <span class="s2">&quot;default&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;Segment large cells&quot;</span><span class="p">:</span> <span class="n">segment_large_cells</span><span class="p">,</span>
+                <span class="s2">"Input (xenium bundle)"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">xenium_bundle</span><span class="p">),</span>
+                <span class="s2">"Output"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">output_path</span><span class="p">),</span>
+                <span class="s2">"Run ID"</span><span class="p">:</span> <span class="n">run_id</span><span class="p">,</span>
+                <span class="s2">"Expansion distance"</span><span class="p">:</span> <span class="n">expansion_distance</span><span class="p">,</span>
+                <span class="s2">"Boundary stain"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">boundary_stain</span><span class="p">)</span> <span class="k">if</span> <span class="n">boundary_stain</span> <span class="k">else</span> <span class="s2">"default"</span><span class="p">,</span>
+                <span class="s2">"Segment large cells"</span><span class="p">:</span> <span class="n">segment_large_cells</span><span class="p">,</span>
             <span class="p">},</span>
         <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">_run_local</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;xeniumranger&quot;</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="n">command</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_run_local</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"xeniumranger"</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="n">command</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>

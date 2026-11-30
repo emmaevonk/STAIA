@@ -159,7 +159,7 @@
 
 
 <h2 id="STAIA.compute_leiden_resolution" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">compute_leiden_resolution</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span> <span class="n">fast_mode</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">n_pcs</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">n_runs</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">compute_leiden_resolution</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span> <span class="n">fast_mode</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">n_pcs</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">n_runs</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span></code>
 
 </h2>
 
@@ -391,32 +391,32 @@ resolutions (columns: <code>resolution</code>, <code>n_clusters</code>, <code>st
 <span class="normal">97</span>
 <span class="normal">98</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compute_leiden_resolution</span><span class="p">(</span>
     <span class="n">adata</span><span class="p">,</span>
-    <span class="n">resolution</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span><span class="p">,</span>
+    <span class="n">resolution</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span>
     <span class="n">fast_mode</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
     <span class="n">n_pcs</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
     <span class="n">n_runs</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Cluster cells with the Leiden algorithm, optionally auto-selecting the</span>
 <span class="sd">    resolution parameter.</span>
 
 <span class="sd">    It orchestrates graph construction, resolution search, and final clustering,</span>
-<span class="sd">    then writes cluster labels into ``adata.obs[&quot;leiden&quot;]``.</span>
+<span class="sd">    then writes cluster labels into ``adata.obs["leiden"]``.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    adata : anndata.AnnData</span>
 <span class="sd">        Annotated data matrix containing cells × genes (or cells × features).</span>
-<span class="sd">        A PCA embedding (``obsm[&quot;X_pca&quot;]``) is computed automatically if</span>
+<span class="sd">        A PCA embedding (``obsm["X_pca"]``) is computed automatically if</span>
 <span class="sd">        absent.</span>
-<span class="sd">    resolution : float or &quot;auto&quot;, optional</span>
-<span class="sd">        * ``&quot;auto&quot;`` (default): Run the grid search described in</span>
+<span class="sd">    resolution : float or "auto", optional</span>
+<span class="sd">        * ``"auto"`` (default): Run the grid search described in</span>
 <span class="sd">          :func:`_leiden_auto_resolution` to select the best resolution</span>
 <span class="sd">          automatically.</span>
 <span class="sd">        * A positive float: Use this resolution directly, skipping the search.</span>
 <span class="sd">    fast_mode : bool, optional</span>
-<span class="sd">        Passed to :func:`_leiden_auto_resolution` when ``resolution=&quot;auto&quot;``.</span>
+<span class="sd">        Passed to :func:`_leiden_auto_resolution` when ``resolution="auto"``.</span>
 <span class="sd">        Reduces computation time at the cost of skipping stability estimation.</span>
 <span class="sd">        Has no effect when a fixed resolution is supplied.</span>
 <span class="sd">        Default is ``False``.</span>
@@ -428,30 +428,30 @@ resolutions (columns: <code>resolution</code>, <code>n_clusters</code>, <code>st
 <span class="sd">        Default is ``30``.</span>
 <span class="sd">    n_runs : int, optional</span>
 <span class="sd">        Number of Leiden runs per resolution candidate when estimating</span>
-<span class="sd">        stability (used only when ``resolution=&quot;auto&quot;`` and</span>
+<span class="sd">        stability (used only when ``resolution="auto"`` and</span>
 <span class="sd">        ``fast_mode=False``).</span>
 <span class="sd">        Default is ``3``.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    adata : anndata.AnnData</span>
-<span class="sd">        Input object with an additional column ``adata.obs[&quot;leiden&quot;]``</span>
+<span class="sd">        Input object with an additional column ``adata.obs["leiden"]``</span>
 <span class="sd">        containing integer cluster labels from the final Leiden partition.</span>
 <span class="sd">    best_resolution : float</span>
 <span class="sd">        The resolution that was used for the final clustering (equals the</span>
 <span class="sd">        input *resolution* when a fixed value is provided).</span>
 <span class="sd">    table : pandas.DataFrame or None</span>
-<span class="sd">        When ``resolution=&quot;auto&quot;``, a DataFrame summarising all evaluated</span>
+<span class="sd">        When ``resolution="auto"``, a DataFrame summarising all evaluated</span>
 <span class="sd">        resolutions (columns: ``resolution``, ``n_clusters``, ``stability``,</span>
 <span class="sd">        ``modularity``, ``score``).  ``None`` when a fixed resolution is used.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">adata_copy</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">graph</span><span class="p">,</span> <span class="n">adata_copy</span> <span class="o">=</span> <span class="n">_build_graph_from_h5ad</span><span class="p">(</span>
         <span class="n">adata_copy</span><span class="p">,</span>
         <span class="n">n_neighbors</span><span class="o">=</span><span class="n">n_neighbors</span><span class="p">,</span>
         <span class="n">n_pcs</span><span class="o">=</span><span class="n">n_pcs</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="k">if</span> <span class="n">resolution</span> <span class="o">==</span> <span class="s2">&quot;auto&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">resolution</span> <span class="o">==</span> <span class="s2">"auto"</span><span class="p">:</span>
         <span class="n">best_res</span><span class="p">,</span> <span class="n">table</span> <span class="o">=</span> <span class="n">_leiden_auto_resolution</span><span class="p">(</span>
             <span class="n">graph</span><span class="p">,</span>
             <span class="n">n_cells</span><span class="o">=</span><span class="n">adata_copy</span><span class="o">.</span><span class="n">n_obs</span><span class="p">,</span>
@@ -462,18 +462,18 @@ resolutions (columns: <code>resolution</code>, <code>n_clusters</code>, <code>st
             <span class="n">graph</span><span class="p">,</span>
             <span class="n">leidenalg</span><span class="o">.</span><span class="n">RBConfigurationVertexPartition</span><span class="p">,</span>
             <span class="n">resolution_parameter</span><span class="o">=</span><span class="n">best_res</span><span class="p">,</span>
-            <span class="n">weights</span><span class="o">=</span><span class="s2">&quot;weight&quot;</span><span class="p">,</span>
+            <span class="n">weights</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">adata_copy</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;leiden&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">partition</span><span class="o">.</span><span class="n">membership</span>
+        <span class="n">adata_copy</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"leiden"</span><span class="p">]</span> <span class="o">=</span> <span class="n">partition</span><span class="o">.</span><span class="n">membership</span>
         <span class="k">return</span> <span class="n">adata_copy</span><span class="p">,</span> <span class="n">best_res</span><span class="p">,</span> <span class="n">table</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">partition</span> <span class="o">=</span> <span class="n">leidenalg</span><span class="o">.</span><span class="n">find_partition</span><span class="p">(</span>
             <span class="n">graph</span><span class="p">,</span>
             <span class="n">leidenalg</span><span class="o">.</span><span class="n">RBConfigurationVertexPartition</span><span class="p">,</span>
             <span class="n">resolution_parameter</span><span class="o">=</span><span class="n">resolution</span><span class="p">,</span>
-            <span class="n">weights</span><span class="o">=</span><span class="s2">&quot;weight&quot;</span><span class="p">,</span>
+            <span class="n">weights</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">adata_copy</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;leiden&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">partition</span><span class="o">.</span><span class="n">membership</span>
+        <span class="n">adata_copy</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"leiden"</span><span class="p">]</span> <span class="o">=</span> <span class="n">partition</span><span class="o">.</span><span class="n">membership</span>
         <span class="k">return</span> <span class="n">adata_copy</span><span class="p">,</span> <span class="n">resolution</span><span class="p">,</span> <span class="kc">None</span>
 </code></pre></div></td></tr></table></div>
             </details>
