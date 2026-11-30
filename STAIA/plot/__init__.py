@@ -21,7 +21,8 @@ with warnings.catch_warnings():
         plot_image,
         rank_genes_group,
         plot_labels,
-        plot_count_distr
+        plot_count_distr,
+        cv_violin,
     )
 
     from ._segmentation import (
@@ -31,6 +32,7 @@ with warnings.catch_warnings():
 
     from .spatial_clustering import (
         run_banksy,
+        add_banksy,
         run_cellcharter,
         stability_cellcharter,
         prepare_cellcharter,

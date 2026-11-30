@@ -3,9 +3,16 @@ import squidpy as sq
 import scanpy as sc
 import spatialdata as sd
 import spatialdata_plot
-from spatialdata import SpatialData
+import numpy as np
+import pandas as pd
+from scipy.sparse import sp
+import seaborn as sns
 from anndata import AnnData
+from spatialdata import SpatialData
 from matplotlib.lines import Line2D
+from matplotlib.collections import PolyCollection
+from matplotlib.colors import to_rgba
+
 
 """
 Visualization and exploratory analysis utilities for spatial transcriptomics.
@@ -222,3 +229,105 @@ def plot_count_distr(
         else:
             plt.title(f"Counts distribution (zoom ≤ {zoom} counts)")
 
+# functions for generating violin plot
+
+__all__ = ["compute_cv", "cv_violin"]
+
+
+def compute_cv(adata, genes, groupby, layer=None, min_cells=10):
+    """CV (std / mean) of each gene within each `groupby` category.
+
+    Returns a long DataFrame with columns ``gene``, ``group`` and ``cv``.
+    Use linear-scale values (counts or normalized), not log-transformed data.
+    """
+    X = adata[:, genes].layers[layer] if layer else adata[:, genes].X
+    X = X.toarray() if issparse(X) else np.asarray(X)
+    grouped = pd.DataFrame(X, columns=genes).groupby(
+        adata.obs[groupby].to_numpy(), observed=True
+    )
+    cv = (grouped.std() / grouped.mean())[grouped.size() >= min_cells]
+    return (
+        cv.rename_axis("group").reset_index()
+        .melt(id_vars="group", var_name="gene", value_name="cv")
+        .replace([np.inf, -np.inf], np.nan).dropna()
+    )
+
+
+def cv_violin(
+    data,
+    genes,
+    groupby=None,
+    colors=None,
+    *,
+    layer=None,
+    min_cells=10,
+    zero_line=True,
+    fill_alpha=0.35,
+    ylabel="Coefficient of Variation",
+    ax=None,
+):
+    """Violin + strip plot of per-group CVs for each gene.
+
+    Parameters
+    ----------
+    data
+        AnnData (CVs are computed with `groupby`) or a DataFrame with
+        ``gene`` and ``cv`` columns, e.g. from :func:`compute_cv`.
+    genes
+        List of genes, or ``{legend label: [genes]}`` to colour gene sets
+        separately. Order sets the x-axis order.
+    colors
+        One colour or a list (one per gene set). Defaults to the matplotlib
+        colour cycle.
+    zero_line
+        Draw a dashed line at 0; if False the y-axis starts at 0 instead.
+    """
+    sets = genes if isinstance(genes, dict) else {None: list(genes)}
+    if colors is None:
+        colors = plt.rcParams["axes.prop_cycle"].by_key()["color"]
+    elif isinstance(colors, str):
+        colors = [colors]
+    palette = {
+        g: colors[i % len(colors)] for i, gs in enumerate(sets.values()) for g in gs
+    }
+    order = list(palette)
+
+    df = data if isinstance(data, pd.DataFrame) else compute_cv(
+        data, order, groupby, layer=layer, min_cells=min_cells
+    )
+    if ax is None:
+        _, ax = plt.subplots(figsize=(0.45 * len(order) + 1.2, 4))
+
+    kw = dict(data=df, x="gene", y="cv", order=order, hue="gene",
+              palette=palette, legend=False, ax=ax)
+    sns.violinplot(**kw, inner="quart", cut=2, density_norm="width", linewidth=1)
+    for c in ax.collections:  # translucent fill, solid outline
+        if isinstance(c, PolyCollection):
+            rgb = c.get_facecolor()[0][:3]
+            c.set(facecolor=to_rgba(rgb, fill_alpha), edgecolor=rgb)
+    for line in ax.lines:  # dashed quartile lines in the violin's colour
+        line.set(color=palette[order[round(np.mean(line.get_xdata()))]],
+                 linestyle=(0, (3, 2)), linewidth=0.9)
+    sns.stripplot(**kw, size=5, jitter=0.15, zorder=3)
+
+    if zero_line:
+        ax.axhline(0, color="black", linestyle=(0, (4, 3)), zorder=0)
+    else:
+        ax.set_ylim(bottom=0)
+    ax.set_xlabel("")
+    ax.set_ylabel(ylabel)
+    ax.set_xticks(range(len(order)), order, rotation=45, ha="right",
+                  rotation_mode="anchor", fontstyle="italic")
+    sns.despine(ax=ax)
+
+    labels = [lab for lab in sets if lab is not None]
+    if labels:
+        lo, hi = ax.get_ylim()
+        ax.set_ylim(lo, hi + 0.12 * len(labels) * (hi - lo))  # room for legend
+        handles = [Line2D([], [], marker="o", ls="", color=colors[i % len(colors)])
+                   for i in range(len(labels))]
+        leg = ax.legend(handles, labels, loc="upper left", frameon=False,
+                        handletextpad=0.3)
+        for txt, h in zip(leg.get_texts(), handles):
+            txt.set_color(h.get_color())
+    return ax

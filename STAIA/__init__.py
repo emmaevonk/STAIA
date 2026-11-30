@@ -34,6 +34,7 @@ with warnings.catch_warnings():
         multimodal_segmentation,
         multimodal_segmentation_slice,
         plot_labels,
+        cv_violin,
         run_banksy,
         run_cellcharter,
         stability_cellcharter,

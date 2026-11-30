@@ -17,33 +17,12 @@ import os
 
 
 def add_nuclei(
-    sdata : SpatialData,
-    path_xenium : str,
-    label_id : str = "label_id",
-    cell_id : str = "cell_id",
-    shapes_layer : str = "nucleus_boundaries_fixed"
+    sdata: SpatialData,
+    path_xenium: str,
+    label_id: str = "label_id",
+    cell_id: str = "cell_id",
+    shapes_layer: str = "nucleus_boundaries_fixed",
 ):
-    """
-    Add nuclei inside the cells to a separate shape in the SpatialData object.
-
-    Parameters
-    ----------
-    sdata: SpatialData
-        SpatialData object containing spatial transcriptomic information.
-    path_xenium: str
-        Path to the Xenium output of the segmentation file. Must contain `nucleus_boundaries.parquet`
-    label_id : str, default "label_id"
-        column in the Xenium parquet file shown the label IDs (unique per nuclei)
-    cell_id : str, default "cell_id"
-        Column in the parquet file showing the unique cell IDs
-    shapes_layer : str, default "nucleus_boundaries_fixed"
-        Shapes layer added to the sdata object containing the nucleus boundaries per nucleus in the cells
-
-    Returns
-    -------
-    sdata : sdata where a new shape which includes the nuclei in the cells has been added in shape
-    ``nucleus_boundaries_fixed``.
-    """
     if os.path.isdir(path_xenium):
         sep = "" if path_xenium.endswith("/") else "/"
         path_xenium = path_xenium + sep + "nucleus_boundaries.parquet"
@@ -78,11 +57,10 @@ def add_nuclei(
 
     sdata.shapes[shapes_layer] = parsed
     return sdata
-    
 
-def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv: float = 20.0, shapes_layer: str = "nucleus_boundaries_fixed"):
+def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv: float = 20.0):
     """
-    Return per-nucleus transcript counts and a matching per-cell fiber AnnData.
+    Return per-nucleus transcript counts and a matching per-cell fiber AnnData (excluding nuclei information).
 
     Uses the Xenium-provided ``overlaps_nucleus`` flag to identify nuclear
     transcripts (consistent with XeniumRanger), then uses a spatial join
@@ -106,9 +84,6 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
         Minimum quality score threshold. Transcripts with qv below this
         value are excluded, consistent with XeniumRanger's default filter.
         Set to 0.0 to disable filtering.
-    shapes_layer : str, default "nucleus_boundaries_fixed"
-        Shapes layer containing the nucleus boundaries per nucleus in the cells.
-        This shapes layer is added by running `STAIA.add_nuclei()`
 
     Returns
     -------
@@ -116,27 +91,31 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
         ``(adata_per_nucleus, adata_fibers)``
 
         - ``adata_per_nucleus``: one row per nucleus, with ``cell_id``,
-          ``label_id``, ``area``, ``nuclear_counts`` and ``nuc_area_fraction``
-          in ``.obs``.
+          ``label_id``, ``area``, ``nuclear_counts``, ``in_cell``,
+          ``nucleus_count``, and ``in_multinucleated_cell`` in ``.obs``.
+          ``in_multinucleated_cell`` is True when the nucleus belongs to
+          a cell with more than one nucleus, used as a proxy for muscle
+          fiber nuclei in unannotated muscle biopsy data.
         - ``adata_fibers``: one row per cell, counts outside all nuclei
           (total counts minus nuclear counts), with ``cell_area``,
-          ``nucleus_area``, ``fiber_area``, ``cytoplasmic_counts``,
-          ``total_counts``, ``nuc_area_fraction``, and
-          ``fiber_area_fraction`` in ``.obs``.
+          ``nucleus_area``, ``cytoplasm_area``, ``cytoplasmic_counts``,
+          ``nuc_area_fraction``, and ``cytoplasm_area_fraction`` in ``.obs``.
 
         Both are stored in ``sdata.tables`` as ``"adata_per_nucleus"``
         and ``"adata_fibers_per_nucleus"``.
     """
-    if shapes_layer not in sdata.shapes:
+    if "nucleus_boundaries_fixed" not in sdata.shapes:
         raise ValueError(
-            f"Run STAIA.add_nuclei() first — '{shapes_layer}' not found."
+            "Run STAIA.add_nuclei() first — 'nucleus_boundaries_fixed' not found."
         )
 
     print("Building per-nucleus AnnData using overlaps_nucleus flag...")
     adata = sdata.tables[table_layer]
 
-    # PREPARE NUCLEUS SHAPES                                               
-    nuc_shapes = sdata.shapes[shapes_layer].copy()
+    # ------------------------------------------------------------------ #
+    # Prepare nucleus shapes                                               #
+    # ------------------------------------------------------------------ #
+    nuc_shapes = sdata.shapes["nucleus_boundaries_fixed"].copy()
     nuc_shapes["geometry"] = nuc_shapes.geometry.apply(make_valid).apply(_to_polygonal)
     nuc_shapes = nuc_shapes[nuc_shapes.geometry.notna()].copy()
     nuc_shapes["nucleus_id"] = nuc_shapes.index
@@ -147,7 +126,9 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
     nucleus_index = pd.Index(nuc_shapes["nucleus_id"])
     gene_index    = pd.Index(adata.var_names)
 
+    # ------------------------------------------------------------------ #
     # 1. Load transcripts, filter unassigned and by quality score         #
+    # ------------------------------------------------------------------ #
     print("Loading transcripts...")
     tx = sdata.points["transcripts"].compute()
     tx = tx[tx["cell_id"] != "UNASSIGNED"].copy()
@@ -170,8 +151,10 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
     gc.collect()
     print(f"  Nuclear transcripts: {len(tx_nuc):,}")
 
-    # 2. Spatial join: assign each nuclear transcript to a nucleus
-    print(f"Spatial join: {len(tx_nuc):,} nuclear transcripts x "
+    # ------------------------------------------------------------------ #
+    # 2. Spatial join: assign each nuclear transcript to a nucleus         #
+    # ------------------------------------------------------------------ #
+    print(f"  Spatial join: {len(tx_nuc):,} nuclear transcripts x "
           f"{len(nuc_shapes):,} nuclei...")
 
     tx_nuc_gdf = gpd.GeoDataFrame(
@@ -203,7 +186,9 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
         pd.Series(nuc_shapes["nucleus_id"].values, index=range(len(nuc_shapes)))
     )
 
-    # 3. Build sparse count matrix using Categorical codes
+    # ------------------------------------------------------------------ #
+    # 3. Build sparse count matrix using Categorical codes                 #
+    # ------------------------------------------------------------------ #
     nuc_cat = pd.Categorical(
         joined["nucleus_id"].astype(str),
         categories=nucleus_index.astype(str),
@@ -240,7 +225,9 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
     del joined, nuc_cat, gene_cat, nuc_pos, gene_pos
     gc.collect()
 
-    # 4. Build per-nucleus AnnData
+    # ------------------------------------------------------------------ #
+    # 4. Build per-nucleus AnnData                                         #
+    # ------------------------------------------------------------------ #
     nuc_obs       = nuc_shapes[["nucleus_id", "cell_id", "label_id"]].copy()
     nuc_obs.index = nucleus_index
 
@@ -252,11 +239,11 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
     del nuc_X
     gc.collect()
 
-    # 5. Build fiber AnnData by subtracting nuclear counts from original  
-
-    # per-cell counts — fiber = cytoplasmic only
+    # ------------------------------------------------------------------ #
+    # 5. Build fiber AnnData by subtracting nuclear counts from original  #
+    # per-cell counts — fiber = cytoplasmic only                          #
+    # ------------------------------------------------------------------ #
     # Map cell_id -> row position in adata via adata.obs["cell_id"]
-
     cell_id_to_pos = pd.Series(
         range(len(adata.obs)),
         index=adata.obs["cell_id"].astype(str),
@@ -264,16 +251,17 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
 
     cell_id_series  = adata_per_nucleus.obs["cell_id"].astype(str)
     nucleus_to_cell = cell_id_series.map(cell_id_to_pos)
+
     n_unmapped = nucleus_to_cell.isna().sum()
     if n_unmapped > 0:
         print(f"  WARNING: {n_unmapped} nuclei could not be mapped to a cell "
               f"— excluded from fiber subtraction (expected for nuclei "
               f"outside cell boundaries).")
 
-    valid_mask = nucleus_to_cell.notna().values
+    valid_mask      = nucleus_to_cell.notna().values
     valid_positions = nucleus_to_cell[valid_mask].astype(int).values
-    n_cells = len(adata.obs)
-    n_valid = valid_mask.sum()
+    n_cells         = len(adata.obs)
+    n_valid         = valid_mask.sum()
 
     print(f"  Nuclei mapped to cells: {n_valid:,} / {len(adata_per_nucleus):,}")
 
@@ -285,7 +273,7 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
         shape=(n_cells, n_valid),
     )
 
-    nuc_X_valid = sp.csr_matrix(adata_per_nucleus.X[valid_mask])
+    nuc_X_valid         = sp.csr_matrix(adata_per_nucleus.X[valid_mask])
     nuc_counts_per_cell = summation_matrix @ nuc_X_valid
     del summation_matrix, nuc_X_valid
     gc.collect()
@@ -313,12 +301,6 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
     fiber_X.data = np.clip(fiber_X.data, a_min=0, a_max=None)
     fiber_X.eliminate_zeros()
 
-    # print(f"  whole_X total: {int(sp.csr_matrix(adata.X).sum()):,}")
-    # print(f"  fiber_X total: {int(fiber_X.sum()):,}")
-    # print(f"  nuc_X total:   {int(adata_per_nucleus.X.sum()):,}")
-    # print(f"  fiber + nuc should equal whole: "
-    #       f"{int(fiber_X.sum()) + int(adata_per_nucleus.X.sum()):,}")
-
     obsm = {"spatial": adata.obsm["spatial"].copy()} if "spatial" in adata.obsm else {}
     obs  = adata.obs.drop(columns=["region"], errors="ignore").copy()
 
@@ -331,7 +313,9 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
     del fiber_X
     gc.collect()
 
-    # 6. QC metrics, areas, fractions and count columns
+    # ------------------------------------------------------------------ #
+    # 6. QC metrics, areas, fractions and count columns                   #
+    # ------------------------------------------------------------------ #
     sc.pp.calculate_qc_metrics(
         adata_per_nucleus, inplace=True, percent_top=None, log1p=False
     )
@@ -343,8 +327,10 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
     adata_per_nucleus.obs["nuclear_counts"] = np.asarray(
         adata_per_nucleus.X.sum(axis=1)
     ).ravel()
+
+    # cytoplasmic_counts from fiber_X row sums; restore total_counts to whole-cell
     adata_fibers.obs["cytoplasmic_counts"] = adata_fibers.obs["total_counts"].copy()
-    adata_fibers.obs["total_counts"] = adata.obs["total_counts"].values
+    adata_fibers.obs["total_counts"]       = adata.obs["total_counts"].values
 
     # Per-nucleus area from nuc_shapes
     adata_per_nucleus.obs["area"] = (
@@ -378,19 +364,45 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
         1 - adata_fibers.obs["nuc_area_fraction"]
     ).clip(lower=0)
 
-    # 7. Store into sdata via TableModel.parse
+    # ------------------------------------------------------------------ #
+    # 7. Store into sdata via TableModel.parse                             #
+    # ------------------------------------------------------------------ #
     region_key = adata.uns.get("spatialdata_attrs", {}).get("region_key", "region")
 
     adata_per_nucleus.obs[region_key] = pd.Categorical(
-        [shapes_layer] * len(adata_per_nucleus)
+        ["nucleus_boundaries_fixed"] * len(adata_per_nucleus)
     )
     sdata.tables["adata_per_nucleus"] = TableModel.parse(
         adata_per_nucleus,
-        region=shapes_layer,
+        region="nucleus_boundaries_fixed",
         region_key=region_key,
         instance_key="label_id",
     )
 
+    # Add per-nucleus annotations AFTER TableModel.parse so they are not dropped
+    cells_in_adata = set(adata.obs["cell_id"].astype(str))
+    adata_per_nucleus.obs["in_cell"] = (
+        adata_per_nucleus.obs["cell_id"].astype(str).isin(cells_in_adata)
+    )
+
+    # Map nucleus_count from adata.obs via cell_id — multinucleated cells
+    # (nucleus_count > 1) are a proxy for muscle fiber cells in unannotated
+    # muscle biopsy data, since muscle fibers are characteristically multinucleated
+    nucleus_count_map = adata.obs.set_index("cell_id")["nucleus_count"]
+    nucleus_count_map.index = nucleus_count_map.index.astype(str)
+    adata_per_nucleus.obs["nucleus_count"] = (
+        adata_per_nucleus.obs["cell_id"].astype(str).map(nucleus_count_map)
+    )
+    adata_per_nucleus.obs["in_multinucleated_cell"] = (
+        adata_per_nucleus.obs["nucleus_count"] > 1
+    )
+
+    # Sync all new columns back into sdata
+    for col in ["in_cell", "nucleus_count", "in_multinucleated_cell"]:
+        sdata.tables["adata_per_nucleus"].obs[col] = adata_per_nucleus.obs[col]
+
+    # Drop total_counts before parse — identical to transcript_counts
+    adata_fibers.obs = adata_fibers.obs.drop(columns=["total_counts"])
     adata_fibers.obs[region_key] = pd.Categorical(
         ["cell_boundaries"] * len(adata_fibers)
     )
@@ -401,20 +413,16 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
         instance_key="cell_id",
     )
 
-    # print(f"Done. adata_per_nucleus: {adata_per_nucleus.shape}, "
-    #       f"adata_fibers: {adata_fibers.shape}")
-    adata_fibers.obs = adata_fibers.obs.drop(columns=["total_counts"])
+    print(f"Done. adata_per_nucleus: {adata_per_nucleus.shape}, "
+          f"adata_fibers: {adata_fibers.shape}")
     return adata_per_nucleus, adata_fibers
 
 # ---------------------------------------------------------------------------
 # Private helpers
 # ---------------------------------------------------------------------------
 
-def _assign_nuclei(
-        df : pd.DataFrame,
-        label : str,
-        cell_id : str
-):
+
+def _assign_nuclei(df: pd.DataFrame, label: str, cell_id: str):
     """
     Build a GeoDataFrame of nucleus polygons from a Xenium vertex table.
 
@@ -442,39 +450,134 @@ def _assign_nuclei(
             label_ids.append(label_id)
             cell_ids.append(group[cell_id].iloc[0])
 
-    # create a geo dataframe
-    gdf = gpd.GeoDataFrame({
-        "label_id": label_ids,
-        "cell_id": cell_ids,
-        "geometry": polygons
-    })
-
-    # fix indexing
+    gdf = gpd.GeoDataFrame(
+        {"label_id": label_ids, "cell_id": cell_ids, "geometry": polygons}
+    )
     gdf.index = [f"nucleus_{i}" for i in range(len(gdf))]
     return gdf
+
+
+def _counts_from_transcripts(tx_subset, cell_id_to_obs, adata):
+    """
+    Build a sparse count matrix (cells x genes) from a transcript DataFrame.
+
+    Parameters
+    ----------
+    tx_subset : pd.DataFrame
+        Transcript rows to aggregate. Must have columns ``cell_id`` and
+        ``feature_name``.
+    cell_id_to_obs : pd.Series
+        Mapping from string cell_id to obs_name (index in ``adata``).
+    adata : AnnData
+        Original per-cell AnnData, used for ``obs_names`` and ``var_names``.
+
+    Returns
+    -------
+    scipy.sparse.csr_matrix
+        Count matrix of shape ``(n_cells, n_genes)``.
+    """
+    gene_index = {g: i for i, g in enumerate(adata.var_names)}
+    obs_index = {o: i for i, o in enumerate(adata.obs_names)}
+
+    # Map transcript cell_id to integer obs position
+    tx_obs = tx_subset["cell_id"].map(cell_id_to_obs)
+    valid = tx_obs.notna()
+    tx_subset = tx_subset[valid].copy()
+    tx_obs = tx_obs[valid]
+
+    row_idx = tx_obs.map(obs_index).to_numpy(dtype=int)
+    col_idx = tx_subset["feature_name"].map(gene_index)
+    valid_genes = col_idx.notna()
+    row_idx = row_idx[valid_genes]
+    col_idx = col_idx[valid_genes].to_numpy(dtype=int)
+
+    data = np.ones(len(row_idx), dtype=np.int32)
+    return sp.csr_matrix(
+        (data, (row_idx, col_idx)),
+        shape=(len(adata.obs_names), len(adata.var_names)),
+    )
+
+
+def _repair_nucleus(sdata, shape="nucleus_boundaries_fixed"):
+    """
+    Repair invalid nucleus geometries and dissolve them into one polygon per cell.
+
+    Fixes self-intersecting / invalid polygons, discards non-polygonal remnants,
+    merges multiple nuclei per cell into a single (multi)polygon per ``cell_id``,
+    and registers the result as ``"nucleus_boundaries_by_cell"`` in ``sdata``.
+
+    Parameters
+    ----------
+    sdata : SpatialData
+        SpatialData object containing the nucleus shapes layer to repair.
+    shape : str, default "nucleus_boundaries_fixed"
+        Name of the shapes layer to repair.
+
+    Returns
+    -------
+    tuple[SpatialData, geopandas.GeoDataFrame]
+        Updated ``sdata`` (now containing ``"nucleus_boundaries_by_cell"``) and
+        ``nuc``, the repaired per-nucleus GeoDataFrame with a ``cell_id`` column.
+    """
+    nuc = sdata.shapes[shape].copy()
+    nuc["geometry"] = nuc.geometry.apply(make_valid)
+    nuc["geometry"] = nuc.geometry.apply(_to_polygonal)
+    nuc = nuc[nuc.geometry.notna()].copy()
+
+    nuc_by_cell = nuc.dissolve(by="cell_id")
+    transformations = get_transformation(sdata.shapes[shape], get_all=True)
+
+    parsed = ShapesModel.parse(nuc_by_cell)
+    set_transformation(parsed, transformations, set_all=True)
+    sdata.shapes["nucleus_boundaries_by_cell"] = parsed
+    return sdata, nuc
 
 
 def _to_polygonal(geom):
     """
     Coerce a (possibly mixed-type) geometry into a Polygon or MultiPolygon.
 
-    Geometry repair via `shapely.validation.make_valid` can occasionally
-    return a `GeometryCollection` containing a mix of points, lines, and
-    polygons. This function extracts only the polygonal parts and merges
-    them, discarding stray points/lines that carry no area.
+    ``make_valid`` can return a ``GeometryCollection`` mixing points, lines, and
+    polygons. This function extracts and merges only the polygonal parts.
 
     Parameters
     ----------
     geom : shapely.geometry.base.BaseGeometry
-        Input geometry, typically the output of `make_valid()`.
+        Input geometry, typically the output of ``make_valid()``.
 
     Returns
     -------
     shapely.geometry.Polygon or shapely.geometry.MultiPolygon or None
-        The polygonal part(s) of `geom`, merged into a single geometry.
-        Returns `None` if `geom` contains no polygonal parts at all.
+        The polygonal part(s) of ``geom``, or ``None`` if there are none.
     """
     if geom.geom_type in ("Polygon", "MultiPolygon"):
         return geom
-    polys = [g for g in getattr(geom, "geoms", [geom]) if g.geom_type in ("Polygon", "MultiPolygon")]
+    polys = [
+        g for g in getattr(geom, "geoms", [geom])
+        if g.geom_type in ("Polygon", "MultiPolygon")
+    ]
     return shapely.unary_union(polys) if polys else None
+
+
+def _to_df(ad):
+    """
+    Convert an AnnData count matrix to a dense pandas DataFrame.
+
+    Parameters
+    ----------
+    ad : AnnData
+        AnnData object whose ``.X`` may be sparse or dense.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Dense DataFrame indexed by ``ad.obs_names`` with columns
+        ``ad.var_names``.
+
+    Notes
+    -----
+    Avoid calling this on large matrices — use sparse operations instead.
+    This helper is retained for small intermediate objects only.
+    """
+    X = ad.X.toarray() if sp.issparse(ad.X) else ad.X
+    return pd.DataFrame(X, index=ad.obs_names, columns=ad.var_names)

@@ -2,11 +2,15 @@ import os
 import warnings
 import scanpy as sc
 import numpy as np
+import pandas as pd
+import anndata as ad
+import scipy.sparse as sp
 import matplotlib.pyplot as plt
 from spatialdata import SpatialData
+from contextlib import contextmanager
 from anndata import AnnData
 
-from typing import List, Tuple
+from typing import List, Tuple, Optional
 warnings.filterwarnings(
     "ignore",
     category=UserWarning,
@@ -19,6 +23,102 @@ from banksy.main import concatenate_all
 from banksy_utils.umap_pca import pca_umap
 from banksy.cluster_methods import run_Leiden_partition
 from banksy.plot_banksy import plot_results
+
+
+# NOTE: temporary fix - might change this later.
+@contextmanager
+def _lognorm_hvg():
+    """
+    Make the HVG step inside `_preprocess` work on log-normalized 
+    data, and on small samples.
+    """
+    original = sc.pp.highly_variable_genes
+
+    def patched(ad, *args, **kwargs):
+        if kwargs.get("flavor") == "seurat_v3":
+            kwargs["flavor"] = "seurat"
+        if "n_top_genes" in kwargs:
+            kwargs["n_top_genes"] = min(kwargs["n_top_genes"], ad.n_vars)
+        return original(ad, *args, **kwargs)
+
+    sc.pp.highly_variable_genes = patched
+    try:
+        yield
+    finally:
+        sc.pp.highly_variable_genes = original
+
+def _check_lognorm(X) -> None:
+    vals = X.data if sp.issparse(X) else np.asarray(X)
+    if vals.size == 0:
+        raise ValueError("Expression matrix is empty.")
+    if np.isnan(vals).any() or vals.min() < 0:
+        raise ValueError(
+            "Matrix contains NaN or negative values (scaled data?). "
+            "Pass the log-normalized layer via `layer=`."
+        )
+    sample = vals[: min(vals.size, 100_000)]
+    if np.allclose(sample, np.round(sample)) and sample.max() > 20:
+        warnings.warn(
+            "Matrix looks like raw counts. BANKSY expects log-normalized data; "
+            "pass the log-normalized layer via `layer=`.",
+            stacklevel=3,
+        )
+
+
+def add_banksy(
+    adata: AnnData,
+    results_df: pd.DataFrame,
+    lambda_param: float = 0.8,
+    resolution: float = 1.0,
+    key_added: str = "banksy_domain",
+):
+    """
+    Add the BANKSY domains of one lambda / resolution combination to ``adata``.
+
+    Parameters
+    ----------
+    adata : AnnData
+        Annotated data matrix the domains are added to.
+    results_df : pd.DataFrame
+        First output of :func:`run_banksy`.
+    lambda_param : float, default 0.8
+        Lambda value to use. Must be in the ``lambda_list`` given to run_banksy.
+    resolution : float, default 1.0
+        Leiden resolution to use. Must be in the ``resolutions`` given to run_banksy.
+    key_added : str, default "banksy_domain"
+        Column in ``adata.obs`` where the domains are stored.
+
+    Returns
+    -------
+    AnnData
+        ``adata`` with the BANKSY domains in ``adata.obs[key_added]``.
+
+    Examples
+    --------
+    >>> results_df, banksy_matrix = run_banksy(adata)
+    >>> adata = add_banksy(adata, results_df, lambda_param=0.8, resolution=1.0)
+    """
+    spatial = results_df[results_df["decay"] != "nonspatial"]
+    row = spatial[
+        (spatial["lambda_param"].round(4) == round(lambda_param, 4))
+        & (spatial["resolution"].round(4) == round(resolution, 4))
+    ]
+    if len(row) != 1:
+        raise ValueError(
+            f"No BANKSY run found for lambda_param={lambda_param}, resolution={resolution}. "
+            f"Available lambdas: {sorted(spatial['lambda_param'].unique())}, "
+            f"resolutions: {sorted(spatial['resolution'].unique())}."
+        )
+    row = row.iloc[0]
+
+    labels = row["relabeled"] if "relabeled" in row.index else row["labels"]
+    domains = pd.Series(labels.dense, index=row["adata"].obs_names).astype(str)
+    adata.obs[key_added] = pd.Categorical(domains.reindex(adata.obs_names))
+
+    print(f"Added {adata.obs[key_added].nunique()} BANKSY domains to adata.obs['{key_added}'] "
+          f"(lambda={lambda_param}, resolution={resolution}).")
+
+    return adata
 
 
 def run_banksy(
