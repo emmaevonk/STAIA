@@ -170,6 +170,7 @@ def plot_samples(
               facecolor="#1e1e2e",
               labelcolor="white")
     ax.invert_yaxis()
+    ax.set_aspect("equal", adjustable="box") # new
     ax.tick_params(colors="grey")
     for sp in ax.spines.values(): sp.set_edgecolor("#555577")
     ax.set_xlabel("x (um)", color="grey")
@@ -640,7 +641,10 @@ def run_watershed(
     """
     df_raw = _load_xenium(adata=adata, output_dir=output_dir)
 
-    test_labels, test_img, *_ = detect_samples_watershed(df_raw, pixel_size_um, blur_sigma, closing_radius, erosion_radius, min_cells)
+    # test_labels, test_img, *_ = detect_samples_watershed(df_raw, pixel_size_um, blur_sigma, closing_radius, erosion_radius, min_cells)
+    test_labels, test_img, x_min, y_min, px = detect_samples_watershed(
+        df_raw, pixel_size_um, blur_sigma, closing_radius, erosion_radius, min_cells
+    )
 
     df_test = df_raw.copy()
     df_test["sample_id"] = test_labels
@@ -649,7 +653,12 @@ def run_watershed(
 
     fig, axes = plt.subplots(1, 2, figsize=(18, 7))
     fig.patch.set_facecolor("#1e1e2e")
-    axes[0].imshow(test_img, origin="upper", cmap="tab20", aspect="auto")
+    ny, nx = test_img.shape
+    axes[0].imshow(
+        test_img, cmap="tab20", origin="upper", aspect="equal",
+        extent=[x_min, x_min + nx * px, y_min + ny * px, y_min],  # left, right, bottom, top in µm
+    )
+    # axes[0].imshow(test_img, origin="upper", cmap="tab20", aspect="auto")
     axes[0].set_title("Watershed segmentation mask", color="white")
     axes[0].tick_params(colors="grey")
     plot_samples(df_test, test_ids, ax=axes[1])

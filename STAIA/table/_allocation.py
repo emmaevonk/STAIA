@@ -93,9 +93,10 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
         - ``adata_per_nucleus``: one row per nucleus, with ``cell_id``,
           ``label_id``, ``area``, ``nuclear_counts``, ``in_cell``,
           ``nucleus_count``, and ``in_multinucleated_cell`` in ``.obs``.
-          ``in_multinucleated_cell`` is True when the nucleus belongs to
-          a cell with more than one nucleus, used as a proxy for muscle
-          fiber nuclei in unannotated muscle biopsy data.
+          ``in_cell`` is True when the nucleus belongs to a segmented cell
+          in the original adata table. ``in_multinucleated_cell`` is True
+          when the parent cell has more than one nucleus, used as a proxy
+          for muscle fiber nuclei in unannotated muscle biopsy data.
         - ``adata_fibers``: one row per cell, counts outside all nuclei
           (total counts minus nuclear counts), with ``cell_area``,
           ``nucleus_area``, ``cytoplasm_area``, ``cytoplasmic_counts``,
@@ -380,14 +381,16 @@ def get_adata_per_nucleus(sdata: SpatialData, table_layer: str = "table", min_qv
     )
 
     # Add per-nucleus annotations AFTER TableModel.parse so they are not dropped
+
+    # in_cell: True when the nucleus belongs to a segmented cell in adata
+    # (False means the nucleus was detected outside any segmented cell)
     cells_in_adata = set(adata.obs["cell_id"].astype(str))
     adata_per_nucleus.obs["in_cell"] = (
         adata_per_nucleus.obs["cell_id"].astype(str).isin(cells_in_adata)
     )
 
-    # Map nucleus_count from adata.obs via cell_id — multinucleated cells
-    # (nucleus_count > 1) are a proxy for muscle fiber cells in unannotated
-    # muscle biopsy data, since muscle fibers are characteristically multinucleated
+    # in_multinucleated_cell: True when the parent cell has more than one nucleus
+    # Used as a proxy for muscle fiber nuclei in unannotated muscle biopsy data
     nucleus_count_map = adata.obs.set_index("cell_id")["nucleus_count"]
     nucleus_count_map.index = nucleus_count_map.index.astype(str)
     adata_per_nucleus.obs["nucleus_count"] = (
