@@ -167,6 +167,100 @@
 
     <div class="doc doc-contents ">
 
+        <p>Add nuclei inside the cells to a separate shape in the SpatialData object.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>sdata</code></b>
+                  (<code><span title="spatialdata.SpatialData">SpatialData</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>SpatialData object containing spatial transcriptomic information.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>path_xenium</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Path to the Xenium output of the segmentation file. Must contain <code>nucleus_boundaries.parquet</code></p>
+              </div>
+            </li>
+            <li>
+              <b><code>label_id</code></b>
+                  (<code><span title="str">str</span></code>, default:
+                      <code>= &#34;label_id&#34;</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>column in the Xenium parquet file shown the label IDs (unique per nuclei)</p>
+              </div>
+            </li>
+            <li>
+              <b><code>cell_id</code></b>
+                  (<code><span title="str">str</span></code>, default:
+                      <code>= &#34;cell_id&#34;</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Column in the parquet file showing the unique cell IDs</p>
+              </div>
+            </li>
+            <li>
+              <b><code>shapes_layer</code></b>
+                  (<code><span title="str">str</span></code>, default:
+                      <code>= &#34;nucleus_boundaries_fixed&#34;</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Shapes layer added to the sdata object containing the nucleus boundaries per nucleus in the cells</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+<b><code>sdata</code></b>(                  <code>sdata where a new shape which includes the nuclei in the cells has been added in shape</code>
+)              –
+              <div class="doc-md-description">
+                
+              </div>
+            </li>
+            <li>
+                  <code>``nucleus_boundaries_fixed``.</code>
+              –
+              <div class="doc-md-description">
+                
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>STAIA/table/_allocation.py</code></summary>
@@ -210,13 +304,55 @@
 <span class="normal">56</span>
 <span class="normal">57</span>
 <span class="normal">58</span>
-<span class="normal">59</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_nuclei</span><span class="p">(</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span>
+<span class="normal">77</span>
+<span class="normal">78</span>
+<span class="normal">79</span>
+<span class="normal">80</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_nuclei</span><span class="p">(</span>
     <span class="n">sdata</span><span class="p">:</span> <span class="n">SpatialData</span><span class="p">,</span>
     <span class="n">path_xenium</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">label_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"label_id"</span><span class="p">,</span>
     <span class="n">cell_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cell_id"</span><span class="p">,</span>
     <span class="n">shapes_layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"nucleus_boundaries_fixed"</span><span class="p">,</span>
 <span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">        Add nuclei inside the cells to a separate shape in the SpatialData object.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        sdata: SpatialData</span>
+<span class="sd">            SpatialData object containing spatial transcriptomic information.</span>
+<span class="sd">        path_xenium: str</span>
+<span class="sd">            Path to the Xenium output of the segmentation file. Must contain `nucleus_boundaries.parquet`</span>
+<span class="sd">        label_id : str, default = "label_id"</span>
+<span class="sd">            column in the Xenium parquet file shown the label IDs (unique per nuclei)</span>
+<span class="sd">        cell_id : str, default = "cell_id"</span>
+<span class="sd">            Column in the parquet file showing the unique cell IDs</span>
+<span class="sd">        shapes_layer : str, default = "nucleus_boundaries_fixed"</span>
+<span class="sd">            Shapes layer added to the sdata object containing the nucleus boundaries per nucleus in the cells</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        sdata : sdata where a new shape which includes the nuclei in the cells has been added in shape</span>
+<span class="sd">        ``nucleus_boundaries_fixed``.</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">path_xenium</span><span class="p">):</span>
         <span class="n">sep</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">path_xenium</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"/"</span>
         <span class="n">path_xenium</span> <span class="o">=</span> <span class="n">path_xenium</span> <span class="o">+</span> <span class="n">sep</span> <span class="o">+</span> <span class="s2">"nucleus_boundaries.parquet"</span>
@@ -347,9 +483,10 @@ Set to 0.0 to disable filtering.</p>
 <li><code>adata_per_nucleus</code>: one row per nucleus, with <code>cell_id</code>,
   <code>label_id</code>, <code>area</code>, <code>nuclear_counts</code>, <code>in_cell</code>,
   <code>nucleus_count</code>, and <code>in_multinucleated_cell</code> in <code>.obs</code>.
-  <code>in_multinucleated_cell</code> is True when the nucleus belongs to
-  a cell with more than one nucleus, used as a proxy for muscle
-  fiber nuclei in unannotated muscle biopsy data.</li>
+  <code>in_cell</code> is True when the nucleus belongs to a segmented cell
+  in the original adata table. <code>in_multinucleated_cell</code> is True
+  when the parent cell has more than one nucleus, used as a proxy
+  for muscle fiber nuclei in unannotated muscle biopsy data.</li>
 <li><code>adata_fibers</code>: one row per cell, counts outside all nuclei
   (total counts minus nuclear counts), with <code>cell_area</code>,
   <code>nucleus_area</code>, <code>cytoplasm_area</code>, <code>cytoplasmic_counts</code>,
@@ -367,28 +504,7 @@ and <code>"adata_fibers_per_nucleus"</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>STAIA/table/_allocation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 61</span>
-<span class="normal"> 62</span>
-<span class="normal"> 63</span>
-<span class="normal"> 64</span>
-<span class="normal"> 65</span>
-<span class="normal"> 66</span>
-<span class="normal"> 67</span>
-<span class="normal"> 68</span>
-<span class="normal"> 69</span>
-<span class="normal"> 70</span>
-<span class="normal"> 71</span>
-<span class="normal"> 72</span>
-<span class="normal"> 73</span>
-<span class="normal"> 74</span>
-<span class="normal"> 75</span>
-<span class="normal"> 76</span>
-<span class="normal"> 77</span>
-<span class="normal"> 78</span>
-<span class="normal"> 79</span>
-<span class="normal"> 80</span>
-<span class="normal"> 81</span>
-<span class="normal"> 82</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 82</span>
 <span class="normal"> 83</span>
 <span class="normal"> 84</span>
 <span class="normal"> 85</span>
@@ -724,7 +840,31 @@ and <code>"adata_fibers_per_nucleus"</code>.</p>
 <span class="normal">415</span>
 <span class="normal">416</span>
 <span class="normal">417</span>
-<span class="normal">418</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_adata_per_nucleus</span><span class="p">(</span><span class="n">sdata</span><span class="p">:</span> <span class="n">SpatialData</span><span class="p">,</span> <span class="n">table_layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"table"</span><span class="p">,</span> <span class="n">min_qv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">20.0</span><span class="p">):</span>
+<span class="normal">418</span>
+<span class="normal">419</span>
+<span class="normal">420</span>
+<span class="normal">421</span>
+<span class="normal">422</span>
+<span class="normal">423</span>
+<span class="normal">424</span>
+<span class="normal">425</span>
+<span class="normal">426</span>
+<span class="normal">427</span>
+<span class="normal">428</span>
+<span class="normal">429</span>
+<span class="normal">430</span>
+<span class="normal">431</span>
+<span class="normal">432</span>
+<span class="normal">433</span>
+<span class="normal">434</span>
+<span class="normal">435</span>
+<span class="normal">436</span>
+<span class="normal">437</span>
+<span class="normal">438</span>
+<span class="normal">439</span>
+<span class="normal">440</span>
+<span class="normal">441</span>
+<span class="normal">442</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_adata_per_nucleus</span><span class="p">(</span><span class="n">sdata</span><span class="p">:</span> <span class="n">SpatialData</span><span class="p">,</span> <span class="n">table_layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"table"</span><span class="p">,</span> <span class="n">min_qv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">20.0</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return per-nucleus transcript counts and a matching per-cell fiber AnnData (excluding nuclei information).</span>
 
@@ -759,9 +899,10 @@ and <code>"adata_fibers_per_nucleus"</code>.</p>
 <span class="sd">        - ``adata_per_nucleus``: one row per nucleus, with ``cell_id``,</span>
 <span class="sd">          ``label_id``, ``area``, ``nuclear_counts``, ``in_cell``,</span>
 <span class="sd">          ``nucleus_count``, and ``in_multinucleated_cell`` in ``.obs``.</span>
-<span class="sd">          ``in_multinucleated_cell`` is True when the nucleus belongs to</span>
-<span class="sd">          a cell with more than one nucleus, used as a proxy for muscle</span>
-<span class="sd">          fiber nuclei in unannotated muscle biopsy data.</span>
+<span class="sd">          ``in_cell`` is True when the nucleus belongs to a segmented cell</span>
+<span class="sd">          in the original adata table. ``in_multinucleated_cell`` is True</span>
+<span class="sd">          when the parent cell has more than one nucleus, used as a proxy</span>
+<span class="sd">          for muscle fiber nuclei in unannotated muscle biopsy data.</span>
 <span class="sd">        - ``adata_fibers``: one row per cell, counts outside all nuclei</span>
 <span class="sd">          (total counts minus nuclear counts), with ``cell_area``,</span>
 <span class="sd">          ``nucleus_area``, ``cytoplasm_area``, ``cytoplasmic_counts``,</span>
@@ -1046,14 +1187,16 @@ and <code>"adata_fibers_per_nucleus"</code>.</p>
     <span class="p">)</span>
 
     <span class="c1"># Add per-nucleus annotations AFTER TableModel.parse so they are not dropped</span>
+
+    <span class="c1"># in_cell: True when the nucleus belongs to a segmented cell in adata</span>
+    <span class="c1"># (False means the nucleus was detected outside any segmented cell)</span>
     <span class="n">cells_in_adata</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">))</span>
     <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"in_cell"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">cells_in_adata</span><span class="p">)</span>
     <span class="p">)</span>
 
-    <span class="c1"># Map nucleus_count from adata.obs via cell_id — multinucleated cells</span>
-    <span class="c1"># (nucleus_count &gt; 1) are a proxy for muscle fiber cells in unannotated</span>
-    <span class="c1"># muscle biopsy data, since muscle fibers are characteristically multinucleated</span>
+    <span class="c1"># in_multinucleated_cell: True when the parent cell has more than one nucleus</span>
+    <span class="c1"># Used as a proxy for muscle fiber nuclei in unannotated muscle biopsy data</span>
     <span class="n">nucleus_count_map</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"cell_id"</span><span class="p">)[</span><span class="s2">"nucleus_count"</span><span class="p">]</span>
     <span class="n">nucleus_count_map</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">nucleus_count_map</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
     <span class="n">adata_per_nucleus</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"nucleus_count"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>

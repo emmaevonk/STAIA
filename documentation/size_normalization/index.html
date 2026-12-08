@@ -282,7 +282,7 @@
 
 
 <h2 id="STAIA.size_normalization" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">size_normalization</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">table_layer</span><span class="o">=</span><span class="s1">'table'</span><span class="p">,</span> <span class="n">shape_layer</span><span class="o">=</span><span class="s1">'cell_boundaries'</span><span class="p">,</span> <span class="n">cellsize_key</span><span class="o">=</span><span class="s1">'shapeSize'</span><span class="p">,</span> <span class="n">cell_id_col</span><span class="o">=</span><span class="s1">'cell_ID'</span><span class="p">,</span> <span class="n">target_sum</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">log1p</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">size_normalization</span><span class="p">(</span><span class="n">sdata</span><span class="p">,</span> <span class="n">table_layer</span><span class="o">=</span><span class="s1">'table'</span><span class="p">,</span> <span class="n">shape_layer</span><span class="o">=</span><span class="s1">'cell_boundaries'</span><span class="p">,</span> <span class="n">cellsize_key</span><span class="o">=</span><span class="s1">'shapeSize'</span><span class="p">,</span> <span class="n">cell_id_col</span><span class="o">=</span><span class="s1">'cell_id'</span><span class="p">,</span> <span class="n">target_sum</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">log1p</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
 
 </h2>
 
@@ -344,7 +344,7 @@ convention (GitHub: https://github.com/saeyslab/napari-sparrow/tree/main).</p>
             <li>
               <b><code>cell_id_col</code></b>
                   (<code><span title="str">str</span></code>, default:
-                      <code>&#39;cell_ID&#39;</code>
+                      <code>&#39;cell_id&#39;</code>
 )
               –
               <div class="doc-md-description">
@@ -468,7 +468,7 @@ convention (GitHub: https://github.com/saeyslab/napari-sparrow/tree/main).</p>
     <span class="n">table_layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"table"</span><span class="p">,</span>
     <span class="n">shape_layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cell_boundaries"</span><span class="p">,</span>
     <span class="n">cellsize_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"shapeSize"</span><span class="p">,</span>
-    <span class="n">cell_id_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cell_ID"</span><span class="p">,</span>
+    <span class="n">cell_id_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cell_id"</span><span class="p">,</span>
     <span class="n">target_sum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">100.0</span><span class="p">,</span>
     <span class="n">log1p</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AnnData</span><span class="p">:</span>
