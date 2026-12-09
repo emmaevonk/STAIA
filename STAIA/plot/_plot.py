@@ -5,7 +5,7 @@ import spatialdata as sd
 import spatialdata_plot
 import numpy as np
 import pandas as pd
-from scipy.sparse import sp
+import scipy.sparse as sp
 import seaborn as sns
 from anndata import AnnData
 from spatialdata import SpatialData

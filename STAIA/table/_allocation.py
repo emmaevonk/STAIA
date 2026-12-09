@@ -23,6 +23,27 @@ def add_nuclei(
     cell_id: str = "cell_id",
     shapes_layer: str = "nucleus_boundaries_fixed",
 ):
+    """
+        Add nuclei inside the cells to a separate shape in the SpatialData object.
+
+        Parameters
+        ----------
+        sdata: SpatialData
+            SpatialData object containing spatial transcriptomic information.
+        path_xenium: str
+            Path to the Xenium output of the segmentation file. Must contain `nucleus_boundaries.parquet`
+        label_id : str, default = "label_id"
+            column in the Xenium parquet file shown the label IDs (unique per nuclei)
+        cell_id : str, default = "cell_id"
+            Column in the parquet file showing the unique cell IDs
+        shapes_layer : str, default = "nucleus_boundaries_fixed"
+            Shapes layer added to the sdata object containing the nucleus boundaries per nucleus in the cells
+
+        Returns
+        -------
+        sdata : sdata where a new shape which includes the nuclei in the cells has been added in shape
+        ``nucleus_boundaries_fixed``.
+    """
     if os.path.isdir(path_xenium):
         sep = "" if path_xenium.endswith("/") else "/"
         path_xenium = path_xenium + sep + "nucleus_boundaries.parquet"

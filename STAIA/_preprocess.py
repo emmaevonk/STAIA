@@ -62,7 +62,7 @@ def size_normalization(
     table_layer: str = "table",
     shape_layer: str = "cell_boundaries",
     cellsize_key: str = "shapeSize",
-    cell_id_col: str = "cell_ID",
+    cell_id_col: str = "cell_id",
     target_sum: float = 100.0,
     log1p: bool = True
 ) -> AnnData:
