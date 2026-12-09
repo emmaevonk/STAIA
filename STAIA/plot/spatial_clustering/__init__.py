@@ -9,7 +9,8 @@ with warnings.catch_warnings():
     warnings.filterwarnings("ignore", message=".*pkg_resources is deprecated.*")
     warnings.filterwarnings("ignore", message=".*rpy2.*")
     from ._banksy import (
-        run_banksy
+        run_banksy,
+        add_banksy
     )
 
     from ._cellcharter import (

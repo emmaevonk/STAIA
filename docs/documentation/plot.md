@@ -3,7 +3,8 @@
     options:
       members:
         - dotplot
-        - celltype_composition
+        - composition_graph
+        - cv_violin
         - cluster
         - plot_image
         - rank_genes_group

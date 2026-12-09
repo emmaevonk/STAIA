@@ -1,4 +1,12 @@
 import warnings
+from importlib.metadata import version, PackageNotFoundError
+
+# show package version when asked by the user
+try:
+    __version__ = version("staia")
+except PackageNotFoundError:
+    __version__ = "unknown"
+
 
 with warnings.catch_warnings():
     warnings.filterwarnings(
@@ -26,6 +34,7 @@ with warnings.catch_warnings():
         multimodal_segmentation,
         multimodal_segmentation_slice,
         plot_labels,
+        cv_violin,
         run_banksy,
         run_cellcharter,
         stability_cellcharter,

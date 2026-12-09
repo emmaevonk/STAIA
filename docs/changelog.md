@@ -11,4 +11,6 @@ Changelog tracked from November 19, 2026.
     - ✨ Added: Nuclei functions
     - ✨ Added: Changelog
     - 🔧 Changed: Pseudobulk functions
+    - 🔧 Changed: XeniumRanger segmentation
+    - 🔧 Changed: composition graph function
 ---

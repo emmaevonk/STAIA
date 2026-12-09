@@ -4,6 +4,7 @@
     options:
       members:
         - run_banksy
+        - add_banksy
       show_root_heading: false
       show_root_toc_entry: false
       filters:
