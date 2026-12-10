@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://emmaevonk.github.io/STAIA/qc/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>STAIA QC functions - STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "STAIA QC functions";
+        var mkdocs_page_input_path = "qc.md";
+        var mkdocs_page_url = "/STAIA/qc/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quickstart</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../changelog/">Changelog</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorials/tutorial/">Tutorial: using STAIA package</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/read_spatialobject/">Read Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/add_nuclei/">Add Nuclei</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/qc/">QC</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/size_normalization/">Size Normalization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/batch_correction/">Batch Correction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/annotation/">Annotation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/assigning_labels/">Assigning Labels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/metrics/">Compute Metrics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/ari/">Leiden Resolution</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/segmentation/">Segmentation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/neighbor_analysis/">Neighbor Analysis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/spatial_clustering/">Spatial Clustering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/svg/">Spatially Variable Genes</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/lr/">Ligand-Receptor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/pseudobulk/">Pseudobulk DE</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/plot/">Plotting</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">STAIA QC functions</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/emmaevonk/STAIA/edit/master/docs/qc.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="staia-qc-functions">STAIA QC functions</h1>
+<h2 id="staiarecommend_thresholdadata-anndata_coreanndataanndata-nmads-int-3-min_genes_floor-int-5-min_counts_floor-int-10">STAIA.recommend_threshold(adata: anndata._core.anndata.AnnData, nmads: int = 3, min_genes_floor: int = 5, min_counts_floor: int = 10)</h2>
+<p>Suggest QC filtering thresholds using MAD-based outlier detection on QC metrics.</p>
+<p>Computes thresholds per slide from the data itself, so it adapts
+across samples without manual tuning. Call SpatioFlow.perform_quality_control() to 
+perform the actual filtering.</p>
+<h2 id="parameters">Parameters</h2>
+<p>adata : anndata.AnnData
+    AnnData object (pre QC metrics calculation)
+nmads : int, default 3
+    Number of MADs away from median to set threshold.
+    3 is the standard; lower = stricter filtering.
+min_genes_floor : int, default 5
+    Hard minimum for n_genes lower bound (prevents
+    negative threshold on very sparse data).
+min_counts_floor : int, default 10 
+    Hard minimum for total_counts lower bound.</p>
+<h2 id="returns">Returns</h2>
+<p>thr : dict
+    dict of the thresholds that need to be applied, containing:
+        - min genes
+        - max genes
+        - min_counts
+        - max_counts</p>
+<h2 id="staiaperform_quality_controladata-anndata_coreanndataanndata-thr-dict-anndata_coreanndataanndata">STAIA.perform_quality_control(adata: anndata._core.anndata.AnnData, thr: dict) -&gt; anndata._core.anndata.AnnData</h2>
+<p>Filter cells based on QC thresholds.</p>
+<h2 id="parameters_1">Parameters</h2>
+<p>thr : dict
+    Dictionary containing:
+    - min_genes
+    - max_genes
+    - min_counts
+    - max_counts
+adata : AnnData 
+    Must contain:
+    - total_counts
+    - n_genes_by_counts (computed if missing)</p>
+<h2 id="returns_1">Returns</h2>
+<p>AnnData
+    Filtered and normalized dataset.</p>
+<h2 id="notes">Notes</h2>
+<p>If cell_area is available, the density is computed and added to the AnnData object.</p>
+<p>Applies:
+- Library size normalization
+- Log1p transformation</p>
+<h2 id="staiais_outliervec-nmads-int-3-log-bool-false-direction-str-both-numpyndarray">STAIA.is_outlier(vec, nmads: int = 3, log: bool = False, direction: str = 'both') -&gt; numpy.ndarray</h2>
+<p>Check if column in adata.obs has outliers.</p>
+<p>This function detects extreme values in a numeric vector based on
+deviations from the median. The MAD-based approach is robust to
+skewed distributions and commonly used for quality control in
+single-cell and spatial transcriptomics.</p>
+<h2 id="parameters_2">Parameters</h2>
+<p>vec : adata.obs.column
+    Column of adata.obs containing counts to check for outliers.
+nmads : int, default 3
+    Number of median absolute deviations used to define the
+    outlier threshold.
+log : bool, default=False
+    Whether to apply log1p transformation before computing outliers.
+    Recommended for count-based metrics.
+direction : {"lower", "higher", "both"}, default="both"
+    Direction of outlier detection:
+    - "lower": values below the lower threshold
+    - "higher": values above the upper threshold
+    - "both": values outside the threshold range</p>
+<h2 id="returns_2">Returns</h2>
+<p>numpy.ndarray (bool)
+    Boolean mask indicating outlier observations.</p>
+<h2 id="notes_1">Notes</h2>
+<p>Thresholds are defined as:</p>
+<p>lower = median - nmads * MAD<br />
+upper = median + nmads * MAD</p>
+<p>This method is robust to heavy-tailed and non-normal distributions.</p>
+<h2 id="examples">Examples</h2>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>adata.obs["low_counts_outlier"] = is_outlier(
+...     adata.obs["total_counts"],
+...     nmads=3,
+...     log=True,
+...     direction="lower"
+... )</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<h2 id="staiadetect_outlieradata-anndata_coreanndataanndata-anndata_coreanndataanndata">STAIA.detect_outlier(adata: anndata._core.anndata.AnnData) -&gt; anndata._core.anndata.AnnData</h2>
+<p>Detect spatially local outliers based on total counts.</p>
+<p>Uses nearest neighbors in spatial coordinates and computes a
+robust z-score (median/MAD) within each neighborhood.</p>
+<h2 id="parameters_3">Parameters</h2>
+<p>adata : AnnData
+    Must contain:
+    - <code>adata.obs["total_counts"]</code>
+    - spatial coordinates in <code>adata.obsm["spatial"]</code></p>
+<h2 id="returns_3">Returns</h2>
+<p>AnnData
+    Same object with added columns:
+    - <code>log_total_counts</code>
+    - <code>log_total_counts_z</code>
+    - <code>log_total_counts_outliers</code></p>
+<h2 id="notes_2">Notes</h2>
+<p>Useful for detecting local technical failures or tissue damage.</p>
+<h2 id="staiacontrol_probes_codewadata-anndata_coreanndataanndata-tuplefloat-float">STAIA.control_probes_codew(adata: anndata._core.anndata.AnnData) -&gt; tuple[float, float]</h2>
+<p>Compute percentage of control probes and control codewords.</p>
+<h2 id="parameters_4">Parameters</h2>
+<p>adata : Anndata
+    Annotated data matrix used for computations.</p>
+<h2 id="returns_4">Returns</h2>
+<p>tuple of float
+    (control_probe_percentage, control_codeword_percentage)</p>
+<h2 id="notes_3">Notes</h2>
+<p>Required columns:
+- control_probe_counts
+- control_codeword_counts
+- total_counts</p>
+<h2 id="staiaplot_qc_metricsadata-anndata_coreanndataanndata-save-bool-true-output_path-str-none-none">STAIA.plot_qc_metrics(adata: anndata._core.anndata.AnnData, save: bool = True, output_path: str | None = None)</h2>
+<p>Generate standard QC diagnostic plots.</p>
+<p>Plots include:
+- Total counts per cell
+- Genes per cell
+- Nucleus-to-cell are ratio (if available)
+- Log-transformed distributions
+- Counts vs genes scatter</p>
+<h2 id="parameters_5">Parameters</h2>
+<p>adata : AnnData
+    Must contain total_counts and optionally area metrics.
+save : bool, default True
+    Save figure to visuals/cell_statistics.png
+output_path : str, optional
+    Output path, if not given, current working directory will be used.</p>
+<h2 id="returns_5">Returns</h2>
+<p>matplotlib.figure.Figure</p>
+<h2 id="staiaplot_outliersadata-anndata_coreanndataanndata-sample_id-str-cell_id-sample-optionalstr-none-metric-str-detected-outliers-optionalstr-none-point_size-float-2-colors-sequencestr-white-black-stroke-float-10-coord_key-str-spatial-title-optionalstr-none-figsize-tuplefloat-float-6-6-legend-bool-false-ring_overlay-bool-true-matplotlibfigurefigure">STAIA.plot_outliers(adata: anndata._core.anndata.AnnData, sample_id: str = 'cell_id', sample: Optional[str] = None, metric: str = 'detected', outliers: Optional[str] = None, point_size: float = 2, colors: Sequence[str] = ('white', 'black'), stroke: float = 1.0, coord_key: str = 'spatial', title: Optional[str] = None, figsize: Tuple[float, float] = (6, 6), legend: bool = False, ring_overlay: bool = True) -&gt; matplotlib.figure.Figure</h2>
+<p>Visualize spatial distribution of a QC metric and highlight outliers.</p>
+<h2 id="parameters_6">Parameters</h2>
+<p>adata : AnnData
+    Must contain spatial coordinates in adata.obsm[coord_key] and 
+    the specified metric in adata.obs[metric]
+sample_id : str, default "cell_id"
+    Column in adata.obs used to identify samples. If <code>sample_id</code> is
+    set to 'all', all samples on the slide are shown.
+sample : str or None
+    Sample to plot. If None, the first sample is used.
+metric : str
+    Observation column used for color mapping.
+outliers : str or None
+    Boolean column indicating outlier cell/spots.
+point_size : float, default 2
+    Marker size.
+colors : sequence of str
+    Colors of defining the gradient colormap.
+stroke : float, default 1.0
+    Outline width for outline markers.
+coord_key : str, default "spatial"
+    Key in adata.obsm containing spatial coordinates.
+legend : bool, default False
+    Whether to display outlier legend.
+ring_overlay : bool, default True
+    Overlay outliers as red rings</p>
+<h2 id="returns_6">Returns</h2>
+<p>matplotlib.figure.Figure</p>
+<h2 id="notes_4">Notes</h2>
+<p>Useful for identifying spatial artifacts or low-quality regions. Also after filter, good
+to check performance of filtering with this function.</p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/emmaevonk/STAIA" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

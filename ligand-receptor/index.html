@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://emmaevonk.github.io/STAIA/ligand-receptor/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>STAIA LIGAND-RECEPTOR functions - STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "STAIA LIGAND-RECEPTOR functions";
+        var mkdocs_page_input_path = "ligand-receptor.md";
+        var mkdocs_page_url = "/STAIA/ligand-receptor/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quickstart</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../changelog/">Changelog</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorials/tutorial/">Tutorial: using STAIA package</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/read_spatialobject/">Read Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/add_nuclei/">Add Nuclei</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/qc/">QC</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/size_normalization/">Size Normalization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/batch_correction/">Batch Correction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/annotation/">Annotation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/assigning_labels/">Assigning Labels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/metrics/">Compute Metrics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/ari/">Leiden Resolution</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/segmentation/">Segmentation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/neighbor_analysis/">Neighbor Analysis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/spatial_clustering/">Spatial Clustering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/svg/">Spatially Variable Genes</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/lr/">Ligand-Receptor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/pseudobulk/">Pseudobulk DE</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/plot/">Plotting</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">STAIA LIGAND-RECEPTOR functions</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/emmaevonk/STAIA/edit/master/docs/ligand-receptor.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="staia-ligand-receptor-functions">STAIA LIGAND-RECEPTOR functions</h1>
+<h2 id="staiarun_lianaadata-anndata_coreanndataanndata-cell_type_key-str-cell_type-spatial_key-str-spatial-resource_name-str-consensus-method-str-rank_aggregate-spatial-bool-true-local_name-str-cosine-n_perms-int-500-expr_prop-float-01-min_cells-int-5-n_rings-int-1-coord_type-str-grid-verbose-bool-false-tuplepandascoreframedataframe-optionalanndata_coreanndataanndata">STAIA.run_liana(adata: anndata._core.anndata.AnnData, cell_type_key: str = 'cell_type', spatial_key: str = 'spatial', resource_name: str = 'consensus', method: str = 'rank_aggregate', spatial: bool = True, local_name: str = 'cosine', n_perms: int = 500, expr_prop: float = 0.1, min_cells: int = 5, n_rings: int = 1, coord_type: str = 'grid', verbose: bool = False) -&gt; Tuple[pandas.core.frame.DataFrame, Optional[anndata._core.anndata.AnnData]]</h2>
+<p>Run LIANA+ ligand-receptor inference on spatial or single-cell data.</p>
+<p>When <code>spatial=True</code>, two complementary analyses are performed:</p>
+<ol>
+<li>
+<p><strong>Global (cell-type level)</strong> - scores every LR pair for every
+   source → target cell-type combination using the spatial neighbourhood
+   to restrict interactions to physically proximal cell types.</p>
+</li>
+<li>
+<p><strong>Local (spot level)</strong> - <code>li.mt.bivariate</code> computes per-spot
+   spatially-weighted similarity scores for each LR pair, letting you
+   pinpoint <em>where</em> in the tissue a given interaction is most active.</p>
+</li>
+</ol>
+<h2 id="parameters">Parameters</h2>
+<p>adata
+    Preprocessed AnnData. <code>adata.X</code> should contain log-normalised counts.
+    For spatial mode, <code>adata.obsm[spatial_key]</code> must hold (x, y) coords.
+cell_type_key
+    Column in <code>adata.obs</code> holding cell-type / cluster labels. E.g. Leiden clusters.
+spatial_key
+    Key in <code>adata.obsm</code> for spatial coordinates.
+resource_name
+    LR resource to use. Run <code>li.rs.show_resources()</code> to list options.
+    Common choices: <code>'consensus'</code>, <code>'cellphonedb'</code>, <code>'cellchat'</code>.
+method
+    Scoring method for global cell-type-level inference.
+    <code>'rank_aggregate'</code> (default) combines eight methods into a consensus.
+    Other options: <code>'cellphonedb'</code>, <code>'cellchat'</code>, <code>'natmi'</code>,
+    <code>'logfc'</code>, <code>'singlecellsignalr'</code>, <code>'connectome'</code>.
+    Note: <code>'connectome'</code> is the liana-py re-implementation of Raredon
+    et al. (2021) and requires log-normalised counts in <code>adata.X</code>.
+spatial
+    Build spatial neighbours and pass them to LIANA so that only
+    spatially proximal cell-type pairs are tested.  Also runs the local
+    bivariate scoring, which returns <code>liana_local</code>.
+local_name
+    Local similarity metric for <code>li.mt.bivariate</code>.
+    Options: <code>'cosine'</code> (best in LIANA+ benchmarks), <code>'morans'</code>,
+    <code>'pearson'</code>, <code>'spearman'</code>.
+n_perms
+    Number of permutations for p-value calculation.
+    Reduce to 100 for speed during development.
+expr_prop
+    Minimum proportion of cells in a cell type that must express a
+    gene for it to be considered expressed in that type.
+min_cells
+    Cell types with fewer cells than this are dropped before analysis.
+n_rings
+    Rings of grid neighbours for Visium data (<code>coord_type='grid'</code>).
+    Increase to 2 to widen the neighbourhood.
+coord_type
+    <code>'grid'</code> for Visium; <code>'generic'</code> for other ST platforms.
+verbose
+    Print progress messages.</p>
+<h2 id="returns">Returns</h2>
+<p>liana_global : pd.DataFrame
+    Cell-type-level LR scores. Key columns:
+        <code>ligand</code>, <code>receptor</code>, <code>source</code>, <code>target</code> - the pair.
+        <code>aggregate_rank</code>- consensus rank (lower = more significant).
+        <code>cellphone_pvals</code> - permutation p-value.
+        <code>lr_means</code> - mean LR co-expression score.
+liana_local : ad.AnnData or None
+    Per-spot local scores (one variable per LR pair, one obs per spot).
+    <code>None</code> when <code>spatial=False</code>.
+    Pass to <code>plot_spatial_lr_scores()</code> for tissue-level visualisation.</p>
+<h2 id="examples">Examples</h2>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>liana_global, liana_local = run_liana(
+...     adata,
+...     cell_type_key="cell_type",
+...     spatial=True,
+...     n_perms=100,
+... )
+liana_global.sort_values("aggregate_rank").head(10)</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<h2 id="staiaplot_liana_dotplotliana_global-pandascoreframedataframe-top_n-int-20-source_groups-optionalliststr-none-target_groups-optionalliststr-none-figsize-tupleint-int-10-8-save-optionalstr-none-none">STAIA.plot_liana_dotplot(liana_global: pandas.core.frame.DataFrame, top_n: int = 20, source_groups: Optional[List[str]] = None, target_groups: Optional[List[str]] = None, figsize: Tuple[int, int] = (10, 8), save: Optional[str] = None) -&gt; None</h2>
+<p>LIANA+ dot-plot of the top LR pairs.</p>
+<h2 id="parameters_1">Parameters</h2>
+<p>liana_global
+    DataFrame returned by <code>run_liana()</code> (first return value).
+top_n
+    Number of top interactions to display.
+source_groups
+    Show only these source cell types (<code>None</code> = all).
+target_groups
+    Show only these target cell types (<code>None</code> = all).
+figsize
+    Figure width and height in inches.
+save
+    File path to save the figure (e.g. <code>'dotplot.pdf'</code>).</p>
+<h2 id="staiaplot_spatial_lr_scoresadata-anndata_coreanndataanndata-liana_local-anndata_coreanndataanndata-lr_pair-tuplestr-str-local_name-str-cosine-spot_size-int-1-cmap-str-magma-figsize-tupleint-int-6-5-save-optionalstr-none-none">STAIA.plot_spatial_lr_scores(adata: anndata._core.anndata.AnnData, liana_local: anndata._core.anndata.AnnData, lr_pair: Tuple[str, str], local_name: str = 'cosine', spot_size: int = 1, cmap: str = 'magma', figsize: Tuple[int, int] = (6, 5), save: Optional[str] = None) -&gt; None</h2>
+<p>Overlay per-spot LR interaction scores on the tissue section.</p>
+<p>Requires the <code>liana_local</code> AnnData returned by <code>run_liana(spatial=True)</code>.</p>
+<h2 id="parameters_2">Parameters</h2>
+<p>adata
+    The original spatial AnnData (used for spatial coordinates).
+liana_local
+    AnnData of per-spot local scores returned by <code>run_liana()</code>.
+lr_pair
+    <code>(ligand, receptor)</code> to visualise, e.g. <code>("Vegfa", "Flt1")</code>.
+    Gene names are case-sensitive.
+local_name
+    Label for the colour bar title (should match what was used in
+    <code>run_liana()</code>).
+spot_size, cmap, figsize
+    Passed to <code>sc.pl.spatial</code>.
+save
+    File path to save the figure.</p>
+<h2 id="staiaplot_liana_circleliana_global-pandascoreframedataframe-cell_type_key-str-adata-anndata_coreanndataanndata-score_key-str-magnitude_rank-inverse_score-bool-true-top_n-int-30-source_labels-optionalliststr-none-target_labels-optionalliststr-none-pivot_mode-str-mean-figure_size-tupleint-int-8-8-save-optionalstr-none-none">STAIA.plot_liana_circle(liana_global: pandas.core.frame.DataFrame, cell_type_key: str, adata: anndata._core.anndata.AnnData, score_key: str = 'magnitude_rank', inverse_score: bool = True, top_n: int = 30, source_labels: Optional[List[str]] = None, target_labels: Optional[List[str]] = None, pivot_mode: str = 'mean', figure_size: Tuple[int, int] = (8, 8), save: Optional[str] = None) -&gt; None</h2>
+<p>Circle plot showing cell-type communication network from LIANA+ results.</p>
+<h2 id="parameters_3">Parameters</h2>
+<p>liana_global
+    DataFrame returned by <code>run_liana()</code> (first return value).
+cell_type_key
+    The same groupby key used in <code>run_liana()</code>, e.g. <code>'cell_type'</code>.
+    Must match a column in <code>adata.obs</code> so node colours can be assigned.
+adata
+    The AnnData object passed to <code>run_liana()</code>.
+score_key
+    Column in <code>liana_global</code> to use as edge weight.
+    <code>'magnitude_rank'</code> or <code>'specificity_rank'</code>.
+inverse_score
+    Whether to invert the score with -log10. Set to <code>True</code> for rank
+    columns so that lower ranks (= stronger interactions) map to larger
+    edge weights.
+top_n
+    Number of top interactions to show as arrows.
+source_labels
+    Show only these source cell types (<code>None</code> = all).
+target_labels
+    Show only these target cell types (<code>None</code> = all).
+pivot_mode
+    <code>'counts'</code> (number of interactions) or <code>'mean'</code> (mean score).
+figure_size
+    Figure width and height in inches.
+save
+    File path to save the figure (e.g. <code>'circle_plot.pdf'</code>).</p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/emmaevonk/STAIA" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://emmaevonk.github.io/STAIA/add%20nuclei/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>STAIA ADD NUCLEI functions - STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "STAIA ADD NUCLEI functions";
+        var mkdocs_page_input_path = "add nuclei.md";
+        var mkdocs_page_url = "/STAIA/add%20nuclei/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quickstart</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../changelog/">Changelog</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorials/tutorial/">Tutorial: using STAIA package</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/read_spatialobject/">Read Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/add_nuclei/">Add Nuclei</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/qc/">QC</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/size_normalization/">Size Normalization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/batch_correction/">Batch Correction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/annotation/">Annotation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/assigning_labels/">Assigning Labels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/metrics/">Compute Metrics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/ari/">Leiden Resolution</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/segmentation/">Segmentation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/neighbor_analysis/">Neighbor Analysis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/spatial_clustering/">Spatial Clustering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/svg/">Spatially Variable Genes</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/lr/">Ligand-Receptor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/pseudobulk/">Pseudobulk DE</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/plot/">Plotting</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">STAIA ADD NUCLEI functions</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/emmaevonk/STAIA/edit/master/docs/add nuclei.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="staia-add-nuclei-functions">STAIA ADD NUCLEI functions</h1>
+<h2 id="staiaadd_nucleisdata-spatialdata_corespatialdataspatialdata-path_xenium-str-label_id-str-label_id-cell_id-str-cell_id-shapes_layer-str-nucleus_boundaries_fixed">STAIA.add_nuclei(sdata: spatialdata._core.spatialdata.SpatialData, path_xenium: str, label_id: str = 'label_id', cell_id: str = 'cell_id', shapes_layer: str = 'nucleus_boundaries_fixed')</h2>
+<p>Add nuclei inside the cells to a separate shape in the SpatialData object.</p>
+<h2 id="parameters">Parameters</h2>
+<p>sdata: SpatialData
+    SpatialData object containing spatial transcriptomic information.
+path_xenium: str
+    Path to the Xenium output of the segmentation file. Must contain <code>nucleus_boundaries.parquet</code>
+label_id : str, default = "label_id"
+    column in the Xenium parquet file shown the label IDs (unique per nuclei)
+cell_id : str, default = "cell_id"
+    Column in the parquet file showing the unique cell IDs
+shapes_layer : str, default = "nucleus_boundaries_fixed"
+    Shapes layer added to the sdata object containing the nucleus boundaries per nucleus in the cells</p>
+<h2 id="returns">Returns</h2>
+<p>sdata : sdata where a new shape which includes the nuclei in the cells has been added in shape
+<code>nucleus_boundaries_fixed</code>.</p>
+<h2 id="staiaget_adata_per_nucleussdata-spatialdata_corespatialdataspatialdata-table_layer-str-table-min_qv-float-200">STAIA.get_adata_per_nucleus(sdata: spatialdata._core.spatialdata.SpatialData, table_layer: str = 'table', min_qv: float = 20.0)</h2>
+<p>Return per-nucleus transcript counts and a matching per-cell fiber AnnData (excluding nuclei information).</p>
+<p>Uses the Xenium-provided <code>overlaps_nucleus</code> flag to identify nuclear
+transcripts (consistent with XeniumRanger), then uses a spatial join
+only to assign each nuclear transcript to a specific nucleus within its
+cell. Applies the same quality score filter (qv &gt;= 20 by default) that
+XeniumRanger uses internally, so counts are consistent with the official
+Xenium output. Fiber counts are obtained by subtracting the per-nucleus
+counts (summed to cell level) from the original per-cell counts.</p>
+<h2 id="parameters_1">Parameters</h2>
+<p>sdata : SpatialData
+    SpatialData object. Must contain:
+    - sdata.shapes["nucleus_boundaries_fixed"]  (run STAIA.add_nuclei() first)
+    - sdata.shapes["cell_boundaries"]
+    - sdata.points["transcripts"]  with <code>overlaps_nucleus</code> and <code>qv</code> columns
+    - sdata.tables[table_layer]
+table_layer : str, default "table"
+    Key of the per-cell table in <code>sdata.tables</code>.
+min_qv : float, default 20.0
+    Minimum quality score threshold. Transcripts with qv below this
+    value are excluded, consistent with XeniumRanger's default filter.
+    Set to 0.0 to disable filtering.</p>
+<h2 id="returns_1">Returns</h2>
+<p>tuple[AnnData, AnnData]
+    <code>(adata_per_nucleus, adata_fibers)</code></p>
+<pre><code>- ``adata_per_nucleus``: one row per nucleus, with ``cell_id``,
+  ``label_id``, ``area``, ``nuclear_counts``, ``in_cell``,
+  ``nucleus_count``, and ``in_multinucleated_cell`` in ``.obs``.
+  ``in_cell`` is True when the nucleus belongs to a segmented cell
+  in the original adata table. ``in_multinucleated_cell`` is True
+  when the parent cell has more than one nucleus, used as a proxy
+  for muscle fiber nuclei in unannotated muscle biopsy data.
+- ``adata_fibers``: one row per cell, counts outside all nuclei
+  (total counts minus nuclear counts), with ``cell_area``,
+  ``nucleus_area``, ``cytoplasm_area``, ``cytoplasmic_counts``,
+  ``nuc_area_fraction``, and ``cytoplasm_area_fraction`` in ``.obs``.
+
+Both are stored in ``sdata.tables`` as ``"adata_per_nucleus"``
+and ``"adata_fibers_per_nucleus"``.
+</code></pre>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/emmaevonk/STAIA" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://emmaevonk.github.io/STAIA/metrics/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>STAIA METRICS functions - STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "STAIA METRICS functions";
+        var mkdocs_page_input_path = "metrics.md";
+        var mkdocs_page_url = "/STAIA/metrics/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quickstart</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../changelog/">Changelog</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorials/tutorial/">Tutorial: using STAIA package</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/read_spatialobject/">Read Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/add_nuclei/">Add Nuclei</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/qc/">QC</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/size_normalization/">Size Normalization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/batch_correction/">Batch Correction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/annotation/">Annotation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/assigning_labels/">Assigning Labels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/metrics/">Compute Metrics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/ari/">Leiden Resolution</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/segmentation/">Segmentation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/neighbor_analysis/">Neighbor Analysis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/spatial_clustering/">Spatial Clustering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/svg/">Spatially Variable Genes</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/lr/">Ligand-Receptor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/pseudobulk/">Pseudobulk DE</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/plot/">Plotting</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">STAIA METRICS functions</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/emmaevonk/STAIA/edit/master/docs/metrics.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="staia-metrics-functions">STAIA METRICS functions</h1>
+<h2 id="staiametricssdata-spatialdata_corespatialdataspatialdata-float">STAIA.metrics(sdata: spatialdata._core.spatialdata.SpatialData) -&gt; float</h2>
+<p>Compute basic spatial quality metrics.</p>
+<p>This function evaluates:
+1. Fraction of transcripts assigned to cells
+2. Fraction of staining-positive pixels allocated to segmentation</p>
+<h2 id="parameters">Parameters</h2>
+<p>sdata : SpatialData
+    SpatialData object containing transcript points and morphology data</p>
+<h2 id="returns">Returns</h2>
+<p>tuple of float
+    (assigned_transcripts_percentage, allocated_staining_percentage)</p>
+<h2 id="notes">Notes</h2>
+<p>This is a convenience wrapper around frac_transcripts() and 
+staining_positive()</p>
+<h2 id="examples">Examples</h2>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>metrics(sdata)
+(92.3, 85.7)</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<h2 id="staiafrac_transcriptssdata-spatialdata_corespatialdataspatialdata-label_unassigned-str-unassigned-tran-str-transcripts-float">STAIA.frac_transcripts(sdata: spatialdata._core.spatialdata.SpatialData, label_unassigned: str = 'UNASSIGNED', tran: str = 'transcripts') -&gt; float</h2>
+<p>Compute fraction fo transcripts allocated.</p>
+<p>This function calculates the percentage of transcripts allocated and 
+looks at the amount of transcripts which are unnasigned.</p>
+<h2 id="parameters_1">Parameters</h2>
+<p>sdata : SpatialData
+    SpatialData object containing Xenium output containing 
+    sdata.points["transcripts"].
+label_unassigned : str, default "UNASSIGNED"
+    The label assigned to unassigned transcripts.
+tran : str, default "transcripts"
+    Column name showing the transcripts in sdata.</p>
+<h2 id="returns_1">Returns</h2>
+<p>float
+    Float containing information about the percentage of transcripts
+    allocated.</p>
+<h2 id="notes_1">Notes</h2>
+<p>This function computes the fraction of unassigned reads, while not 
+changing the original SpatialData object.</p>
+<h2 id="examples_1">Examples</h2>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>frac_transcripts(sdata)
+92.34</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<h2 id="staiastaining_positivesdata-spatialdata_corespatialdataspatialdata-channel-str-dapi-allocation-str-cell-float">STAIA.staining_positive(sdata: spatialdata._core.spatialdata.SpatialData, channel: str = 'DAPI', allocation: str = 'cell') -&gt; float</h2>
+<p>Computes the percentage of staining positive pixels allocated.</p>
+<p>This function thresholds a morphology channel using Otsu's method and
+calculates the fraction of positive pixels that fall within a segmentation
+mask (e.g., cell boundaries).</p>
+<h2 id="parameters_2">Parameters</h2>
+<p>sdata : SpatialData
+    SpatialData object containing:
+    - sdata.images["morphology_focus"]
+    - sdata.labels["cell_lables"]
+channel : str, default "ATP1A1/CD45/E-Cadherin"
+    Channel name in the morphology image used for staining detection.
+allocation : {"cell", "nucleus"}, default "cell"
+    Segmentation mask used for allocation:
+    - "cell": use cell segmentation
+    - "nucleus": use nuclear segmentation (if available)</p>
+<h2 id="returns_2">Returns</h2>
+<p>float
+    Percentage of staining-positive pixels allocated to the segmentation.</p>
+<h2 id="raises">Raises</h2>
+<p>KeyError
+    If required image or label layers are missing.
+ValueError
+    If the specified channel is not present. </p>
+<h2 id="notes_2">Notes</h2>
+<p>Processing steps:
+1. Extract highest-resolution image (scale0)
+2. Apply Gaussian smoothing (sigma=1)
+3. Compute Otsu threshold
+4. Identify positive pixels
+5. Measure overlap with segmentation mask</p>
+<p>The SpatialData object is not modified.</p>
+<h2 id="examples_2">Examples</h2>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>staining_positive(sdata, channel="CD45)
+87.12</p>
+</blockquote>
+</blockquote>
+</blockquote>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/emmaevonk/STAIA" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

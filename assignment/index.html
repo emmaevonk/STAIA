@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://emmaevonk.github.io/STAIA/assignment/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>STAIA ASSIGNMENT functions - STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "STAIA ASSIGNMENT functions";
+        var mkdocs_page_input_path = "assignment.md";
+        var mkdocs_page_url = "/STAIA/assignment/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quickstart</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../changelog/">Changelog</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorials/tutorial/">Tutorial: using STAIA package</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/read_spatialobject/">Read Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/add_nuclei/">Add Nuclei</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/qc/">QC</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/size_normalization/">Size Normalization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/batch_correction/">Batch Correction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/annotation/">Annotation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/assigning_labels/">Assigning Labels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/metrics/">Compute Metrics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/ari/">Leiden Resolution</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/segmentation/">Segmentation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/neighbor_analysis/">Neighbor Analysis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/spatial_clustering/">Spatial Clustering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/svg/">Spatially Variable Genes</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/lr/">Ligand-Receptor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/pseudobulk/">Pseudobulk DE</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/plot/">Plotting</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">STAIA ASSIGNMENT functions</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/emmaevonk/STAIA/edit/master/docs/assignment.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="staia-assignment-functions">STAIA ASSIGNMENT functions</h1>
+<h2 id="staiadetect_samples_watersheddf-pddataframe-pixel_size_um-int-20-blur_sigma-int-3-closing_radius-int-5-erosion_radius-int-30-min_cells-int-500">STAIA.detect_samples_watershed(df: 'pd.DataFrame', pixel_size_um: 'int' = 20, blur_sigma: 'int' = 3, closing_radius: 'int' = 5, erosion_radius: 'int' = 30, min_cells: 'int' = 500)</h2>
+<p>Detect spatial samples using grid-based watershed segmentation.</p>
+<p>This function converts spatial cell coordinates into a 2D density grid,
+performing smoothing and morphological preprocessing, and then applies 
+watershed segmentation to identify spatially separated samples.
+Cells are assigned to segmented regions and small regions are filtered
+based on a minimum cell count threshold.</p>
+<h2 id="parameters">Parameters</h2>
+<p>df : pd.DataFrame
+    Input dataframe containing cell coordinates (x/y)</p>
+<p>pixel_size_um : int, default=20
+    Pixel size of the intermediate spatial grid in micrometers.
+    Larger values produce a coarser grid and faster processing but
+    may reduce segmentation resolution.</p>
+<p>blur_sigma : int, default=3
+    Standard deviation of the Gaussian filter applied to the density
+    grid. Controls smoothing of the spatial density map.</p>
+<p>closing_radius : int, default=5
+    Radius of the morphological closing operation used to fill small
+    gaps in the binary mask.</p>
+<p>erosion_radius : int, default=30
+    Radius of the morphological erosion used to generate seed regions
+    for watershed segmentation. Larger values enforce stronger separation 
+    between nearby samples.</p>
+<p>min_cells : int, default=500
+    Minimum number of cells required for a segmented region to be considered
+    a valid sample. Regions with fewer cells are laballed as noise.</p>
+<h2 id="returns">Returns</h2>
+<p>final_labels : numpy.ndarray
+    Array of length <code>len(df)</code> assigning a sample ID to each cell.
+    Valid samples are labeled with consecutive integers starting
+    from 0. Cells not assigned to a valid region are labeled <code>-1</code>.</p>
+<p>labeled_image : numpy.ndarray
+    2D watershed segmentation mask where each pixel contains the
+    watershed component label.</p>
+<p>x_min : float
+    Minimum x-coordinate of the spatial domain. Useful for mapping
+    between grid coordinates and original spatial coordinates.</p>
+<p>y_min : float
+    Minimum y-coordinate of the spatial domain.</p>
+<p>pixel_size_um : int
+    Pixel size used for the spatial grid. Required for converting
+    between grid indices and real-world coordinates.</p>
+<h2 id="notes">Notes</h2>
+<ul>
+<li>The algorithm assumes spatially separated samples with clear
+  density gaps between them.</li>
+<li>The erosion step is critical for separating adjacent samples
+  and may require tuning depending on sample spacing.</li>
+<li>Grid resolution (<code>pixel_size_um</code>) and smoothing (<code>blur_sigma</code>)
+  strongly influence segmentation quality.</li>
+</ul>
+<p>The workflow follows these steps:
+1. Convert x/y cell coordinates into a coarse pixel grid
+2. Smooth the grid using a Gaussian filter to create a density map
+3. Threshold the density map to obtain a binary mask
+4. Apply morphological closing and hole filling to clean the mask.
+5. Erode the mask to create seed regions separating nearby samples
+6. Use distance transform + watershed to segment individual samples.
+7. Assign each cell to a segmented region.
+8. Remove regions containing fewer than the minimum amount of cells defined.</p>
+<h2 id="staiarun_watershedadata-anndata-output_dir-str-pixel_size_um-int-20-blur_sigma-int-3-closing_radius-int-5-erosion_radius-int-30-min_cells-int-500">STAIA.run_watershed(adata: 'AnnData', output_dir: 'str', pixel_size_um: 'int' = 20, blur_sigma: 'int' = 3, closing_radius: 'int' = 5, erosion_radius: 'int' = 30, min_cells: 'int' = 500)</h2>
+<p>Run the watershed segmentation.</p>
+<h2 id="parameters_1">Parameters</h2>
+<p>adata : str
+    Annotated data matrix containing x and y coordinates.
+output_dir : str
+    Path to the desired output directory.
+pixel_size_um : int, default=20
+    Pixel size of the intermediate spatial grid in micrometers.
+    Larger values produce a coarser grid and faster processing but
+    may reduce segmentation resolution.</p>
+<p>blur_sigma : int, default=3
+    Standard deviation of the Gaussian filter applied to the density
+    grid. Controls smoothing of the spatial density map.</p>
+<p>closing_radius : int, default=5
+    Radius of the morphological closing operation used to fill small
+    gaps in the binary mask.</p>
+<p>erosion_radius : int, default=30
+    Radius of the morphological erosion used to generate seed regions
+    for watershed segmentation. Larger values enforce stronger separation 
+    between nearby samples.</p>
+<p>min_cells : int, default=500
+    Minimum number of cells required for a segmented region to be considered
+    a valid sample. Regions with fewer cells are laballed as noise.</p>
+<h2 id="returns_1">Returns</h2>
+<p>df_test : pandas.DataFrame
+    Dataframe containing new cell labels after watershed.</p>
+<h2 id="notes_1">Notes</h2>
+<p>X and Y coordinates of the centroids should be present in adata.obs.
+This can be obtained by running:
+- <code>adata.obs['centroid_x'] = adata.obsm['spatial'][:, 0]</code>
+- <code>adata.obs['centroid_y'] = adata.obsm['spatial'][:, 1]</code></p>
+<p>The algorithm will recognize these variations of the coordinate names in 
+adata.obs: centroid_x, x, X, x_centroid, x_location</p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/emmaevonk/STAIA" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

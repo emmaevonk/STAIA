@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://emmaevonk.github.io/STAIA/read/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>STAIA READ functions - STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "STAIA READ functions";
+        var mkdocs_page_input_path = "read.md";
+        var mkdocs_page_url = "/STAIA/read/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quickstart</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../changelog/">Changelog</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorials/tutorial/">Tutorial: using STAIA package</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/read_spatialobject/">Read Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/add_nuclei/">Add Nuclei</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/qc/">QC</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/size_normalization/">Size Normalization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/batch_correction/">Batch Correction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/annotation/">Annotation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/assigning_labels/">Assigning Labels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/metrics/">Compute Metrics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/ari/">Leiden Resolution</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/segmentation/">Segmentation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/neighbor_analysis/">Neighbor Analysis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/spatial_clustering/">Spatial Clustering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/svg/">Spatially Variable Genes</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/lr/">Ligand-Receptor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/pseudobulk/">Pseudobulk DE</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/plot/">Plotting</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">STAIA READ functions</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/emmaevonk/STAIA/edit/master/docs/read.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="staia-read-functions">STAIA READ functions</h1>
+<h2 id="staiaconvert_sdata_adatasdata-spatialdata_corespatialdataspatialdata-pathlibpath-table_key-str-table-leiden_resolution-float-10-anndata_coreanndataanndata">STAIA.convert_sdata_adata(sdata: spatialdata._core.spatialdata.SpatialData | pathlib.Path, table_key: str = 'table', leiden_resolution: float = 1.0) -&gt; anndata._core.anndata.AnnData</h2>
+<p>Extract an AnnData table from a SpatialData object.</p>
+<h2 id="parameters">Parameters</h2>
+<p>sdata : SpatialData
+    SpatialData object containing a table layer.
+table_key : str, default="table"
+    Key in <code>sdata.tables</code> containing the expression matrix.
+leiden_resolution : float, default=0.3
+    Resolution parameter for Leiden clustering.</p>
+<h2 id="returns">Returns</h2>
+<p>AnnData
+    Copy of the selected table with Leiden cluster labels stored in
+    <code>adata.obs["leiden"]</code>.</p>
+<h2 id="raises">Raises</h2>
+<p>KeyError
+    If <code>table_key</code> is not present in <code>sdata.tables</code>.</p>
+<h2 id="notes">Notes</h2>
+<p>This function performs the following steps:
+1. Extract table from SpatialData
+2. Compute PCA
+3. Build neighbor graph
+4. Run Leiden clustering</p>
+<p>The original SpatialData object is not modified.</p>
+<h2 id="examples">Examples</h2>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>adata = convert_sdata_adata(sdata)
+adata.obs["leiden"].value_counts()</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<h2 id="staiaread_dataxenium_path-str-output_path-str-none-none">STAIA.read_data(xenium_path: str, output_path: str | None = None)</h2>
+<p>Read Xenium data into a SpatialData object.</p>
+<p>This function loads spatial transcriptomics data from either:
+- A raw Xenium output directory
+- An existing SpatialData Zarr store</p>
+<h2 id="parameters_1">Parameters</h2>
+<p>xenium_path : str or Path
+    Path to:
+    - Xenium output directory, or
+    - Existing <code>.zarr</code> SpatialData store.
+output_path : str or Path or None, default=None
+    If provided, the loaded SpatialData object is written to this
+    location as a Zarr store.</p>
+<h2 id="returns_1">Returns</h2>
+<p>SpatialData
+    Loaded spatial dataset.</p>
+<h2 id="notes_1">Notes</h2>
+<ul>
+<li>Xenium data are read using <code>spatialdata_io.xenium</code>.</li>
+<li>If <code>xenium_path</code> ends with <code>.zarr</code>, the dataset is loaded using
+  <code>read_zarr</code>.</li>
+<li>Writing to <code>output_path</code> overwrites existing data at that location.</li>
+</ul>
+<h2 id="examples_1">Examples</h2>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>sdata = read_data("xenium_run/")
+sdata = read_data("data.zarr")
+read_data("xenium_run/", output_path="processed.zarr")</p>
+</blockquote>
+</blockquote>
+</blockquote>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/emmaevonk/STAIA" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

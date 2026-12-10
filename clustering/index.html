@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://emmaevonk.github.io/STAIA/clustering/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>STAIA CLUSTERING functions - STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "STAIA CLUSTERING functions";
+        var mkdocs_page_input_path = "clustering.md";
+        var mkdocs_page_url = "/STAIA/clustering/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quickstart</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../changelog/">Changelog</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorials/tutorial/">Tutorial: using STAIA package</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/read_spatialobject/">Read Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/add_nuclei/">Add Nuclei</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/qc/">QC</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/size_normalization/">Size Normalization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/batch_correction/">Batch Correction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/annotation/">Annotation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/assigning_labels/">Assigning Labels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/metrics/">Compute Metrics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/ari/">Leiden Resolution</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/segmentation/">Segmentation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/neighbor_analysis/">Neighbor Analysis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/spatial_clustering/">Spatial Clustering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/svg/">Spatially Variable Genes</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/lr/">Ligand-Receptor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/pseudobulk/">Pseudobulk DE</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation/plot/">Plotting</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">STAIA CLUSTERING functions</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/emmaevonk/STAIA/edit/master/docs/clustering.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="staia-clustering-functions">STAIA CLUSTERING functions</h1>
+<h2 id="staiaclusteradata-anndata_coreanndataanndata-colors-list-leiden-n_comps-int-50-n_neighbors-int-15-n_pcs-int-30-color_map-str-viridis-palette-str-none-none-save-str-bool-false-random_state-int-0-resolution-float-03">STAIA.cluster(adata: anndata._core.anndata.AnnData, colors: list = ['leiden'], n_comps: int = 50, n_neighbors: int = 15, n_pcs: int = 30, color_map: str = 'viridis', palette: str | None = None, save: str | bool = False, random_state: int = 0, resolution: float = 0.3)</h2>
+<p>Compute UMAP clustering for specified columns. </p>
+<p>This function generates a UMAP clustering, computing PCA, neighbors and 
+Leiden clustering if necessary using Scanpy. Optionally it generates
+a UMAP containing specified columns to color by the user.</p>
+<h2 id="parameters">Parameters</h2>
+<p>adata : AnnData
+    Annotated data matrix containing spatial coordinates.
+colors : list
+    List of columns present in adata.obs to color the UMAP with.
+n_comps : int, default 50
+    Number of principal components to compute for the PCA.
+n_neighbors : int, default 15
+    Size of the local neighborhood used for manifold approximation.
+n_pcs : int, default 30
+    Amount of principal components to use when computing nearest
+    neigbor.
+color_map : str, default "viridis"
+    Color map to use for continuous variables.
+palette : str
+    Palette used for the UMAP.
+save : bool, default=False
+    A boolean deciding whether or not the UMAP is being saved. 
+    If the data is saved (so not False), provide the path to the 
+    output directory.
+random_state : int, default 0
+    Random seed for reproducibility of the data.
+resolution : float, default 0.3
+    The Leiden resolution used for clustering. If Leiden clustering
+    has already been performed on the data, this parameter can be ignored.</p>
+<h2 id="returns">Returns</h2>
+<p>AnnData
+    AnnData object containing Leiden clustering, UMAP clustering and 
+    neighbors.</p>
+<h2 id="notes">Notes</h2>
+<p>This function adds columns to adata.obs (leiden, pca, and umap).</p>
+<h2 id="examples">Examples</h2>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>cluster(adata, colors=["n_counts"], n_neighbors=10)</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<h2 id="staiarun_banksyadata-anndata_coreanndataanndata-coord_keys-tuplestr-x_centroid-y_centroid-spatial-resolutions-listfloat-05-10-pca_dims-listint-20-lambda_list-listfloat-02-08-max_m-int-1-nonspatial-bool-true-output_path-str-banksy_output">STAIA.run_banksy(adata: anndata._core.anndata.AnnData, coord_keys: Tuple[str] = ('x_centroid', 'y_centroid', 'spatial'), resolutions: List[float] = [0.5, 1.0], pca_dims: List[int] = [20], lambda_list: List[float] = [0.2, 0.8], max_m: int = 1, nonspatial: bool = True, output_path: str = 'banksy_output')</h2>
+<p>Main pipeline.</p>
+<p>Assumptions:
+    - data is already log normalized (either by size or counts)
+    - data is already filtered</p>
+<h2 id="parameters_1">Parameters</h2>
+<p>adata : AnnData
+    Annotated data matrix 
+coord_keys : Tuple[str], default ("x_centroid", "y_centroid", "spatial")
+    Coordinate keys present in adata.obsm
+resolutions : List[float], default [0.5, 1.0]
+    Leiden resolutions
+pca_dims : List[int], default [20]
+    Amount of dimensions used for the PCA.
+lambda_list : List[float], default [0.2, 0.8]
+    Lambda values used to generate BANKSY matrix
+max_m : int, default 1
+    Int value used to initialize BANKSY
+output_path : str, default "banksy_output"
+    File path to the BANKSY output.</p>
+<h2 id="returns_1">Returns</h2>
+<p>results_df, banksy_matrix
+    Results of BANKSY</p>
+<h2 id="staiarun_cellcharteradata-anndata_coreanndataanndata-n_clusters-int-18-output_dir-pathlibpath-none-none-plot-bool-true-epoch-int-20-library_key-str-sample-force_recompute-bool-false-acceleratorcpu">STAIA.run_cellcharter(adata: anndata._core.anndata.AnnData, n_clusters: int = 18, output_dir: pathlib.Path | None = None, plot: bool = True, epoch: int = 20, library_key: str = 'sample', force_recompute: bool = False, accelerator='cpu')</h2>
+<p>End-to-end CellCharter pipeline for spatial domain identification.</p>
+<p>Orchestrate the full analysis pipeline:
+1. Dimensionality reduction via scVI and neighbor embedding aggregation
+   (skipped if <code>adata.obsm["X_cellcharter"]</code> already exists — e.g. from
+   a prior call to :func:<code>prepare_cellcharter</code> or :func:<code>stability_cellcharter</code> —
+   unless <code>force_recompute=True</code>)
+2. Gaussian Mixture Model clustering into <code>n_clusters</code> spatial domains
+3. Saving the annotated data matrix (AnnData) to disk</p>
+<h2 id="parameters_2">Parameters</h2>
+<p>adata : AnnData
+    Annotated data matrix containing raw gene expression counts and
+    spatial coordinates. Must contain a <code>sample_id</code> column in 
+    <code>adata.obs</code> to distinguish tissue sections.
+n_clusters : int, default 18
+    Number of spatial domains (GMM components) to identify. Use
+    :func:<code>stability_cellcharter</code> beforehand to inform this choice.
+output_dir : Path or None, optional
+    Directory where outputs are saved. If <code>None</code> the <code>.h5ad</code> file
+    is written to the current working directory and figures are not 
+    saved to disk.
+plot : bool, optional
+    If <code>True</code>, display the scVI training loss curve after model fitting
+    (only relevant if <code>X_cellcharter</code> doesn't already exist, or if
+    <code>force_recompute=True</code>).
+    Default is <code>True</code>.
+epoch: int, default 20
+    Maximum number of training epochs. Only takes effect if
+    <code>X_cellcharter</code> doesn't already exist or <code>force_recompute=True</code>
+    — otherwise it's silently unused, so a warning is printed if it
+    differs from being applied.
+library_key : str, default "sample"
+    Column in <code>adata.obs</code> used to distinguish tissue sections or 
+    samples. Same caveat as <code>epoch</code> above.
+force_recompute : bool, default False
+    If <code>True</code>, always re-run scVI + neighbor aggregation even if
+    <code>adata.obsm["X_cellcharter"]</code> already exists, using the <code>epoch</code>
+    and <code>library_key</code> given here.
+accelerator : str, default "cpu"
+    parameter showing either <code>gpu</code> or <code>cpu</code></p>
+<h2 id="returns_2">Returns</h2>
+<p>None
+    Results are saved to disk as <code>adata_with_spatial_domains.h5ad</code>
+    (gzip-compressed). The <code>adata</code> object is modified in-place with
+    the following additions:
+    - <code>adata.obsm["X_scVI"]</code>: scVI latent representation (float32), if not already present
+    - <code>adata.obsp["spatial_connectivities"]</code>: spatial connectivity matrix, if not already present
+    - <code>adata.obsm["X_cellcharter"]</code>: aggregated neighbor embeddings, if not already present
+    - <code>adata.obs["spatial_domain"]</code>: predicted spatial domain labels</p>
+<h2 id="notes_1">Notes</h2>
+<ul>
+<li>Global random seeds are fixed to <code>12345</code> via <code>seed_everything</code> for
+reproducibility across runs.</li>
+<li>Scanpy's figure output directory is set to <code>output_dir</code> when provided.</li>
+</ul>
+<h2 id="examples_1">Examples</h2>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>prepare_cellcharter(adata)
+stability_cellcharter(adata, output_dir=Path("results/"))  # pick n_clusters from the plot
+run_cellcharter(adata, n_clusters=7, output_dir=Path("results/"))</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<h2 id="staiastability_cellcharteradata-anndata_coreanndataanndata-n_clusters-tupleint-2-10-max_runs-int-10-convergence_tol-float-001-output_dir-pathlibpath">STAIA.stability_cellcharter(adata: anndata._core.anndata.AnnData, n_clusters: tuple[int] = (2, 10), max_runs: int = 10, convergence_tol: float = 0.01, output_dir: pathlib.Path = '')</h2>
+<p>Computes the stability graph of CellCharter, showing the clustering stability.</p>
+<h2 id="parameters_3">Parameters</h2>
+<p>adata : AnnData
+    Annotated data matrix containing CellCharter results — i.e.
+    <code>adata.obsm["X_cellcharter"]</code> must already exist. Call
+    :func:<code>prepare_cellcharter</code> (or :func:<code>run_cellcharter</code>, which calls
+    it automatically) first.
+n_clusters : tuple[int], default (2, 10)
+    The amount of clusters checked (min, max).
+max_runs : int, default 10
+    Maximum number of repititions for each value of number of clusters.
+convergence_tol : float, default 0.01
+    Convergence tolerance for the clustering stability. If the Mean Absolute Percentage
+    Error between consecutive iterations is below <code>convergence_tol</code> the algorithm stops
+    at <code>max_runs</code>.
+output_dir : Path or str, default ""
+    Directory the stability plot is saved to. Coerced to a <code>Path</code>
+    internally and created if it doesn't exist yet.</p>
+<h2 id="returns_3">Returns</h2>
+<p>None</p>
+<h2 id="notes_2">Notes</h2>
+<p>The clustering stability plot is saved as 'clustering_stability_cellcharter.png'.</p>
+<h2 id="staiaconvert_sdata_adatasdata-spatialdata_corespatialdataspatialdata-pathlibpath-table_key-str-table-leiden_resolution-float-10-anndata_coreanndataanndata">STAIA.convert_sdata_adata(sdata: spatialdata._core.spatialdata.SpatialData | pathlib.Path, table_key: str = 'table', leiden_resolution: float = 1.0) -&gt; anndata._core.anndata.AnnData</h2>
+<p>Extract an AnnData table from a SpatialData object.</p>
+<h2 id="parameters_4">Parameters</h2>
+<p>sdata : SpatialData
+    SpatialData object containing a table layer.
+table_key : str, default="table"
+    Key in <code>sdata.tables</code> containing the expression matrix.
+leiden_resolution : float, default=0.3
+    Resolution parameter for Leiden clustering.</p>
+<h2 id="returns_4">Returns</h2>
+<p>AnnData
+    Copy of the selected table with Leiden cluster labels stored in
+    <code>adata.obs["leiden"]</code>.</p>
+<h2 id="raises">Raises</h2>
+<p>KeyError
+    If <code>table_key</code> is not present in <code>sdata.tables</code>.</p>
+<h2 id="notes_3">Notes</h2>
+<p>This function performs the following steps:
+1. Extract table from SpatialData
+2. Compute PCA
+3. Build neighbor graph
+4. Run Leiden clustering</p>
+<p>The original SpatialData object is not modified.</p>
+<h2 id="examples_2">Examples</h2>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>adata = convert_sdata_adata(sdata)
+adata.obs["leiden"].value_counts()</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<h2 id="staiasave_gp_dictspecieshuman-save_pathgp_dict-include_mebocosttrue-gene_orthologs_mapping_file_pathnone-overwritefalse">STAIA.save_gp_dict(species='human', save_path='gp_dict', include_mebocost=True, gene_orthologs_mapping_file_path=None, overwrite=False)</h2>
+<p>Build the combined gene-program (GP) dictionary NicheCompass needs for training, from OmniPath (ligand-receptor), NicheNet (ligand-receptor target), and, optionally, MEBOCOST (metabolite-enzyme-sensor) interactions, and cache it to disk.</p>
+<p>This is meant to be run once per species (it downloads and parses several fairly large reference databases), after which the resulting <code>combined_gp_dict.json</code> can just be loaded from disk every subsequent training run.</p>
+<h2 id="parameters_5">Parameters</h2>
+<p>species : str, default "human"
+    Species to build gene programs for. Passed through to all three
+    extraction functions. NicheCompass / MEBOCOST support "human" and
+    "mouse".
+save_path : str, default "gp_dict"
+    Directory in which all intermediate reference files (OmniPath /
+    NicheNet networks, MEBOCOST tables) and the final
+    <code>combined_gp_dict.json</code> are stored. Created if it doesn't exist.
+include_mebocost : bool, default True
+    Whether to additionally retrieve MEBOCOST metabolite-sensor gene
+    programs. MEBOCOST doesn't ship its interaction tables with the
+    <code>nichecompass</code> package, so this function downloads the four TSVs
+    NicheCompass's own tutorials rely on directly from the
+    NicheCompass GitHub repo (this is the manual <code>curl</code> step you'd
+    otherwise have to run yourself, see <code>_download_mebocost_files</code>
+    below). If the download fails (e.g. no internet access in this
+    environment) a warning is printed and MEBOCOST is skipped rather
+    than raising, so OmniPath + NicheNet GPs are still produced.
+gene_orthologs_mapping_file_path : str or None, default None
+    Forwarded to <code>extract_gp_dict_from_omnipath_lr_interactions</code>.
+    Only needed if you want to map OmniPath interactions (human by
+    default) onto a different species without native OmniPath
+    coverage; leave as None for human/mouse.
+overwrite : bool, default False
+    If a <code>combined_gp_dict.json</code> already exists at <code>save_path</code>,
+    skip all extraction and just load and return it, unless
+    <code>overwrite=True</code>.</p>
+<h2 id="returns_5">Returns</h2>
+<p>dict
+    The combined gene-program dictionary (also written to
+    <code>{save_path}/combined_gp_dict.json</code>).</p>
+<h2 id="notes_4">Notes</h2>
+<p>Requires the <code>nichecompass</code> package to be installed and importable.</p>
+<h2 id="staianiche_analysis_trainadata-gp_dict_path-sample_keysample-output_dirartifacts-dataset_namexenium_muscle-spatial_keyspatial-n_neighbors4-radius_aroundnone-min_cells_around0-conv_layer_encodergatv2conv-active_gp_thresh_ratio001-cat_covariates_embeds_nums3-n_epochs400-n_epochs_all_gps25-lr0001-lambda_edge_recon5000000-lambda_gene_expr_recon3000-lambda_l1_masked00-lambda_l1_addon300-edge_batch_size4096-n_sampled_neighbors4-use_cuda_if_availablefalse-cell_type_keynone-leiden_resolutionsnone-spot_size100-log_bayes_factor_thresh23">STAIA.niche_analysis_train(adata, gp_dict_path, sample_key='sample', output_dir='./artifacts', dataset_name='xenium_muscle', spatial_key='spatial', n_neighbors=4, radius_around=None, min_cells_around=0, conv_layer_encoder='gatv2conv', active_gp_thresh_ratio=0.01, cat_covariates_embeds_nums=3, n_epochs=400, n_epochs_all_gps=25, lr=0.001, lambda_edge_recon=500000.0, lambda_gene_expr_recon=300.0, lambda_l1_masked=0.0, lambda_l1_addon=30.0, edge_batch_size=4096, n_sampled_neighbors=4, use_cuda_if_available=False, cell_type_key=None, leiden_resolutions=None, spot_size=100, log_bayes_factor_thresh=2.3)</h2>
+<p>Full NicheCompass pipeline for multiple Xenium samples.</p>
+<p>Builds per-sample spatial graphs (as disconnected components), loads a
+ pre-saved GP dictionary, trains the model with sample-level batch
+ correction, clusters niches at multiple resolutions, and saves everything.</p>
+<p>Parameters</p>
+<hr />
+<p>adata : AnnData
+     Combined AnnData with all samples. Raw counts in .X (not
+     log-normalized). Spatial coordinates in obsm[spatial_key] as (x, y).
+     Must have a sample identifier column in obs[sample_key].
+ gp_dict_path : str
+     Path to the pre-saved combined GP dictionary JSON file.
+     Build this once with the GP building utilities and save with json.dump.
+     See module docstring for how to create this file.
+sample_key : str
+     Column in adata.obs that identifies each sample. The function splits
+     on this column and uses it for batch correction. Default: "sample".
+ output_dir : str
+     Root folder for all outputs (model, figures, CSVs).
+ dataset_name : str
+     Used to name subfolders inside output_dir.
+ spatial_key : str
+     Key in obsm containing (x, y) spatial coordinates.
+ n_neighbors : int
+     Number of spatial neighbors per cell. Authors recommend 4.
+ radius_around : int or None
+     If set, cells with fewer than min_cells_around neighbors within this
+     radius are removed before graph construction. Set None to skip.
+ min_cells_around : int
+     Minimum neighbors within radius_around to keep a cell.
+ conv_layer_encoder : str
+     'gatv2conv' (recommended, better quality) or 'gcnconv' (faster).
+ cat_covariates_embeds_nums : int
+     Embedding dimension for the sample/batch covariate. Default 3.
+ n_epochs : int
+     Training epochs. 400 is the paper default.
+ edge_batch_size : int
+     Edges per training batch. Reduce if running out of GPU memory.
+ cell_type_key : str, optional
+     adata.obs column with cell type labels for composition plots.
+ leiden_resolutions : list of float, optional
+     Leiden resolutions to run. Defaults to [0.1, 0.2, ..., 1.0].
+ log_bayes_factor_thresh : float
+     Threshold for differential GP testing. 2.3 = 'strong evidence'.</p>
+<p>Returns</p>
+<hr />
+<p>model_folder_path : str
+     Path to the saved model. Pass this to niche_analysis_load().
+ adata : AnnData
+     Combined AnnData with latent embedding and niche cluster labels
+     for all samples.</p>
+<h2 id="staianiche_analysis_loadmodel_folder_path-output_dirartifacts-dataset_namexenium_tissue-sample_keysample-cell_type_keynone-leiden_resolutionsnone-spot_size100-log_bayes_factor_thresh23">STAIA.niche_analysis_load(model_folder_path, output_dir='./artifacts', dataset_name='xenium_tissue', sample_key='sample', cell_type_key=None, leiden_resolutions=None, spot_size=100, log_bayes_factor_thresh=2.3)</h2>
+<p>Load a previously trained NicheCompass model and its saved adata from
+ disk, then re-run clustering and visualization. No retraining needed.</p>
+<p>The adata saved during training already contains all GP masks, the spatial
+ graph, and the latent embedding, so the model architecture always matches
+ the saved weights exactly. No new input data is required.</p>
+<p>You can freely change leiden_resolutions, cell_type_key, and
+ log_bayes_factor_thresh between load runs without retraining.</p>
+<p>Parameters</p>
+<hr />
+<p>model_folder_path : str
+     Path to the saved model directory returned by niche_analysis_train().
+     Must contain both the model weights and nichecompass_adata.h5ad.
+ output_dir : str
+     Root folder for figures and CSVs from this run.
+ dataset_name : str
+     Used to name figure subfolders inside output_dir.
+sample_key : str
+     Column in adata.obs that identifies each sample. Must match what
+     was used during training. Default: "sample".
+ cell_type_key : str, optional
+     adata.obs column with cell type labels. Can be added after training —
+     just add the column to the saved adata before calling this function.
+ leiden_resolutions : list of float, optional
+     Leiden resolutions to run. Can differ from the training run.
+     Defaults to [0.1, 0.2, ..., 1.0].
+ spot_size : int
+     Spot size for sc.pl.spatial().
+ log_bayes_factor_thresh : float
+     Threshold for differential GP testing.</p>
+<p>Returns</p>
+<hr />
+<p>adata : AnnData
+     AnnData with latent embedding and niche cluster labels.</p>
+<p>Notes</p>
+<hr />
+<p>To add cell type labels to the saved adata after training:
+     adata = sc.read_h5ad("<model_folder>/nichecompass_adata.h5ad")
+     adata.obs["cell_type"] = <your labels>
+     adata.write_h5ad("<model_folder>/nichecompass_adata.h5ad")
+     # Then call niche_analysis_load(..., cell_type_key="cell_type")</p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/emmaevonk/STAIA" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
