@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://emmaevonk.github.io/STAIA/qc/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>STAIA QC functions - STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</title>
+    <title>Quality Control (QC) functions - STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -13,7 +13,7 @@
     
       <script>
         // Current page data
-        var mkdocs_page_name = "STAIA QC functions";
+        var mkdocs_page_name = "Quality Control (QC) functions";
         var mkdocs_page_input_path = "qc.md";
         var mkdocs_page_url = "/STAIA/qc/";
       </script>
@@ -110,7 +110,7 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
-      <li class="breadcrumb-item active">STAIA QC functions</li>
+      <li class="breadcrumb-item active">Quality Control (QC) functions</li>
     <li class="wy-breadcrumbs-aside">
           <a href="https://github.com/emmaevonk/STAIA/edit/master/docs/qc.md" class="icon icon-github"> Edit on GitHub</a>
     </li>
@@ -120,7 +120,11 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="staia-qc-functions">STAIA QC functions</h1>
+                <h1 id="quality-control-qc-functions">Quality Control (QC) functions</h1>
+<blockquote>
+<p>Use these functions to filter low-quality cells, recommend thresholds, 
+and plot QC diagnostic metrics.</p>
+</blockquote>
 <h2 id="staiarecommend_thresholdadata-anndata_coreanndataanndata-nmads-int-3-min_genes_floor-int-5-min_counts_floor-int-10">STAIA.recommend_threshold(adata: anndata._core.anndata.AnnData, nmads: int = 3, min_genes_floor: int = 5, min_counts_floor: int = 10)</h2>
 <p>Suggest QC filtering thresholds using MAD-based outlier detection on QC metrics.</p>
 <p>Computes thresholds per slide from the data itself, so it adapts

@@ -412,7 +412,7 @@ by the caller (e.g. an agent).</p>
 
 
 <h2 id="STAIA.plot.composition_graph" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">composition_graph</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">condition</span><span class="o">=</span><span class="s1">'condition'</span><span class="p">,</span> <span class="n">composition_key</span><span class="o">=</span><span class="s1">'cell_type'</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">save</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">plot_title</span><span class="o">=</span><span class="s1">'Composition per assigned treatment'</span><span class="p">,</span> <span class="n">legend_name</span><span class="o">=</span><span class="s1">'Cell type'</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">composition_graph</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">condition</span><span class="o">=</span><span class="s1">'condition'</span><span class="p">,</span> <span class="n">composition_key</span><span class="o">=</span><span class="s1">'cell_type'</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">save</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">plot_title</span><span class="o">=</span><span class="s1">'Composition per assigned treatment'</span><span class="p">,</span> <span class="n">legend_name</span><span class="o">=</span><span class="s1">'Cell type'</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'tab20'</span><span class="p">)</span></code>
 
 </h2>
 
@@ -516,6 +516,16 @@ the cell type composition graph separately.</p>
                 <p>Text shown above legend</p>
               </div>
             </li>
+            <li>
+              <b><code>cmap</code></b>
+                  (<code><span title="str">str</span></code>, default:
+                      <code>&#34;tab20&#34;</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Name of a matplotlib colormap used to color the categories.</p>
+              </div>
+            </li>
         </ul>
       </td>
     </tr>
@@ -580,7 +590,20 @@ the cell type composition graph separately.</p>
 <span class="normal">131</span>
 <span class="normal">132</span>
 <span class="normal">133</span>
-<span class="normal">134</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">composition_graph</span><span class="p">(</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">composition_graph</span><span class="p">(</span>
         <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
         <span class="n">condition</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"condition"</span><span class="p">,</span>
         <span class="n">composition_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'cell_type'</span><span class="p">,</span>
@@ -588,7 +611,8 @@ the cell type composition graph separately.</p>
         <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="n">save</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">plot_title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span><span class="s2">"Composition per assigned treatment"</span><span class="p">,</span>
-        <span class="n">legend_name</span> <span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"Cell type"</span>
+        <span class="n">legend_name</span> <span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"Cell type"</span><span class="p">,</span>
+        <span class="n">cmap</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"tab20"</span><span class="p">,</span>
 <span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Generating a composition graph, showing</span>
@@ -617,6 +641,9 @@ the cell type composition graph separately.</p>
 <span class="sd">        Title shown on top of plot</span>
 <span class="sd">    legend_name : str, default "Cell type"</span>
 <span class="sd">        Text shown above legend</span>
+<span class="sd">    cmap : str, default "tab20"</span>
+<span class="sd">        Name of a matplotlib colormap used to color the categories.</span>
+
 <span class="sd">    """</span>
     <span class="n">composition_counts</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="n">condition</span><span class="p">,</span> <span class="n">composition_key</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'count'</span><span class="p">)</span>
     <span class="n">composition_counts</span><span class="p">[</span><span class="s1">'fraction'</span><span class="p">]</span> <span class="o">=</span> <span class="n">composition_counts</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">condition</span><span class="p">)[</span><span class="s1">'count'</span><span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">/</span> <span class="n">x</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
@@ -624,7 +651,16 @@ the cell type composition graph separately.</p>
     <span class="c1"># Plot stacked bar chart</span>
     <span class="n">plot_df</span> <span class="o">=</span> <span class="n">composition_counts</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">condition</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">composition_key</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s1">'fraction'</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 
-    <span class="n">plot_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'bar'</span><span class="p">,</span> <span class="n">stacked</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">plot_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">colormap</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="n">cmap</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">colormap</span><span class="p">,</span> <span class="s2">"colors"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">colormap</span><span class="o">.</span><span class="n">colors</span><span class="p">):</span>
+        <span class="n">colors</span> <span class="o">=</span> <span class="n">colormap</span><span class="o">.</span><span class="n">colors</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span>  <span class="c1"># qualitative maps (tab10, tab20, Set3, ...)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="n">colormap</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)]</span>  <span class="c1"># continuous maps, or more categories than colors</span>
+
+    <span class="n">plot_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'bar'</span><span class="p">,</span> <span class="n">stacked</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">)</span>
+
+    <span class="c1"># plot_df.plot(kind='bar', stacked=True, figsize=(8,5))</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Fraction of cells'</span><span class="p">)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="n">plot_title</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">show</span><span class="p">:</span>

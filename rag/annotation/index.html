@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://emmaevonk.github.io/STAIA/rag/annotation/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>STAIA ANNOTATION functions - STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "STAIA ANNOTATION functions";
+        var mkdocs_page_input_path = "rag/annotation.md";
+        var mkdocs_page_url = "/STAIA/rag/annotation/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../quickstart/">Quickstart</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../changelog/">Changelog</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tutorials/tutorial/">Tutorial: using STAIA package</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/read_spatialobject/">Read Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/add_nuclei/">Add Nuclei</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/qc/">QC</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/size_normalization/">Size Normalization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/batch_correction/">Batch Correction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/annotation/">Annotation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/assigning_labels/">Assigning Labels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/metrics/">Compute Metrics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/ari/">Leiden Resolution</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/segmentation/">Segmentation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/neighbor_analysis/">Neighbor Analysis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/spatial_clustering/">Spatial Clustering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/svg/">Spatially Variable Genes</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/lr/">Ligand-Receptor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/pseudobulk/">Pseudobulk DE</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../documentation/plot/">Plotting</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">STAIA ANNOTATION functions</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/emmaevonk/STAIA/edit/master/docs/rag/annotation.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="staia-annotation-functions">STAIA ANNOTATION functions</h1>
+<p>annotate_celltypist(adata, model='Immune_All_Low.pkl', majority_voting=True, over_clustering=None, result_key='celltypist_cell_type', inplace=True)
+Annotate cells using CellTypist (marker/classifier-based).</p>
+<p>Does not require an external scRNA-seq reference — uses pre-trained models that ship with the package or can be downloaded automatically.</p>
+<p>Parameters: 
+adata (AnnData) – Spatial or single-cell AnnData object. adata.X should contain normalised, log1p-transformed counts (CellTypist normalises to 10,000 counts/cell internally if needed).
+model (str, default: 'Immune_All_Low.pkl' ) – CellTypist model name or path to a local .pkl model file. Run celltypist.models.get_all_models() to list available models. Commonly used models: - "Immune_All_Low.pkl" – immune cells, fine-grained - "Immune_All_High.pkl" – immune cells, coarse - "Adult_Mouse_Gut.pkl" – mouse gut atlas
+majority_voting (bool, default: True ) – Whether to refine predictions by majority voting within clusters. Recommended for spatial data. Requires a clustering column to be set in adata.obs (see over_clustering).
+over_clustering (str, default: None ) – Column in adata.obs with cluster labels used for majority voting. If None, CellTypist performs its own over-clustering automatically.
+result_key (str, default: 'celltypist_cell_type' ) – Column name written to adata.obs with the predicted cell types.
+Returns:  <br />
+AnnData or None –
+Examples:</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>STAIA.annotate_celltypist(adata)
+adata.obs["celltypist_cell_type"]
+Source code in STAIA/annotation/celltype_annotation.py
+annotate_tangram(adata_sp, adata_sc, annotation_key, result_key='tangram_cell_type', mode='clusters', num_epochs=1000, device='cpu')
+Annotate spatial data via Tangram optimal-transport cell-to-space mapping.</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Requires a scRNA-seq reference with existing cell type labels. Tangram maps single cells onto spatial coordinates and transfers cell-type labels, producing per-spot cell type proportion estimates.</p>
+<p>Parameters: 
+adata_sp (AnnData) – Spatial AnnData object. Must have obsm["spatial"] with coordinates.
+adata_sc (AnnData) – scRNA-seq reference AnnData with cell type labels in .obs.
+annotation_key (str) – Column in adata_sc.obs containing cell type labels.
+result_key (str, default: 'tangram_cell_type' ) – Prefix for columns written to adata_sp.obsm with cell type fractions (adata_sp.obsm[result_key]) and to adata_sp.obs with the most abundant cell type per spot (adata_sp.obs[result_key + "_dominant"]).
+mode (str, default: 'clusters' ) – Tangram mapping mode: - "clusters" – maps cell-type clusters (faster, recommended) - "cells" – maps individual cells (more granular, slower)
+num_epochs (int, default: 1000 ) – Number of optimisation epochs.
+device (str, default: 'cpu' ) – "cpu" or "cuda" (if a GPU is available).
+Returns:  <br />
+AnnData or None –
+Examples:</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>STAIA.annotate_tangram(adata_sp, adata_sc, annotation_key="cell_type")
+adata_sp.obs["tangram_cell_type_dominant"]
+Source code in STAIA/annotation/celltype_annotation.py
+annotate_tacco(adata_sp, adata_sc, annotation_key, result_key='tacco_cell_type', method='OT', counts_layer=None)
+Annotate spatial spots with TACCO (Transfer of Annotations to Cells and their Combinations). Requires a scRNA-seq reference with existing cell type labels and raw counts.</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Parameters: 
+adata_sp (AnnData) – Spatial AnnData object. X (or counts_layer) must contain raw non-negative integer counts.
+adata_sc (AnnData) – scRNA-seq reference AnnData with cell type labels in .obs.
+annotation_key (str) – Column in adata_sc.obs containing cell type labels.
+result_key (str, default: 'tacco_cell_type' ) – Key written to adata_sp.obsm with the compositional fractions and to adata_sp.obs for the dominant cell type per spot.
+method (str, default: 'OT' ) – Annotation method passed to tc.tl.annotate.
+counts_layer (str, default: None ) – Layer in adata_sp.layers holding raw integer counts (e.g. "counts" or "raw_counts"). If provided, a temporary view with that layer as .X is passed to TACCO, leaving the original object untouched. If None, .X is used directly.
+Returns:  <br />
+AnnData –
+Source code in STAIA/annotation/celltype_annotation.py
+annotate_consensus(adata, obsm_keys=None, obs_keys=None, weights=None, strategy='weighted_average', result_key='consensus', min_methods=2, auto_detect=True)
+Please note this function is still in development.</p>
+<p>Build a consensus cell type annotation from multiple method outputs.</p>
+<p>Reads per-spot cell type information already stored in adata.obsm (fraction/probability matrices) and/or adata.obs (dominant-label columns), and combines them into a single consensus call.</p>
+<p>Parameters: 
+adata (AnnData) – Spatial AnnData that has been annotated by one or more methods.
+obsm_keys (dict, default: None ) – Mapping of {method_name: obsm_key} pointing to a (spots × cell_types) fraction DataFrame for each method. Example::
+obsm_keys = {
+    "celltypist": "celltypist_cell_type_prob_matrix",
+    "my_method":  "my_method_fractions",
+}
+If None and auto_detect=True, all known and unknown fraction DataFrames in adata.obsm are used automatically.</p>
+<p>obs_keys (dict, default: None ) – Mapping of {method_name: obs_column} for methods that only stored a single dominant label per spot in adata.obs. Example::
+obs_keys = {
+    "sctype":  "sctype_cell_type",
+    "manual":  "manual_annotation",
+}
+These columns are one-hot encoded internally so they participate in all three consensus strategies on equal footing with fraction matrices. If None and auto_detect=True, obs columns ending in _cell_type or _dominant are picked up automatically.</p>
+<p>weights (dict, default: None ) – Per-method weights for the "weighted_average" strategy. Keys must match those in obsm_keys / obs_keys. Missing keys default to 1.0. Weights are normalised internally. Ignored by "majority_vote" and "rank_aggregation".
+strategy (('weighted_average', 'majority_vote', 'rank_aggregation'), default: "weighted_average" ) – How to combine method outputs:
+"weighted_average" – weighted mean of fraction matrices. Best when methods produce calibrated probability outputs.
+"majority_vote" – plurality vote on each method's dominant label. Best when you trust per-method calls over continuous scores.
+"rank_aggregation" – Borda-count: ranks cell types per method per spot, then sums ranks. Robust to scale differences between methods.
+result_key (str, default: 'consensus' ) – Prefix for output keys written to adata:
+adata.obsm[f"{result_key}_fractions"]
+adata.obs[f"{result_key}_cell_type"]
+adata.obs[f"{result_key}_confidence"]
+adata.obs[f"{result_key}_agreement"]
+adata.uns[f"{result_key}_methods"]
+adata.uns[f"{result_key}_strategy"]
+min_methods (int, default: 2 ) – Minimum number of methods that must be found before attempting consensus. Raises ValueError if fewer are available.
+auto_detect (bool, default: True ) – When obsm_keys and obs_keys are both None, automatically scan adata.obsm and adata.obs for annotation results. Set to False to require explicit keys.
+Returns:  <br />
+AnnData – The input adata with consensus results written in place.
+Raises: 
+ValueError – If fewer than min_methods sources are found.
+Examples:</p>
+<p>Auto-detect everything (after running celltypist + tangram + tacco):</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>STAIA.annotate_consensus(adata)
+adata.obs["consensus_cell_type"]
+Use only specific obsm fraction matrices:</p>
+<p>STAIA.annotate_consensus(
+...     adata,
+...     obsm_keys={
+...         "celltypist": "celltypist_cell_type_prob_matrix",
+...         "tangram":    "tangram_cell_type",
+...     },
+... )
+Mix fraction matrices with a custom obs column:</p>
+<p>STAIA.annotate_consensus(
+...     adata,
+...     obsm_keys={"tacco": "tacco_cell_type"},
+...     obs_keys={"sctype": "sctype_cell_type"},
+... )
+Weight celltypist more heavily:</p>
+<p>STAIA.annotate_consensus(
+...     adata,
+...     weights={"celltypist": 2.0, "tangram": 1.0, "tacco": 1.0},
+... )
+Use majority vote with a custom result key:</p>
+<p>STAIA.annotate_consensus(adata, strategy="majority_vote", result_key="vote")
+adata.obs["vote_cell_type"]</p>
+</blockquote>
+</blockquote>
+</blockquote>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/emmaevonk/STAIA" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
