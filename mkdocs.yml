@@ -1,4 +1,7 @@
-site_name: STAIA
+site_name: STAIA – Spatial transcriptomics analysis for 10x Xenium (Python)
+site_description: STAIA is a Python package for end-to-end analysis of 10x Genomics Xenium spatial transcriptomics data — QC, segmentation, cell assignment, neighborhoods, cell-cell communication and pseudobulk.
+site_url: https://emmaevonk.github.io/STAIA/
+repo_url: https://github.com/emmaevonk/STAIA
 
 # themes: https://pawamoy.github.io/mkdocs-gallery/
 # original: material

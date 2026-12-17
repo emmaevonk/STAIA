@@ -1,4 +1,7 @@
 # STAIA ADD NUCLEI functions
+# Add Nuclei functions
+> These functions split transcripts into nuclear and cytoplasmic compartments.
+> They are NOT quality control functions and should NOT be used for filtering cells.
 
 ## STAIA.add_nuclei(sdata: spatialdata._core.spatialdata.SpatialData, path_xenium: str, label_id: str = 'label_id', cell_id: str = 'cell_id', shapes_layer: str = 'nucleus_boundaries_fixed')
 
@@ -29,7 +32,7 @@ Return per-nucleus transcript counts and a matching per-cell fiber AnnData (excl
 Uses the Xenium-provided ``overlaps_nucleus`` flag to identify nuclear
 transcripts (consistent with XeniumRanger), then uses a spatial join
 only to assign each nuclear transcript to a specific nucleus within its
-cell. Applies the same quality score filter (qv >= 20 by default) that
+cell. Applies the same filter (qv >= 20 by default) that
 XeniumRanger uses internally, so counts are consistent with the official
 Xenium output. Fiber counts are obtained by subtracting the per-nucleus
 counts (summed to cell level) from the original per-cell counts.
@@ -45,9 +48,7 @@ sdata : SpatialData
 table_layer : str, default "table"
     Key of the per-cell table in ``sdata.tables``.
 min_qv : float, default 20.0
-    Minimum quality score threshold. Transcripts with qv below this
-    value are excluded, consistent with XeniumRanger's default filter.
-    Set to 0.0 to disable filtering.
+    Minimum score threshold. 
 
 Returns
 -------
