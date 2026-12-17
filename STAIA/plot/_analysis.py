@@ -83,7 +83,8 @@ def composition_graph(
         show: bool = True,
         save: bool = False,
         plot_title: str ="Composition per assigned treatment",
-        legend_name : str = "Cell type"
+        legend_name : str = "Cell type",
+        cmap: str = "tab20",
 ):
     """
     Generating a composition graph, showing
@@ -112,6 +113,9 @@ def composition_graph(
         Title shown on top of plot
     legend_name : str, default "Cell type"
         Text shown above legend
+    cmap : str, default "tab20"
+        Name of a matplotlib colormap used to color the categories.
+        
     """
     composition_counts = adata.obs.groupby([condition, composition_key]).size().reset_index(name='count')
     composition_counts['fraction'] = composition_counts.groupby(condition)['count'].transform(lambda x: x / x.sum())
@@ -119,7 +123,16 @@ def composition_graph(
     # Plot stacked bar chart
     plot_df = composition_counts.pivot(index=condition, columns=composition_key, values='fraction').fillna(0)
 
-    plot_df.plot(kind='bar', stacked=True, figsize=(8,5))
+    n = plot_df.shape[1]
+    colormap = plt.get_cmap(cmap)
+    if hasattr(colormap, "colors") and n <= len(colormap.colors):
+        colors = colormap.colors[:n]  # qualitative maps (tab10, tab20, Set3, ...)
+    else:
+        colors = [colormap(i) for i in np.linspace(0, 1, n)]  # continuous maps, or more categories than colors
+
+    plot_df.plot(kind='bar', stacked=True, figsize=(8, 5), color=colors)
+
+    # plot_df.plot(kind='bar', stacked=True, figsize=(8,5))
     plt.ylabel('Fraction of cells')
     plt.title(plot_title)
     if show:

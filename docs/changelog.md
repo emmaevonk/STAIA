@@ -12,5 +12,5 @@ Changelog tracked from November 19, 2026.
     - ✨ Added: Changelog
     - 🔧 Changed: Pseudobulk functions
     - 🔧 Changed: XeniumRanger segmentation
-    - 🔧 Changed: composition graph function
+    - 🔧 Changed: composition graph function - more colors
 ---

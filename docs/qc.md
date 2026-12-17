@@ -1,4 +1,6 @@
-# STAIA QC functions
+# Quality Control (QC) functions
+> Use these functions to filter low-quality cells, recommend thresholds, 
+> and plot QC diagnostic metrics.
 
 ## STAIA.recommend_threshold(adata: anndata._core.anndata.AnnData, nmads: int = 3, min_genes_floor: int = 5, min_counts_floor: int = 10)
 
